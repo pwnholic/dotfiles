@@ -42,6 +42,7 @@ __add_path_if_exists \
     $bun_bin \
     $go_bin \
     $deno_bin \
+    $HOME/.local/share/solana/install/active_release/bin \
     $HOME/go/bin \
     $HOME/.elan/bin
 functions --erase __add_path_if_exists
