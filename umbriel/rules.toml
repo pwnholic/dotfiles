@@ -21,10 +21,12 @@ blur_optimized = true
 match.app_id = "^[Pp]inentry-.*$"
 default_floating = true
 default_maximize = false
+# GTK2 maps pinentry-gtk at 511 px wide; the 800 px size is applied right
+# after placement. Umbriel centres at map-time width and keeps the left edge
+# on the resize, so x = -(800-511)/2 cancels that shift. y = -23 = half the
+# 46 px Noctalia bar (center anchor is the usable area, not the full screen).
 default_floating_size_px = { width = 800, height = 200 }
-# center = center of the usable area (below the 46px Noctalia bar); -23 shifts
-# it to the true screen center.
-default_position = { x = 0, y = -23, anchor = "center" }
+default_position = { x = -144, y = -23, anchor = "center" }
 default_focused = true
 border_width = 1
 shadow = true
