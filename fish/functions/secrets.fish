@@ -105,13 +105,22 @@ function secrets --description 'Export API keys from pass (session-wide)'
         echo "secrets: $var loaded (session-wide)"
 
         # Persist for other shells this session: replace any old line, atomic mv.
+        # Read the old file only if it exists — redirecting from a missing file
+        # makes fish print "An error occurred while redirecting file".
         umask 077
-        if string match -v "set -gx $var *" <$envfile >$envfile.tmp 2>/dev/null; or true
-            echo "set -gx $var "(string escape -- $val) >>$envfile.tmp
-            if not mv -f $envfile.tmp $envfile 2>/dev/null
-                rm -f $envfile.tmp
-                echo "secrets: cannot write $envfile; key only in this shell" >&2
+        set -l tmp $envfile.tmp
+        if test -f $envfile
+            string match -v "set -gx $var *" <$envfile >$tmp 2>/dev/null; or true
+        else
+            : >$tmp 2>/dev/null; or begin
+                echo "secrets: cannot write $tmp; key only in this shell" >&2
+                continue
             end
+        end
+        echo "set -gx $var "(string escape -- $val) >>$tmp
+        if not mv -f $tmp $envfile 2>/dev/null
+            rm -f $tmp
+            echo "secrets: cannot write $envfile; key only in this shell" >&2
         end
     end
     test $failed -eq 0

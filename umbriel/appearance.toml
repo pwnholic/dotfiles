@@ -4,7 +4,7 @@
 
 [appearance]
 prefer_no_csd = true
-border_width = 1
+border_width = 2
 outer_border_width = 0
 # Solid square corners, no rounding (user preference).
 corner_radius = 0

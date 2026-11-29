@@ -68,7 +68,10 @@
 	rebase = true
 [rebase]
 	autoStash = true
-	forkPoint = backoff
+	# forkPoint is a plain boolean (true/false). Any other value is FATAL for
+	# every `git rebase` — including `git pull` (pull.rebase=true) and the
+	# rebase paru runs on every AUR clone.
+	forkPoint = true
 	missingCommitsCheck = error
 [fetch]
 	prune = true
