@@ -22,6 +22,9 @@ match.app_id = "^[Pp]inentry-.*$"
 default_floating = true
 default_maximize = false
 default_floating_size_px = { width = 800, height = 200 }
+# center = center of the usable area (below the 46px Noctalia bar); -23 shifts
+# it to the true screen center.
+default_position = { x = 0, y = -23, anchor = "center" }
 default_focused = true
 border_width = 1
 shadow = true
