@@ -19,7 +19,7 @@ popup_shadows = false                                                  # no drop
 shared_gl_context = true                                               # one EGL context group: textures uploaded once
 
 [shell.greeter_sync]
-auto_sync = true
+auto_sync = false
 privilege_command = "pkexec"
 
 # Animations stay on but at 2x speed: transisi selesai dalam separuh waktu,
