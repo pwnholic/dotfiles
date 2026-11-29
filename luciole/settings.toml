@@ -1,0 +1,8 @@
+schema_version = 1
+
+[browser]
+chooser_directories_first = true
+chooser_hidden_last = false
+chooser_sort_by = "name"
+chooser_sort_descending = true
+chooser_view_mode = "list"

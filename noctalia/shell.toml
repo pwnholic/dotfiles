@@ -1,0 +1,54 @@
+# Shell — global UI, panels, launcher. Solid square surfaces; only the panel
+# drop-shadow is on (GUI choice), popups and the bar stay shadow-free.
+[shell]
+font_family = "Iosevka Nerd Font Propo"
+# Umbriel integration (official compositor-settings guidance):
+umbriel_overview_type_to_launch_enabled = true
+umbriel_overview_close_on_launch_enabled = true
+umbriel_audio_provider_enabled = true
+clipboard_enabled = true
+clipboard_history_max_entries = 200
+telemetry_enabled = false
+settings_show_advanced = true
+settings_expand_all_groups = true
+setup_wizard_enabled = false                                           # declarative setup; jangan buka wizard
+avatar_path = "/home/pwnholic/Downloads/photo_2026-11-25_11-44-40.jpg"
+polkit_agent = true
+corner_radius_scale = 0.0                                              # square corners everywhere
+popup_shadows = false                                                  # no drop-shadow blur behind popups/menus
+shared_gl_context = true                                               # one EGL context group: textures uploaded once
+
+[shell.greeter_sync]
+auto_sync = true
+privilege_command = "pkexec"
+
+# Animations stay on but at 2x speed: transisi selesai dalam separuh waktu,
+# separuh frame redraw.
+[shell.animation]
+enabled = true
+speed = 2.0
+
+# Panels fully solid — paired with umbriel layer rules that exclude
+# noctalia panels/dock from compositor blur.
+[shell.panel]
+transparency_mode = "solid"
+borders = true
+border_color = "hover"      # palette role; Ayu accent
+border_width = 1.0
+shadow = true               # GUI override: panel shadow enabled
+# Attached panels are borderless by design; floating placement draws the
+# outline. Float every panel so each gets the accent border.
+launcher_placement = "floating"
+clipboard_placement = "floating"
+control_center_placement = "floating"
+wallpaper_placement = "floating"
+session_placement = "floating"
+session_position = "center"           # true screen center, not bar-relative (auto)
+polkit_placement = "floating"
+
+[shell.launcher]
+# No background HTTP for currency rates (cached rates still convert).
+fetch_exchange_rates = false
+
+[control_center]
+width = 690

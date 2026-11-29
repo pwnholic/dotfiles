@@ -1,0 +1,64 @@
+# ~/.config/git/ignore — global ignore rules (core.excludesfile).
+# Applied to EVERY repository, in addition to each repo's own .gitignore.
+# Keep it to machine-specific noise: editor/OS/tooling byproducts you never
+# want to commit regardless of project. Project-specific ignores belong in
+# the repo's .gitignore, not here.
+# Verify:  git check-ignore -v <path>
+#
+# Deliberately NOT here: .python-version (it pins the project's Python and
+# must be committed), uv.lock / package.json / Cargo.lock (lockfiles are
+# committed), .env.example (template, negated below).
+
+# ---- editors / IDEs ----
+*.swp
+*.swo
+*~
+.\#*
+\#*\#
+.idea/
+.vscode/
+*.sublime-workspace
+.zed/
+.zed-cache/
+
+# ---- OS ----
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.uv-cache/
+
+# ---- Node / Bun / Deno ----
+node_modules/
+bun.lockb
+.deno/
+
+# ---- Rust ----
+target/
+
+# ---- Go ----
+*.test
+*.out
+
+# ---- secrets: never commit, any project ----
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+secrets.json
+secrets.list
+
+# ---- logs / temp / merge leftovers ----
+*.log
+*.tmp
+*.bak
+*.orig
+*.rej

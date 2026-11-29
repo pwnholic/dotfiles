@@ -1,0 +1,143 @@
+# herdr configuration — ~/.config/herdr/config.toml
+#
+# Schema: `herdr --default-config` (every key with its default).
+# Validate after editing:  herdr config check
+# Reload in a running server:  herdr server reload-config
+#
+# Only keys that differ from the default are set. Every value below was
+# validated with `herdr config check`; theme.custom accepts exactly these
+# tokens: sidebar_bg, active_row_bg, selection_bg, panel_bg, accent, red,
+# green, yellow, blue, text (anything else is "unknown key").
+
+onboarding = false
+
+# ===================== theme: Ayu Dark =====================
+# Same palette as fish (conf.d/10-appearance.fish), kitty and Noctalia, so
+# the whole desktop reads as one theme. Base "terminal" inherits the
+# terminal's own 16 colours; the overrides pin the UI surfaces to Ayu.
+[theme]
+name = "terminal"
+
+[theme.custom]
+sidebar_bg = "#0b0e14"
+active_row_bg = "#1c212b"
+selection_bg = "#2d3543"
+panel_bg = "#0d1017"
+accent = "#59c2ff"
+red = "#d95757"
+green = "#aad94c"
+yellow = "#e6b450"
+blue = "#39bae6"
+text = "#bfbdb6"
+
+# ===================== terminal =====================
+[terminal]
+# Empty = $SHELL (fish). Fish is spawned non-login by kitty too; nothing
+# here should force a login shell (see fish conf.d/01-path.fish).
+default_shell = ""
+# New panes/tabs inherit the cwd of the pane they were opened from.
+new_cwd = "follow"
+kitty_graphics = true
+
+# ===================== update =====================
+[update]
+channel = "stable"
+version_check = true
+manifest_check = true
+
+# ===================== keys =====================
+# Default bindings kept (prefix ctrl+b, tmux-like). Verified working set:
+#   prefix+?  help      prefix+w  workspace picker   prefix+g  goto
+#   prefix+c  new tab   prefix+n/p next/prev tab     prefix+1..9 switch tab
+#   prefix+v  split v   prefix+-  split h           prefix+x  close pane
+#   prefix+h/j/k/l focus pane (vi)                   prefix+z  zoom
+#   prefix+e  edit scrollback                        prefix+b  toggle sidebar
+# Only additions: a popup btop (no lazygit on this machine) and a popup
+# shell in the current pane's cwd.
+[keys]
+prefix = "ctrl+b"
+
+[[keys.command]]
+key = "prefix+alt+b"
+type = "popup"
+command = "btop"
+width = "80%"
+height = "80%"
+
+[[keys.command]]
+key = "prefix+alt+f"
+type = "popup"
+command = "fish -c 'cd (git rev-parse --show-toplevel 2>/dev/null; or pwd); and git status -sb; and exec fish'"
+width = "80%"
+height = "60%"
+
+# ===================== ui =====================
+[ui]
+sidebar_width = 26
+sidebar_min_width = 18
+sidebar_max_width = 36
+sidebar_start_collapsed = false
+# Let the terminal handle clicks (URLs) but still let btop etc. grab mouse.
+mouse_capture = true
+copy_on_select = true
+# Less flashing when switching back to the terminal.
+redraw_on_focus_gained = false
+mouse_scroll_lines = 3
+confirm_close = true
+# New tabs get an immediate name; no prompt every time.
+prompt_new_tab_name = false
+prompt_new_workspace_name = false
+pane_borders = "auto"
+pane_outer_borders = true
+pane_scrollbars = true
+pane_gaps = true
+# Show which AI agent runs in a pane right on its border.
+show_agent_labels_on_pane_borders = true
+hide_tab_bar_when_single_tab = true
+tab_bar_position = "top"
+# Right edge of the tab bar: zoom flag, branch, time.
+tab_bar_right = [
+  { type = "zoom" },
+  { type = "text", text = " " },
+  { type = "command", command = "git -C (pwd) branch --show-current 2>/dev/null | string trim", interval_seconds = 10, timeout_seconds = 2 },
+  { type = "text", text = " " },
+  { type = "datetime", format = "%H:%M" },
+]
+window_title = "{workspace} — herdr"
+status_indicators = "symbols"
+# Worktrees default to ~/.herdr/worktrees; keep XDG instead.
+[worktrees]
+directory = "~/.local/share/herdr/worktrees"
+
+# ===================== notifications =====================
+[ui.toast]
+delivery = "herdr"
+delay_seconds = 1
+
+[ui.toast.herdr]
+position = "bottom-right"
+
+[ui.toast.clipboard]
+enabled = true
+position = "bottom-center"
+
+[ui.sound]
+enabled = false
+
+# ===================== session =====================
+[session]
+resume_agents_on_restore = true
+startup_per_agent_delay_ms = 100
+
+# ===================== remote =====================
+[remote]
+manage_ssh_config = true
+
+# ===================== experimental =====================
+[experimental]
+allow_nested = false
+pane_history = false
+
+# ===================== advanced =====================
+[advanced]
+scrollback_limit_bytes = 50000000

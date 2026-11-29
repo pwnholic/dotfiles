@@ -1,0 +1,42 @@
+# Desktop widgets — hand-written ids (docs pattern: clock_main), promoted from
+# the GUI editor's generated names (desktop-widget-<16 hex>).
+[desktop_widgets]
+schema_version = 2
+widget_order = ["visualizer_main", "clock_main"]
+
+[desktop_widgets.grid]
+cell_size = 16
+major_interval = 4
+visible = true
+
+[desktop_widgets.widget.visualizer_main]
+type = "fancy_audio_visualizer"
+output = "eDP-1"
+cx = 960.0
+cy = 600.0                      # eDP-1 1920x1200 → true screen center (960, 600)
+box_width = 624.0
+box_height = 544.0
+rotation = 0.0
+
+[desktop_widgets.widget.visualizer_main.settings]
+background = false
+bar_width = 0.4
+ring_opacity = 0.6
+rotation_speed = 0.3
+sensitivity = 1.8
+visualization_mode = "all"
+fade_when_idle = true      # docs default; pinned so the ring stops animating when nothing plays
+
+[desktop_widgets.widget.clock_main]
+type = "clock"
+output = "eDP-1"
+cx = 960.0
+cy = 256.0
+box_width = 240.0
+box_height = 112.0
+rotation = 0.0
+
+[desktop_widgets.widget.clock_main.settings]
+background = false
+background_padding = 7
+clock_style = "digital"

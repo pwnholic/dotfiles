@@ -1,0 +1,8 @@
+[Default Applications]
+x-scheme-handler/tonsite=org.telegram.desktop.desktop
+x-scheme-handler/ton=org.telegram.desktop.desktop
+x-scheme-handler/tabularis=tabularis-handler.desktop
+
+[Added Associations]
+x-scheme-handler/tonsite=org.telegram.desktop.desktop;
+x-scheme-handler/ton=org.telegram.desktop.desktop;

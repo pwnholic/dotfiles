@@ -1,0 +1,178 @@
+# ~/.config — allowlist gitignore for github.com/pwnholic/dotfiles (branch umbriel).
+#
+# Default: EVERYTHING is ignored. Only the entries re-included at the bottom
+# are committed. To add something: make sure every parent dir has a `!dir/`
+# line in DIRS, that the dir's own contents are ignored by `dir/*`, and add
+# a `!path` line in ALLOW. Rule of thumb: for every `!/x/y/` there must be a
+# `/x/y/*` so siblings of y are not accidentally un-ignored.
+#
+# Verify:  git status --short          (only allowed files must appear)
+#          git check-ignore -v <path>  (shows which rule hits)
+
+# ---- default: ignore everything ----------------------------------------
+/*
+!.gitignore
+/*/
+
+# ---- DIRS: open the path, keep contents ignored ------------------------
+/atuin/*
+!/atuin/
+/btop/*
+!/btop/
+/btop/themes/*
+!/btop/themes/
+/docker/*
+!/docker/
+/docker-cli/*
+!/docker-cli/
+/docker-cli/contexts/*
+!/docker-cli/contexts/
+/docker-cli/contexts/meta/*
+!/docker-cli/contexts/meta/
+/docker-cli/contexts/meta/*/*
+!/docker-cli/contexts/meta/*/
+/environment.d/*
+!/environment.d/
+/fish/*
+!/fish/
+/fish/completions/*
+!/fish/completions/
+/fish/conf.d/*
+!/fish/conf.d/
+/fish/functions/*
+!/fish/functions/
+/fontconfig/*
+!/fontconfig/
+/gh/*
+!/gh/
+/git/*
+!/git/
+/gtk-3.0/*
+!/gtk-3.0/
+/gtk-4.0/*
+!/gtk-4.0/
+/herdr/*
+!/herdr/
+/kitty/*
+!/kitty/
+/kitty/themes/*
+!/kitty/themes/
+/luciole/*
+!/luciole/
+/micro/*
+!/micro/
+/micro/colorschemes/*
+!/micro/colorschemes/
+/nushell/*
+!/nushell/
+/noctalia/*
+!/noctalia/
+/noctalia/hooks/*
+!/noctalia/hooks/
+/noctalia/palettes/*
+!/noctalia/palettes/
+/noctalia/templates/*
+!/noctalia/templates/
+/nvim/*
+!/nvim/
+/nvim/lua/*
+!/nvim/lua/
+/nvim/lua/config/*
+!/nvim/lua/config/
+/nvim/lua/plugins/*
+!/nvim/lua/plugins/
+/ripgrep/*
+!/ripgrep/
+/systemd/*
+!/systemd/
+/systemd/user/*
+!/systemd/user/
+/umbriel/*
+!/umbriel/
+/zed/*
+!/zed/
+/zed/themes/*
+!/zed/themes/
+
+# ---- ALLOW: only these files are committed ------------------------------
+# shell
+!/fish/config.fish
+!/fish/conf.d/*.fish
+!/fish/functions/*.fish
+!/fish/completions/*.fish
+!/nushell/config.nu
+!/nushell/env.nu
+
+# terminal multiplexer / git
+!/herdr/config.toml
+!/git/config
+!/git/ignore
+!/gh/config.yml
+!/ripgrep/rc
+
+# nvim (LazyVim starter)
+!/nvim/*.lua
+!/nvim/*.json
+!/nvim/*.toml
+!/nvim/LICENSE
+!/nvim/README.md
+!/nvim/lua/config/*.lua
+!/nvim/lua/plugins/*.lua
+
+# terminal, theme and shell tools
+!/kitty/kitty.conf
+!/kitty/open-actions.conf
+!/kitty/themes/*.conf
+!/btop/btop.conf
+!/btop/themes/*
+!/atuin/config.toml
+!/fontconfig/fonts.conf
+!/micro/settings.json
+!/micro/colorschemes/*
+
+# desktop: Noctalia + Umbriel compositor
+!/noctalia/*.toml
+!/noctalia/hooks/*.sh
+!/noctalia/palettes/*.json
+!/noctalia/templates/*.json
+!/umbriel/*.toml
+!/luciole/settings.toml
+!/zed/settings.json
+!/zed/themes/*.json
+!/zed/AGENTS.md
+
+# system integration
+!/environment.d/*.conf
+!/systemd/user/*.service
+!/docker/daemon.json
+!/docker-cli/config.json
+!/docker-cli/contexts/meta/*/meta.json
+!/gtk-3.0/settings.ini
+!/gtk-4.0/settings.ini
+!/mimeapps.list
+!/user-dirs.dirs
+
+# ---- HARD DENY: runtime state inside allowed dirs ------------------------
+# Placed after ALLOW so they win (last matching rule wins).
+fish/fish_variables
+nushell/history.txt
+herdr/session.json
+herdr/session-snapshots/
+herdr/.plugins.lock
+herdr/*.log
+herdr/*.sock
+luciole/.settings.toml.lock
+systemd/user/default.target.wants/
+systemd/user/*.timer
+systemd/user/*.socket
+
+# ---- never commit: secrets (already ignored by `/*`, listed for intent) --
+# noctalia/storage.key        master key for encrypted clipboard history
+# fish/secrets.list           pass path -> env var registry
+# spotify/prefs               Spotify autologin blob + username
+# github-copilot/auth.db*     Copilot OAuth token
+# tabularis/connections.json  DB host/user/password
+# mozilla/, obsidian/, Electron/, google-chrome-for-testing/
+#                             cookies, logins, sessions, caches
+# go/telemetry/, dconf/user, pulse/cookie, pavucontrol.ini, QtProject.conf,
+# cachyos-hello.json, user-dirs.locale, micro/syntax/ (vendored runtime files)

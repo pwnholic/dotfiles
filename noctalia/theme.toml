@@ -1,0 +1,74 @@
+# Theme — Ayu, persis VSCode Ayu (ayu-theme/vscode-ayu).
+# Palette custom v2: palettes/ayu.json (nilai hex dari paket upstream ayu@9.1.0,
+# sumber yang sama dengan tema VSCode Ayu). Dark + light + terminal ANSI.
+[theme]
+mode = "dark"
+shell_mode = "follow"
+source = "custom"
+builtin = "Noctalia"
+community_palette = "Oxocarbon"
+custom_palette = "ayu"          # file name in palettes/ is case-sensitive: palettes/ayu.json
+wallpaper_scheme = "m3-content"
+pure_black_dark = false
+terminal_colors = "palette"
+sync_color_scheme = true        # GTK/Qt/Electron apps follow dark mode
+
+[theme.templates]
+enable_builtin_templates = true
+builtin_ids = ["umbriel", "kitty", "btop"]
+# Zed tidak pakai template lagi: tema statis persis VSCode Ayu di
+# zed/themes/ayu-vscode.json (lihat settings.json zed).
+enable_community_templates = true
+
+# omp TUI theme (catalog: ~/.omp/agent/themes/<name>.json, selected via
+# theme.dark in ~/.omp/agent/config.yml).
+[theme.templates.user.omp-tui]
+input_path = "templates/omp-theme.json"
+output_path = "~/.omp/agent/themes/noctalia.json"
+
+# Hue syntax Ayu persis untuk template omp (blend = false: jangan digeser
+# ke arah palette). Token: colors.ayu_<name>.default.hex
+[theme.templates.custom_colors.ayu_keyword]
+color_dark = "#ff8f40"
+color_light = "#fa8532"
+blend = false
+
+[theme.templates.custom_colors.ayu_func]
+color_dark = "#ffb454"
+color_light = "#eba400"
+blend = false
+
+[theme.templates.custom_colors.ayu_entity]
+color_dark = "#59c2ff"
+color_light = "#22a4e6"
+blend = false
+
+[theme.templates.custom_colors.ayu_tag]
+color_dark = "#39bae6"
+color_light = "#55b4d4"
+blend = false
+
+[theme.templates.custom_colors.ayu_string]
+color_dark = "#aad94c"
+color_light = "#86b300"
+blend = false
+
+[theme.templates.custom_colors.ayu_regexp]
+color_dark = "#95e6cb"
+color_light = "#4cbf99"
+blend = false
+
+[theme.templates.custom_colors.ayu_constant]
+color_dark = "#d2a6ff"
+color_light = "#a37acc"
+blend = false
+
+[theme.templates.custom_colors.ayu_operator]
+color_dark = "#f29668"
+color_light = "#f2a191"
+blend = false
+
+[theme.templates.custom_colors.ayu_comment]
+color_dark = "#5a6673"
+color_light = "#adaeb1"
+blend = false

@@ -1,0 +1,38 @@
+# Outputs — the built-in panel and the external monitor.
+
+# eDP-1: EDID advertises 48-144Hz adaptive sync and HDR static metadata
+# (type 1, ~300 nits peak).
+[output.eDP-1]
+mode = "1920x1200@144"
+position = [0, 0]
+scale = 1.0
+focus_at_startup = true
+# VRR: EDID advertises an Adaptive-Sync range (48-144Hz), but the i915
+# atomic commit REFUSES it on this panel ("failed to enable VRR" on every
+# fullscreen entry — likely PSR2 selective-fetch conflict). Disabled to
+# stop the warning spam; fixed 144Hz is smooth. To retry later: set
+# vrr = "fullscreen" and boot with i915.enable_psr=0, then re-test.
+vrr = "disabled"
+tearing = false
+direct_scanout = true # fullscreen games bypass composition
+# HDR only for fullscreen content that carries supported HDR metadata;
+# the desktop stays SDR. Panel peak ~300 nits -> modest HDR, but correct.
+hdr = "auto"
+sdr_white = 203
+# 8-bit: the backend rejected the 10-bit SDR commit on this panel after
+# VRR was disabled ("10-bit SDR commit rejected by backend"), so pin 8 to
+# avoid a failed probe on every reload. Retry 10 later if desired.
+bit_depth = 8
+# Characterize the panel from EDID and map untagged SDR into sRGB so
+# tagged and untagged clients agree on color.
+color_profile = "edid"
+sdr_gamut = "srgb"
+sdr_transfer = "gamma22"
+# Fixed Roman-numeral workspaces, I..X (Mod+1..0 bind positions 1-10).
+workspaces = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"]
+cyclic_workspaces = true
+workspace_axis = "vertical"
+
+# External monitor: same Roman inventory; mode/position auto-detected.
+[output.DP-1]
+workspaces = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"]

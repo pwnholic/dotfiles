@@ -1,0 +1,34 @@
+# Dock — bottom, square, pointer auto-hide (GPU-friendly).
+[dock]
+enabled = true
+position = "bottom"
+# Pointer auto-hide: slides out when the pointer leaves, reveals from the
+# bottom edge strip after a 150 ms dwell. reserve_space = false retracts
+# it as an overlay (no permanent gap); windows use the full screen.
+auto_hide = true
+auto_hide_reveal_delay_ms = 150
+reserve_space = false
+layer = "overlay"                                        # reachable above fullscreen apps
+icon_size = 40
+icon_shadow = false
+background_opacity = 1.0
+compositor_blur = false                                  # solid slab; skip the blur pass
+border = "hover"
+border_width = 1.0
+shadow = false
+radius = 0
+margin_edge = 4
+margin_ends = 0
+item_spacing = 8
+main_axis_padding = 12
+cross_axis_padding = 6
+show_running = true
+show_dots = true
+show_instance_count = true
+magnification = true                                     # hover feedback: icon grows under pointer
+magnification_scale = 1.15                               # modest; no per-item border exists in dock
+active_scale = 1.0
+inactive_scale = 0.85
+inactive_opacity = 0.8
+launcher_position = "none"
+pinned = ["kitty", "firefox", "dev.zed.Zed", "obsidian"]

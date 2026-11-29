@@ -1,0 +1,13 @@
+[Unit]
+Description=SSH key agent (OpenSSH)
+Documentation=man:ssh-agent(1)
+
+[Service]
+Type=simple
+Environment=SSH_AUTH_SOCK=%t/ssh-agent.socket
+ExecStart=/usr/bin/ssh-agent -D -a %t/ssh-agent.socket
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=default.target

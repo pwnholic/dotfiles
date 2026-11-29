@@ -1,0 +1,122 @@
+# ~/.config/git/config — global git configuration.
+#
+# Why here: git reads $XDG_CONFIG_HOME/git/config natively (default
+# ~/.config/git/config), same precedence as ~/.gitconfig. Keeps a dotfile
+# out of $HOME. `git config --global` still writes to ~/.gitconfig, which
+# takes precedence over this file — anything set there wins.
+#
+# Sections: identity · signing · credentials · display · diffs · history &
+#           merges · network · core · advice · aliases
+#
+# After editing:  git config --global --list --show-origin   (must parse cleanly)
+
+# ===================== identity =====================
+# From the GPG key on this machine (gpg --list-secret-keys).
+[user]
+	name = pwnholic
+	email = wigtono41@gmail.com
+	signingkey = 433F4D89F8AEE365
+
+# ===================== signing =====================
+[commit]
+	gpgsign = true
+[tag]
+	forcesignannotated = true
+[gpg]
+	format = openpgp
+	# pinentry needs GPG_TTY; fish exports it (conf.d/03-shell-env.fish).
+
+# ===================== credentials =====================
+# HTTPS credentials from `pass` via pass-git-helper.
+# Host → pass-path mapping: ~/.config/pass-git-helper/git-pass-mapping.ini
+[credential]
+
+# ===================== display =====================
+[color]
+	ui = auto
+[color "diff"]
+	moved = "blue dim"
+	oldMoved = "blue dim"
+[log]
+	decorate = short
+	date = relative
+[core]
+	abbrev = auto
+	editor = nvim
+[status]
+	short = true
+	branch = true
+[column]
+	ui = auto
+
+# ===================== diffs =====================
+[diff]
+	renames = copies
+	mnemonicPrefix = true
+	algorithm = histogram
+
+# ===================== history & merges =====================
+[init]
+	defaultBranch = main
+[merge]
+	tool = vimdiff
+	conflictstyle = zdiff3
+[rerere]
+	enabled = true
+	autoupdate = true
+[pull]
+	rebase = true
+[rebase]
+	autoStash = true
+	forkPoint = backoff
+	missingCommitsCheck = error
+[fetch]
+	prune = true
+	writeCommitGraph = true
+[push]
+	default = simple
+	autoSetupRemote = true
+[branch]
+	autoSetupMerge = true
+[tag]
+	sort = -creatordate
+[help]
+	autocorrect = prompt
+
+# ===================== network =====================
+[http]
+	lowSpeedLimit = 1000
+	lowSpeedTime = 30
+	postBuffer = 524288000
+
+# ===================== core =====================
+# [core] appears twice on purpose: display keys above, behaviour keys here.
+# Git merges sections; both are read.
+[core]
+	ignorecase = false
+	untrackedCache = true
+	fsmonitor = false
+	commitGraph = true
+	excludesfile = ~/.config/git/ignore
+
+# ===================== advice =====================
+[advice]
+	pushNonFastForward = true
+	statusHints = false
+	detachedHead = false
+
+# ===================== aliases =====================
+# Shell-level abbrs live in fish (conf.d/30-abbr.fish); these are for
+# contexts without fish (editors, scripts, other shells).
+[alias]
+	st = status -sb
+	co = checkout
+	br = branch -vv
+	ci = commit
+	cm = commit -m
+	ca = commit --amend
+	unstage = reset HEAD --
+	last = log -1 --stat
+	undo = reset --soft HEAD~1
+	lg = log --oneline --graph --decorate --all
+	contributors = shortlog -sn --all

@@ -1,0 +1,44 @@
+# ~/.config/ripgrep/rc — ripgrep defaults, read via $RIPGREP_CONFIG_PATH
+# (set in ~/.config/environment.d/50-xdg-dirs.conf so every rg invocation
+# on this machine — fish, editors, fzf, scripts — uses the same rules).
+#
+# Syntax: one flag per line, exactly as on the command line. `#` starts a
+# comment. Command-line flags OVERRIDE these. `rg` refuses to run if ANY
+# line is not a valid flag — keep every line one you have verified with
+# `rg --help`. (`rg --no-config` skips this file entirely.)
+#
+# Glob note (verified): exclude DIRECTORIES with a trailing slash
+# (`!.git/`), which matches at any depth. `!.git/*` is anchored to the
+# search root and lets `.git/*` through when the path is absolute.
+
+# ---- output ----
+--color=auto
+--heading
+--line-number
+--column
+# Two lines of context by default; -A/-B/-C still override.
+--context=2
+# Case-insensitive until the pattern has an uppercase letter.
+--smart-case
+
+# ---- search scope ----
+# Search hidden files (dotfiles); .git is excluded by the glob below.
+--hidden
+# Do not follow symlinks (avoids loops, /proc surprises).
+--no-follow
+
+# ---- never search these (globs; trailing slash = directory) ----
+--glob=!.git/
+--glob=!node_modules/
+--glob=!target/
+--glob=!.venv/
+--glob=!venv/
+--glob=!__pycache__/
+--glob=!*.pyc
+--glob=!*.min.js
+--glob=!*.min.css
+--glob=!dist/
+--glob=!build/
+--glob=!out/
+--glob=!*.svg
+--glob=!*.lock

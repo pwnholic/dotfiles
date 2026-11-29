@@ -1,0 +1,14 @@
+[Unit]
+Description=Atuin shell history daemon
+Documentation=https://docs.atuin.sh/
+# Makes `atuin history start` (run synchronously on EVERY command by the
+# fish preexec hook) ~40% faster: 40 ms → 24 ms measured on this machine.
+# Without the daemon every Enter pays the full cost.
+
+[Service]
+ExecStart=/usr/bin/atuin daemon
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=default.target
