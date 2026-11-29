@@ -15,7 +15,7 @@ sync_color_scheme = true        # GTK/Qt/Electron apps follow dark mode
 
 [theme.templates]
 enable_builtin_templates = true
-builtin_ids = ["umbriel", "kitty", "btop"]
+builtin_ids = ["btop", "gtk3", "gtk4", "kitty", "luciole", "qt", "umbriel"]
 # Zed tidak pakai template lagi: tema statis persis VSCode Ayu di
 # zed/themes/ayu-vscode.json (lihat settings.json zed).
 enable_community_templates = true

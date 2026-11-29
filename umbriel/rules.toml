@@ -88,7 +88,7 @@ match.app_id = "^dev.noctalia.Noctalia$"
 default_floating = true
 default_floating_size_px = { width = 1020, height = 900 }
 # The app draws its own frame; no compositor border or shadow on it.
-border_width = 0
+border_width = 1
 shadow = false
 
 # Screen-share picker: small floating dialog.
@@ -97,7 +97,7 @@ match.app_id = "^dev.noctalia.UmbrielSharePicker$"
 default_floating = true
 default_floating_size_px = { width = 800, height = 600 }
 default_focused = true
-border_width = 0
+border_width = 1
 shadow = false
 
 # Observed namespaces (umbriel layers): every Noctalia surface is solid by
