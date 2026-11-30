@@ -9,7 +9,8 @@ directory = "/home/pwnholic/Pictures/Wallpapers"
 edge_smoothness = 0.2
 
 [wallpaper.automation]
-enabled = true # no periodic re-decode/re-theme
+enabled = true         # no periodic re-decode/re-theme
+interval_seconds = 600
 
 [wallpaper.default]
 path = "/home/pwnholic/Pictures/Wallpapers/wallhaven-m0jx5n.jpg"
