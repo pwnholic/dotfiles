@@ -13,9 +13,9 @@ visible = true
 type = "fancy_audio_visualizer"
 output = "eDP-1"
 cx = 960.0
-cy = 600.0                      # eDP-1 1920x1200 → true screen center (960, 600)
-box_width = 624.0
-box_height = 544.0
+cy = 700.0                      # eDP-1 1920x1200 → true screen center (960, 600)
+box_width = 650.0
+box_height = 550.0
 rotation = 0.0
 
 [desktop_widgets.widget.visualizer_main.settings]
