@@ -5,7 +5,7 @@
       "default_config_options": {
         "thinking": "max",
         "model": "surplus/deepseek-v4.1-flash-1017",
-        "mode": "default"
+        "mode": "default",
       },
       "type": "custom",
       "command": "omp",

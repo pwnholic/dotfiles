@@ -51,3 +51,6 @@ end
 
 # No greeting; starship draws the prompt (its own add_newline = true).
 set -g fish_greeting
+
+# Added by codebase-memory-mcp install
+fish_add_path /home/pwnholic/.local/bin

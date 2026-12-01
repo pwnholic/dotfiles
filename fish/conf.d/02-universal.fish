@@ -18,7 +18,7 @@
 #   - tool missing (fd, tree) → fallback value or variable left unset
 
 # ---- Sentinel: skip unless this file's content version changed ----------
-if test "$__fish_universal_v" = v2
+if test "$__fish_universal_v" = v3
     return
 end
 
@@ -34,6 +34,10 @@ set -Ux LESSHISTFILE -
 # ---- Projects ----------------------------------------------------------
 set -Ux DEEPTUTOR_HOME $HOME/Vault/deeptutor
 set -Ux OBSIDIAN_VAULT $HOME/Vault/obsidian
+
+# ---- zread MCP ---------------------------------------------------------
+set -Ux ZREAD_MODEL glm-5.3-flash
+set -Ux ZREAD_LANG en
 
 # ---- Wayland-native Chromium / Electron -------------------------------
 set -Ux ELECTRON_OZONE_PLATFORM_HINT auto
@@ -66,4 +70,4 @@ else
 end
 
 # ---- Sentinel: everything above is now persisted ------------------------
-set -U __fish_universal_v v2
+set -U __fish_universal_v v3

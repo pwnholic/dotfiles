@@ -7,7 +7,7 @@ compositor_blur = false                 # never blur noctalia surfaces
 border_width = 0.0                      # no bar outline
 shadow = false
 radius = 0
-margin_edge = 8                         # matches umbriel [layout].gap = 8
+margin_edge = 4                         # matches umbriel [layout].gap = 8
 margin_ends = 8                         # same inset as window gaps
 padding = 0                             # no extra inset; capsules align to windows
 widget_spacing = 8
