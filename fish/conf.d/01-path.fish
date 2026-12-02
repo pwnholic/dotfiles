@@ -44,7 +44,8 @@ __add_path_if_exists \
     $deno_bin \
     $HOME/.local/share/solana/install/active_release/bin \
     $HOME/go/bin \
-    $HOME/.elan/bin
+    $HOME/.elan/bin \
+    $HOME/.config/.foundry/bin
 functions --erase __add_path_if_exists
 
 # Sanity: /usr/bin must always be present (broken parent env, systemd units).

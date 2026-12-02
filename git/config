@@ -123,3 +123,16 @@
 	undo = reset --soft HEAD~1
 	lg = log --oneline --graph --decorate --all
 	contributors = shortlog -sn --all
+	ida = "!f() { x=\"/home/pwnholic/ida-pro-9.5/tools/teams/git-ida\"; if [ -x \"$x\" ]; then cd \"${GIT_PREFIX:-.}\" || exit; exec \"$x\" \"$@\"; fi; echo \"git-ida: $x not found (IDA was moved or uninstalled).\" >&2; echo \"Start IDA to repair alias.ida, or point alias.ida at a git-ida binary, then retry.\" >&2; exit 1; }; f"
+[filter "git-ida"]
+	clean = git ida clean %f
+	smudge = git ida smudge %f
+	required = true
+[merge "git-ida"]
+	name = git-ida 3-way merge
+	driver = git ida merge %O %A %B %L %P
+[diff "git-ida"]
+	name = git-ida structural diff
+	command = git ida diff
+[difftool "ida"]
+	cmd = git ida difftool \"$LOCAL\" \"$REMOTE\" \"$MERGED\"
