@@ -52,14 +52,7 @@
 !/micro/colorschemes/
 /nushell/*
 !/nushell/
-/noctalia/*
 !/noctalia/
-/noctalia/hooks/*
-!/noctalia/hooks/
-/noctalia/palettes/*
-!/noctalia/palettes/
-/noctalia/templates/*
-!/noctalia/templates/
 /nvim/*
 !/nvim/
 /nvim/lua/*
