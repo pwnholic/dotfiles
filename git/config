@@ -15,7 +15,7 @@
 [user]
 	name = pwnholic
 	email = wigtono41@gmail.com
-	signingkey = 433F4D89F8AEE365
+	signingkey = D66698B4ED81EB04C685D8C2DC2692DEAAAD884C
 
 # ===================== signing =====================
 [commit]
