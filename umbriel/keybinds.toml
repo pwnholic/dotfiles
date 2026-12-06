@@ -1,0 +1,213 @@
+# Keybinds — ergonomic design. Defining this table REPLACES the built-in
+# set, so every active bind is listed here.
+#
+# Design (docs: /umbriel/keybinds/, /umbriel/actions/):
+#
+# Layer 1 — Mod <key>            daily, left hand stays on the home row
+# Layer 2 — Mod+Shift <key>      the "move / send / destructive" twin of layer 1
+# Layer 3 — Mod+Ctrl <key>       swap / toggle variants
+# Layer 4 — Mod+Alt  <key>       monitor & output scope
+# Submap  — Mod+Z                resize: bare keys, Esc/Return to leave
+#
+# Mental model: one key = one noun, modifiers = verbs on that noun.
+#   H J K L  focus          Shift+HJKL move it       Ctrl+HJKL swap it
+#   1..0     go to ws I-X   Shift+1..0 send it there
+#   Tab      last window    grave     last workspace  (fast toggling)
+#   A S D G F  width presets (A=⅓ S=½ D=⅔ G=full), R cycles
+#   Q close   W tab          E ctrl-center           V clipboard
+#   N notif   B toggle bar   O overview              I dock
+#   T float   P pin          M maximize-to-edges     C center
+# Rare/destructive actions sit on long chords (Mod+Ctrl+Alt+…, Print family).
+
+[keybinds]
+
+# ── Launch: the four things you open most ─────────────────────────────
+"Mod" = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }
+"Mod+Return" = { action = "spawn kitty", repeat = false }
+"Mod+E" = { action = "spawn noctalia msg panel-toggle control-center", repeat = false }
+"Mod+V" = { action = "spawn noctalia msg panel-toggle clipboard", repeat = false }
+"Mod+Shift+Return" = { action = "spawn-floating kitty", repeat = false }
+
+# ── Window: close / kill ───────────────────────────────────────────────
+"Mod+Q" = { action = "window-close", repeat = false }
+"Mod+Shift+Q" = { action = "window-kill", repeat = false } # force, for hung apps
+
+# ── Focus: vim home row + arrows ───────────────────────────────────────
+"Mod+H" = "window-focus-left"
+"Mod+J" = "window-focus-down"
+"Mod+K" = "window-focus-up"
+"Mod+L" = "window-focus-right"
+"Mod+Left" = "window-focus-left"
+"Mod+Down" = "window-focus-down"
+"Mod+Up" = "window-focus-up"
+"Mod+Right" = "window-focus-right"
+"Mod+Tab" = "window-focus-last"
+"Mod+grave" = "workspace-focus-last"
+"Mod+F1" = "window-focus-next"
+"Mod+Shift+F1" = { action = "cheatsheet-toggle", repeat = false }
+
+# ── Move (Shift) & swap (Ctrl): same home row ──────────────────────────
+"Mod+Shift+H" = "column-move-left"
+"Mod+Shift+J" = "window-move-down"
+"Mod+Shift+K" = "window-move-up"
+"Mod+Shift+L" = "column-move-right"
+"Mod+Shift+Left" = "column-move-left"
+"Mod+Shift+Down" = "window-move-down"
+"Mod+Shift+Up" = "window-move-up"
+"Mod+Shift+Right" = "column-move-right"
+"Mod+Ctrl+H" = "window-swap-left"
+"Mod+Ctrl+J" = "window-swap-down"
+"Mod+Ctrl+K" = "window-swap-up"
+"Mod+Ctrl+L" = "window-swap-right"
+
+# ── Window state: left-hand home row ───────────────────────────────────
+"Mod+T" = { action = "window-toggle-floating", repeat = false }
+"Mod+Shift+T" = { action = "window-focus-switch-floating", repeat = false }
+"Mod+F" = { action = "window-toggle-fullscreen", repeat = false }
+"Mod+M" = { action = "window-toggle-maximize-to-edges", repeat = false }
+"Mod+Ctrl+F" = { action = "window-toggle-maximize", repeat = false }
+"Mod+P" = { action = "window-toggle-pinned", repeat = false }
+"Mod+W" = { action = "column-toggle-tabbed", repeat = false }
+"Mod+C" = { action = "column-center", repeat = false }
+"Mod+Shift+C" = { action = "window-center", repeat = false }
+"Mod+Shift+M" = { action = "window-minimize", repeat = false }              # floating windows only
+"Mod+Ctrl+M" = { action = "window-restore-minimized", repeat = false }
+
+# ── Width presets: A S D G under the left hand, R cycles ───────────────
+"Mod+A" = "window-set-primary-extent 0.333"
+"Mod+S" = "window-set-primary-extent 0.5"
+"Mod+D" = "window-set-primary-extent 0.667"
+"Mod+G" = "window-set-primary-extent 1.0"
+"Mod+R" = "window-cycle-primary-extent"
+"Mod+Shift+R" = "window-cycle-primary-extent-back"
+
+# ── Resize submap: Mod+Z, then bare keys, Esc/Return to leave ──────────
+"Mod+Z" = { action = "submap resize", repeat = false }
+"submap[resize],H" = "window-modify-primary-extent -0.02"
+"submap[resize],L" = "window-modify-primary-extent +0.02"
+"submap[resize],J" = "window-modify-secondary-extent -0.02"
+"submap[resize],K" = "window-modify-secondary-extent +0.02"
+"submap[resize],Left" = "window-modify-primary-extent -0.02"
+"submap[resize],Right" = "window-modify-primary-extent +0.02"
+"submap[resize],Down" = "window-modify-secondary-extent -0.02"
+"submap[resize],Up" = "window-modify-secondary-extent +0.02"
+"submap[resize],A" = { action = "window-set-primary-extent 0.333", submap = "reset" }
+"submap[resize],S" = { action = "window-set-primary-extent 0.5", submap = "reset" }
+"submap[resize],D" = { action = "window-set-primary-extent 0.667", submap = "reset" }
+"submap[resize],G" = { action = "window-set-primary-extent 1.0", submap = "reset" }
+"submap[resize],Escape" = "submap reset"
+"submap[resize],Return" = "submap reset"
+# Direct fine-adjust without the submap:
+"Mod+Minus" = "window-modify-primary-extent -0.02"
+"Mod+Equal" = "window-modify-primary-extent +0.02"
+"Mod+Ctrl+Minus" = "window-modify-secondary-extent -0.02"
+"Mod+Ctrl+Equal" = "window-modify-secondary-extent +0.02"
+
+# ── Columns & tabs ─────────────────────────────────────────────────────
+"Mod+Comma" = "window-consume-left"
+"Mod+Period" = "window-consume-right"
+"Mod+Ctrl+Comma" = "window-consume-from-left"
+"Mod+Ctrl+Period" = "window-consume-from-right"
+"Mod+BracketLeft" = "column-focus-tab-previous"
+"Mod+BracketRight" = "column-focus-tab-next"
+"Mod+Alt+Left" = "column-focus-tab-previous"
+"Mod+Alt+Right" = "column-focus-tab-next"
+"Mod+Ctrl+W" = { action = "column-toggle-tab-bar", repeat = false }
+"Mod+Shift+B" = { action = "column-set-display normal", repeat = false } # un-tab a column
+"Mod+Ctrl+B" = { action = "column-set-display tabbed", repeat = false }  # tab a column
+
+# ── Wheel: focus columns, Shift moves them ─────────────────────────────
+"Mod+WheelUp" = "window-focus-left"
+"Mod+WheelDown" = "window-focus-right"
+"Mod+Shift+WheelUp" = "column-move-left"
+"Mod+Shift+WheelDown" = "column-move-right"
+
+# ── Overview ───────────────────────────────────────────────────────────
+"Mod+O" = { action = "overview-toggle", repeat = false }
+
+# ── Workspaces I-X (10) ────────────────────────────────────────────────
+# Mod+1..0 = I-X; the Shift twin sends the window there.
+"Mod+1" = "workspace-switch 1"
+"Mod+2" = "workspace-switch 2"
+"Mod+3" = "workspace-switch 3"
+"Mod+4" = "workspace-switch 4"
+"Mod+5" = "workspace-switch 5"
+"Mod+6" = "workspace-switch 6"
+"Mod+7" = "workspace-switch 7"
+"Mod+8" = "workspace-switch 8"
+"Mod+9" = "workspace-switch 9"
+"Mod+0" = "workspace-switch 10"
+
+"Mod+Shift+1" = "window-move-to-workspace 1"
+"Mod+Shift+2" = "window-move-to-workspace 2"
+"Mod+Shift+3" = "window-move-to-workspace 3"
+"Mod+Shift+4" = "window-move-to-workspace 4"
+"Mod+Shift+5" = "window-move-to-workspace 5"
+"Mod+Shift+6" = "window-move-to-workspace 6"
+"Mod+Shift+7" = "window-move-to-workspace 7"
+"Mod+Shift+8" = "window-move-to-workspace 8"
+"Mod+Shift+9" = "window-move-to-workspace 9"
+"Mod+Shift+0" = "window-move-to-workspace 10"
+
+# Workspace flow (vertical axis = Up/Down; Left/Right kept as aliases)
+"Mod+Ctrl+Down" = { action = "workspace-next", cooldown_ms = 150 }
+"Mod+Ctrl+Up" = { action = "workspace-previous", cooldown_ms = 150 }
+"Mod+Ctrl+Right" = { action = "workspace-next", cooldown_ms = 150 }
+"Mod+Ctrl+Left" = { action = "workspace-previous", cooldown_ms = 150 }
+"Mod+Ctrl+Shift+Down" = { action = "window-move-to-workspace-next", cooldown_ms = 150 }
+"Mod+Ctrl+Shift+Up" = { action = "window-move-to-workspace-previous", cooldown_ms = 150 }
+"Mod+Ctrl+Shift+Right" = { action = "window-move-to-workspace-next", cooldown_ms = 150 }
+"Mod+Ctrl+Shift+Left" = { action = "window-move-to-workspace-previous", cooldown_ms = 150 }
+# Reorder the workspace itself in the list
+"Mod+Alt+Down" = "workspace-move-down"
+"Mod+Alt+Up" = "workspace-move-up"
+
+# ── Scratchpad: Space family, left hand ────────────────────────────────
+# Mod+Space is gone (Mod alone = launcher), so Space is free for scratchpad:
+"Mod+Space" = { action = "scratchpad-toggle", repeat = false }
+"Mod+Shift+Space" = { action = "window-move-to-scratchpad", repeat = false }
+"Mod+Ctrl+Space" = { action = "window-restore-from-scratchpad", repeat = false }
+"Mod+Alt+Space" = { action = "window-toggle-scratchpad", repeat = false }        # toggle focused in/out
+
+# ── Noctalia panels: frequent ones on easy chords ──────────────────────
+"Mod+N" = { action = "spawn noctalia msg panel-toggle notifications", repeat = false }
+"Mod+Shift+N" = { action = "spawn noctalia msg notification-dnd-toggle", repeat = false }
+"Mod+Shift+V" = { action = "spawn noctalia msg panel-toggle wallpaper", repeat = false }
+"Mod+I" = { action = "spawn noctalia msg dock-toggle", repeat = false }
+"Mod+B" = { action = "spawn noctalia msg bar-toggle", repeat = false }
+"Mod+U" = { action = "spawn noctalia msg settings-toggle", repeat = false }                      # "U" = utilities
+"Alt+Tab" = { action = "spawn noctalia msg window-switcher hold", repeat = false }
+"Alt+Shift+Tab" = { action = "spawn noctalia msg window-switcher hold reverse", repeat = false }
+
+# ── Monitor / output scope (Mod+Alt): laptop + docked DP-1 ─────────────
+"Mod+Alt+H" = "output-focus-left"
+"Mod+Alt+L" = "output-focus-right"
+"Mod+Alt+J" = "window-move-to-output-next"
+"Mod+Alt+K" = "window-move-to-output-previous"
+"Mod+Alt+O" = { action = "dpms-off", repeat = false } # screens off now (lock first if needed)
+"Mod+Alt+P" = { action = "dpms-on", repeat = false }
+
+# ── Screenshots: Print family + Mod+Print annotate ─────────────────────
+"Print" = { action = "spawn noctalia msg screenshot-region", repeat = false }
+"Shift+Print" = { action = "spawn noctalia msg screenshot-fullscreen", repeat = false }
+"Ctrl+Print" = { action = "spawn noctalia msg screenshot-window", repeat = false }
+"Mod+Print" = { action = "spawn noctalia msg screenshot-annotate", repeat = false }
+
+# ── Session: rare/destructive keep long chords ─────────────────────────
+"Mod+Escape" = "spawn noctalia msg panel-toggle session"
+"Mod+Ctrl+Alt+L" = { action = "spawn noctalia msg session lock", repeat = false }
+"Mod+Ctrl+Alt+Q" = { action = "session-quit", repeat = false }
+"Mod+Shift+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
+"Mod+Ctrl+Alt+H" = "output-disable eDP-1"                                                                 # clamshell: panel off, work on DP-1
+"Mod+Ctrl+Alt+J" = "output-enable eDP-1"                                                                  # panel back
+
+# ── Media / volume / brightness: hardware keys, Noctalia OSD, locked ───
+"XF86AudioRaiseVolume" = { action = "spawn noctalia msg volume-up", allow_when_locked = true }
+"XF86AudioLowerVolume" = { action = "spawn noctalia msg volume-down", allow_when_locked = true }
+"XF86AudioMute" = { action = "spawn noctalia msg volume-mute", allow_when_locked = true, repeat = false }
+"XF86AudioMicMute" = { action = "spawn noctalia msg mic-mute", allow_when_locked = true, repeat = false }
+"XF86AudioPlay" = { action = "spawn noctalia msg media toggle", allow_when_locked = true, repeat = false }
+"XF86AudioNext" = { action = "spawn noctalia msg media next", allow_when_locked = true }
+"XF86AudioPrev" = { action = "spawn noctalia msg media previous", allow_when_locked = true }
+"XF86MonBrightnessUp" = { action = "spawn noctalia msg brightness-up", allow_when_locked = true }
+"XF86MonBrightnessDown" = { action = "spawn noctalia msg brightness-down", allow_when_locked = true }

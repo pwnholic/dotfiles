@@ -1,0 +1,81 @@
+# Animation — critically-damped springs (no overshoot), tuned per event.
+# `layers` stays OFF: Noctalia animates its own surfaces (official guidance).
+
+[animation]
+enabled = true
+duration_ms = 250
+curve = "easeout"
+
+[animation.windows_in]
+enabled = true
+curve = "spring:1,900"
+style = "popin"
+scale = 0.6
+
+[animation.windows_out]
+enabled = true
+curve = "spring:1,1400"
+style = "popin"
+scale = 0.8
+
+[animation.windows_move]
+enabled = true
+curve = "spring:1,800"
+
+[animation.windows_resize]
+enabled = true
+curve = "spring:1,900"
+
+[animation.windows_opacity]
+enabled = true
+curve = "spring:1,900"
+
+[animation.workspaces]
+enabled = true
+style = "slide"
+curve = "spring:1,800"
+
+[animation.overview]
+enabled = true
+curve = "spring:1,800"
+workspace_curve = "spring:1,1000"
+
+[animation.scratchpad]
+enabled = true
+curve = "spring:1,800"
+dim = 0.6
+blur = true
+
+[animation.dialogs]
+enabled = true
+dim = 0.3
+
+[animation.border]
+enabled = true
+curve = "spring:1,900"
+
+[animation.layers]
+enabled = false
+
+# Elastic-sheet drag physics: windows bend and settle under the pointer.
+[animation.windows_drag]
+physics = true
+stiffness = 36.0
+damping = 6.5
+coupling = 100.0
+pointer_response = 2.0
+max_displacement_px = 200.0
+settle_after_pause_s = 0.25
+
+# Effects: OFF. Measured on this machine (i915, 144Hz panel):
+#   pulse border  -> ~2.7 GPU-engine s/s, +140 MiB private, 705 MiB active
+#                    buffers held (its light pass redraws every frame).
+#   cursor trail  -> cheaper but still continuous frames.
+# Both disabled to keep the GPU idle at rest and direct scanout available.
+# Static borders, shadows, blur and spring animations stay on.
+[effects]
+border = ""
+border_unfocused = false
+cursor = ""
+max_fps = 0
+in_capture = false

@@ -1,0 +1,43 @@
+# Layout — scrolling columns (niri-style), half-width by default.
+
+[layout]
+mode = "scrolling"
+gap = 8
+extent_presets = [0.333, 0.5, 0.667, 1.0]
+client_maximize = "column"
+new_exits_fullscreen = []
+
+[layout.scrolling]
+default_extent_fraction = 0.5
+center_underfull_strip = true
+center_focused = "on_overflow"
+center_on_overview_select = true
+
+[layout.tabs]
+default_display = "normal"
+new_tab_position = "after_active"
+middle_click_closes = true
+scroll_switches_tabs = true
+wrap_focus = true
+
+[layout.stacking]
+drop_zones = true
+
+# Workspaces & overview
+[workspaces]
+back_and_forth = true # Mod+N twice returns to previous
+empty_above = false
+
+[overview]
+zoom = 0.5
+background_blur = true
+workspace_wallpaper = true
+shortcuts = true
+shortcut_keys = "12345"
+scroll_factor_horizontal = 1.0
+scroll_factor_vertical = 1.0
+
+[hot_corners.top_left]
+enabled = true
+delay_ms = 500
+action = "overview-open"

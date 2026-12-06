@@ -1,0 +1,25 @@
+onboarding = false
+
+[ui.toast]
+delivery = "system"
+
+[theme.custom]
+accent = "#e6b450"
+panel_bg = "reset"
+sidebar_bg = "reset"
+active_row_bg = "#1c212e"
+selection_bg = "#232a3a"
+surface0 = "#1c212e"
+surface1 = "#232a3a"
+surface_dim = "#06070a"
+overlay0 = "#5a6378"
+overlay1 = "#5a6378"
+text = "#bfbdb6"
+subtext0 = "#5a6378"
+mauve = "#d0a1ff"
+green = "#70bf56"
+yellow = "#fdb04c"
+red = "#f06b73"
+blue = "#4fbfff"
+teal = "#93e2c8"
+peach = "#f0a66b"

@@ -1,0 +1,56 @@
+# Appearance — solid square corners, blur, shadow, tab bar, title bar.
+# Colors come from noctalia.toml (Noctalia's umbriel template, Ayu palette),
+# loaded as an optional include from config.toml. Keep [colors] out of here.
+
+[appearance]
+prefer_no_csd = true
+border_width = 2
+# 1px dark ring (colors.border.outer) separates windows from the wallpaper.
+outer_border_width = 1
+# Solid square corners, no rounding (user preference).
+corner_radius = 0
+drag_opacity = 0.8
+opaque_fullscreen = true
+
+[appearance.blur]
+enabled = true
+optimized = true
+passes = 3
+radius = 5
+noise = 0.02
+brightness = 0.9
+contrast = 0.9
+saturation = 1.1
+
+[appearance.shadow]
+enabled = true
+softness = 16
+offset_x = 0
+offset_y = 5
+
+# Tab groups (Mod+W): Iosevka titles, palette slots via [colors.tab_bar].
+[appearance.tab_bar]
+style = "titles"
+position = "top"
+height = 24
+font = "Iosevka 10"
+padding = 8
+tab_gap = 2
+gap = -1
+corner_radius = -1
+title_format = "{title}"
+title_align = "center"
+visible = true
+hide_when_single = true
+max_tabs = 6
+overflow = "scroll"
+
+# No server title bars in tiling layouts; stacking workspaces get them
+# via a window rule in rules.toml (modifier-free drag + buttons).
+[appearance.title_bar]
+mode = "off"
+height = 28
+font = "Iosevka 10"
+title_align = "left"
+button_position = "right"
+buttons = ["minimize", "maximize", "close"]

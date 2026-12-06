@@ -1,0 +1,127 @@
+# Window & layer rules — combine in order; later values win.
+# Generic rules first, then Noctalia shell integration (official guidance:
+# docs /noctalia/compositor-settings/umbriel/), so Noctalia entries win when
+# both match a surface.
+
+# A window alone on its workspace fills it (docs: rules for a lone window).
+# Live rule: removed when another column appears, restored when alone again.
+# Floating/pinned windows never match, so dialogs and PiP are unaffected.
+[[window_rule]]
+match.is_alone = true
+default_maximize = true
+
+# Blur every window's transparent regions over the cached wallpaper.
+[[window_rule]]
+blur = true
+blur_optimized = true
+
+# Focused window only: unfocused surfaces stay sharp and ignore client blur
+# requests, so dimming or app translucency cannot turn them blurry.
+[[window_rule]]
+match.is_focused = false
+blur = false
+blur_client_requests = false
+
+# GPG password dialog (pass, git signing): a small centered floating dialog,
+# never a half-screen tile. Native Wayland app_id and the Xwayland title.
+[[window_rule]]
+match.app_id = "^[Pp]inentry-.*$"
+default_floating = true
+default_maximize = false
+# GTK2 maps pinentry-gtk at 511 px wide; the 800 px size is applied right
+# after placement. Umbriel centres at map-time width and keeps the left edge
+# on the resize, so x = -(800-511)/2 cancels that shift. y = -23 = half the
+# 46 px Noctalia bar (center anchor is the usable area, not the full screen).
+default_floating_size_px = { width = 800, height = 200 }
+default_position = { x = -144, y = -23, anchor = "center" }
+default_focused = true
+border_width = 1
+shadow = true
+
+# pavucontrol: utility dialog, always float (Wayland app_id + X11 class).
+[[window_rule]]
+match.app_id = ["^org[.]pulseaudio[.]pavucontrol$", "^[Pp]avucontrol$"]
+default_floating = true
+default_maximize = false
+default_floating_size_px = { width = 900, height = 600 }
+
+# Picture-in-picture: float bottom-right, never maximized.
+[[window_rule]]
+match.title = "^(Picture-in-Picture|Picture in picture)$"
+default_floating = true
+default_maximize = false
+default_position = { x = 20, y = 20, anchor = "bottom_right" }
+
+# Firefox notification toasts: pinned, unfocused, bottom-right.
+[[window_rule]]
+match.title = "^notificationtoasts_.+_desktop"
+default_position = { x = 0, y = 0, anchor = "bottom_right" }
+default_focused = false
+default_pinned = true
+
+# Games: keep the pointer inside the window while focused.
+[[window_rule]]
+match.app_id = "^steam_app_.*$"
+confine_pointer = true
+
+# Games declared as content_type game (native Wayland titles): same.
+[[window_rule]]
+match.content_type = "game"
+confine_pointer = true
+
+# Video players: keep drawing while hidden on another workspace.
+[[window_rule]]
+match.app_id = ["^mpv$", "^celluloid$", "^org[.]gnome[.]Showtime$"]
+background_render = true
+
+# Virtual machines: compositor shortcuts stay available.
+[[window_rule]]
+match.app_id = "^virt-manager$"
+allow_shortcuts_inhibit = false
+
+# Stacking workspaces get title bars for modifier-free window management.
+[[window_rule]]
+match.layout = "stacking"
+title_bar = "on"
+
+# Hide the bar while maximized to edges (it would sit over content).
+[[window_rule]]
+match.is_maximized_to_edges = true
+
+title_bar = "off"
+
+# Noctalia's panels (launcher, control center, clipboard, wallpaper, session,
+# polkit) are layer-shell surfaces, not windows — see the layer rules below.
+# Only these open as real windows:
+
+# Settings: floating, predictable size (docs example).
+[[window_rule]]
+match.app_id = "^dev.noctalia.Noctalia$"
+default_floating = true
+default_floating_size_px = { width = 1020, height = 900 }
+# The app draws its own frame; no compositor border or shadow on it.
+border_width = 1
+shadow = false
+
+# Screen-share picker: small floating dialog.
+[[window_rule]]
+match.app_id = "^dev.noctalia.UmbrielSharePicker$"
+default_floating = true
+default_floating_size_px = { width = 800, height = 600 }
+default_focused = true
+border_width = 1
+shadow = false
+
+# Observed namespaces (umbriel layers): every Noctalia surface is solid by
+# design (shell.toml: transparency_mode = "solid", compositor_blur = false),
+# so blur is OFF for all of them — including their popups, which would
+# otherwise blur the live content behind menus/tooltips.
+[[layer_rule]]
+match.namespace = "^noctalia-"
+blur = false
+blur_popups = false
+
+# The wallpaper surface covers the whole output: never let it cast a dim.
+[[layer_rule]]
+match.namespace = "^noctalia-wallpaper$"
+dim_behind = 0.0

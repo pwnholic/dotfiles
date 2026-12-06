@@ -1,0 +1,81 @@
+# ~/.config/git/config -- global Git configuration.
+#
+# Git reads this file natively from $XDG_CONFIG_HOME/git/config. Because this
+# file exists and ~/.gitconfig does not, `git config --global` writes here too.
+# Identity is intentionally left unset: fill it in with your own values, or
+# Git will refuse to create commits.
+
+[user]
+	name = pwnholic
+	email = wigtono41@gmail.com
+	# name = Your Name
+	# email = you@example.com
+	# signingkey = <fingerprint>
+
+[init]
+	defaultBranch = main
+
+[pull]
+	rebase = true
+
+[rebase]
+	autoStash = true
+
+[push]
+	default = simple
+	autoSetupRemote = true
+
+[fetch]
+	prune = true
+
+[core]
+	editor = nvim
+	abbrev = auto
+	autocrlf = input
+	sshCommand = ssh -F ~/.config/ssh/config
+
+[color]
+	ui = auto
+
+[color "diff"]
+	moved = blue dim
+
+[log]
+	decorate = short
+	date = iso
+
+[status]
+	short = true
+	branch = true
+
+[diff]
+	algorithm = histogram
+	colorMoved = default
+
+[merge]
+	conflictStyle = zdiff3
+
+[rerere]
+	enabled = true
+
+# In-memory credential cache only. The socket lives under
+# $XDG_CACHE_HOME/git/credential unless ~/.git-credential-cache exists.
+# Replace with pass-git-helper or another helper if you prefer.
+[credential]
+	helper = cache --timeout=3600
+
+[filter "lfs"]
+	clean = git-lfs clean -- %f
+	smudge = git-lfs smudge -- %f
+	process = git-lfs filter-process
+	required = true
+
+[alias]
+	st = status -sb
+	co = checkout
+	br = branch
+	lg = log --oneline --graph --decorate
+	last = log -1 HEAD
+	unstage = restore --staged
+	amend = commit --amend --no-edit
+	up = pull --rebase --autostash

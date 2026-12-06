@@ -1,0 +1,32 @@
+# General — mod key, Xwayland, focus policy. Restart-only keys are marked.
+# Machine: Huawei/ASUS laptop, eDP-1 1920x1200@144Hz, Intel iGPU drives the
+# panel (card1), RTX 5050 for games, MOSART 2.4G mouse + ASCF1201 touchpad.
+
+[general]
+autostart = ["noctalia"] # restart-only; shell at login (no terminal)
+mod_key = "Super"
+xwayland = true
+# Sharp X11 apps/games: they see physical resolutions (restart-only).
+xwayland_native_resolution = true
+xwayland_xsettings = true
+xwayland_primary_output = "eDP-1" # X11 games enumerate this panel's modes
+# Panel is driven by Intel; keep the NVIDIA implicit-sync workaround on
+# (default) for any output composed on the dGPU.
+nvidia_sync_workaround = true
+show_cheatsheet = false
+focus_on_activate = false
+attach_modal_dialogs = true
+honor_restored_maximize = false
+
+# Environment (restart-only): native Wayland for toolkits that support it.
+[environment]
+ELECTRON_OZONE_PLATFORM_HINT = "auto"
+SDL_VIDEODRIVER = "wayland"
+QT_QPA_PLATFORM = "wayland;xcb"
+MOZ_ENABLE_WAYLAND = "1"
+
+# Lid events: remove the panel from the desktop while closed (clamshell),
+# restore on open. Workspaces evacuate to any other output and return.
+[events]
+lid_close = "umbriel msg output-disable eDP-1"
+lid_open = "umbriel msg output-enable eDP-1"

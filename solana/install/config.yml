@@ -1,0 +1,5 @@
+---
+update_poll_secs: 3600
+explicit_release: !Channel stable
+releases_dir: /home/pwnholic/.local/share/solana/releases
+active_release_dir: /home/pwnholic/.local/share/solana/active_release

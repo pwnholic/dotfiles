@@ -1,0 +1,24 @@
+# Hooks — journal breadcrumbs + session/battery automation.
+[hooks]
+started = "logger -t noctalia-hooks 'shell started'"
+colors_changed = "logger -t noctalia-hooks 'palette resolved; templates applied'"
+theme_mode_changed = "logger -t noctalia-hooks \"theme mode: $NOCTALIA_THEME_MODE\""
+wallpaper_changed = "logger -t noctalia-hooks \"wallpaper $NOCTALIA_WALLPAPER_CONNECTOR: $NOCTALIA_WALLPAPER_PATH\""
+# Lock: pause media and hide the dock (no built-in for these two). DND while
+# locked is the built-in [lockscreen].dnd in services.toml.
+session_locked = [
+  "noctalia msg media pause",
+  "noctalia msg dock-hide",
+  "logger -t noctalia-hooks 'session locked'",
+]
+session_unlocked = [
+  "noctalia msg dock-show",
+  "logger -t noctalia-hooks 'session unlocked'",
+]
+# Battery: critical suspend at 5% while discharging, once per discharge cycle.
+# The 20% low warning is the built-in [battery].warning_threshold escalation.
+battery_percentage_changed = ["~/.config/noctalia/hooks/battery-critical.sh"]
+# Power policy: power-saver on battery, balanced on AC.
+battery_discharging = "~/.config/noctalia/hooks/power-policy.sh discharging"
+battery_charging = "~/.config/noctalia/hooks/power-policy.sh charging"
+power_profile_changed = "logger -t noctalia-hooks \"power profile: $NOCTALIA_POWER_PROFILE_PREVIOUS -> $NOCTALIA_POWER_PROFILE ($NOCTALIA_POWER_PROFILE_ORIGIN)\""

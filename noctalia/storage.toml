@@ -1,0 +1,7 @@
+# Encrypted storage — keyring-free (no Secret Service provider installed).
+# Master key: 32 random bytes, chmod 600. Clipboard history + notification
+# history persist across reboots without gnome-keyring.
+# Docs: https://docs.noctalia.dev/noctalia/configuration/secret-service/
+[storage]
+key_source = "file"
+key_file = "/home/pwnholic/.config/noctalia/storage.key"

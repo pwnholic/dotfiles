@@ -1,0 +1,157 @@
+# Bar widgets — VSCode Ayu Dark UI semantics (palettes/ayu.json).
+# Rule: label text is Ayu fg (#bfbdb6) everywhere; only ICONS carry a status
+# colour, and only from the Ayu palette (primary/secondary/tertiary/error).
+# Editor syntax hexes (#59c2ff etc.) stay in theme.toml custom_colors for the
+# omp template — they are not UI colours.
+
+# Taskbar (start lane). Promoted from GUI overrides so settings live in one folder.
+[widget.taskbar]
+hide_empty_workspaces = true
+item_spacing = 1
+only_active_workspace = true
+
+
+# Workspaces: minimal text, Ayu comment grey for the inactive slots.
+[widget.workspaces]
+style = "minimal"
+label_source = "name"
+max_label_chars = 3
+hide_when_empty = true
+separator = "•"
+separator_color = "on_surface_variant" # #5a6378 Ayu comment
+focused_color = "primary"              # #e6b450 accent
+occupied_color = "on_surface"          # #bfbdb6
+empty_color = "on_surface_variant"
+urgent_color = "error"
+focused_output_only = true
+
+# Sysmon accordion: CPU % at rest; temp/RAM/GPU on hover.
+[widget.sysmon]
+stat = "cpu_usage"
+visualization = "none"
+show_value = true
+label_show_units = true
+label_min_width = 30.0
+color = "on_surface"
+icon_color = "primary"
+highlight_color = "error"
+
+[widget.temp]
+type = "sysmon"
+stat = "cpu_temp"
+visualization = "none"
+show_value = true
+label_min_width = 28.0
+color = "on_surface"
+icon_color = "primary"
+highlight_color = "error"
+
+[widget.ram]
+type = "sysmon"
+stat = "ram_pct"
+visualization = "none"
+show_value = true
+label_show_units = true
+label_min_width = 30.0
+color = "on_surface"
+icon_color = "primary"
+highlight_color = "error"
+
+[widget.gpu]
+type = "sysmon"
+stat = "gpu_usage"
+visualization = "none"
+show_value = true
+label_show_units = true
+label_min_width = 30.0
+color = "on_surface"
+icon_color = "primary"
+highlight_color = "error"
+
+# Media only while something is actually playing.
+[widget.media]
+max_length = 180.0
+title_scroll = "none"
+hide_when_no_media = true
+hide_when_idle = true
+color = "on_surface"
+icon_color = "tertiary"
+
+# Audio: speaker % and mic % both always visible (shared capsule).
+[widget.volume]
+peek = false
+color = "on_surface"
+icon_color = "primary"
+
+[widget.mic]
+type = "volume"
+device = "input"
+peek = false
+color = "on_surface"
+icon_color = "primary"
+
+[widget.battery]
+display_mode = "glyph"
+show_label = true
+label_content = "percent"
+peek = false
+color = "on_surface"
+icon_color = "primary"    # warning_color takes over when low
+
+# Brightness: glyph + percent label, revealed beside battery on hover.
+[widget.brightness]
+show_glyph = true
+show_label = true
+peek = false
+color = "on_surface"
+icon_color = "primary"
+
+# Network: glyph at rest; SSID reveals on hover.
+[widget.network]
+peek = true
+color = "on_surface"
+icon_color = "primary"
+
+# Internet speed: download (arrow-down) + upload (arrow-up), compact units.
+[widget.net-speed]
+type = "sysmon"
+stat = "net_rx"
+visualization = "none"
+show_value = true
+glyph = "arrow-down"
+network_speed_unit = "auto"
+network_speed_compact = true
+network_speed_decimal_places = 1
+label_min_width = 28.0
+color = "on_surface"
+icon_color = "secondary"
+
+[widget.net-tx]
+type = "sysmon"
+stat = "net_tx"
+visualization = "none"
+show_value = true
+glyph = "arrow-up"
+network_speed_unit = "auto"
+network_speed_compact = true
+network_speed_decimal_places = 1
+label_min_width = 28.0
+color = "on_surface"
+icon_color = "tertiary"
+
+# Bluetooth: only present while a device is connected (inside accordion).
+[widget.bluetooth]
+hide_when_no_connected_device = true
+color = "on_surface"
+icon_color = "primary"
+
+# Privacy: zero ink and zero capsule unless mic/cam/screen is captured.
+[widget.privacy]
+hide_inactive = true
+active_color = "error"
+
+# Clock: full day + date • 24h:minute.
+[widget.clock]
+format = "{:%A %d %B • %H:%M}"
+tooltip_format = "{:%A, %B %d, %Y}"
+color = "on_surface"
