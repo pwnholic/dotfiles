@@ -96,14 +96,8 @@ __cmd_abbr bb 'bun run build'
 __cmd_abbr bd 'bun dev'
 __cmd_abbr btst 'bun test'
 
-# Navigation
-# Triggers starting with `-` need `--` so abbr does not read them as flags.
-abbr --add -- - 'cd -'
-abbr --add -- ... 'cd ../..'
-abbr --add -- .... 'cd ../../..'
-__cmd_abbr dl 'cd ~/Downloads'
-__cmd_abbr cfg 'cd ~/.config'
-__cmd_abbr pj 'cd ~/Vault'
+## Paru
+__cmd_abbr prsync 'paru -Syyu && limine-enroll-config && limine-update'
 
 # Computed expansions (fish >= 3.6)
 if string match -qr '^([3-9]\.[6-9]|[1-9][0-9]+\.)' -- $FISH_VERSION

@@ -116,5 +116,9 @@ for d in $local_bin $cargo_bin $bun_bin $go_bin $uv_bin $avm_bin \
 end
 test (count $dirs) -gt 0; and fish_add_path -P -p $dirs
 
+if not set -q SSH_AUTH_SOCK; or not ssh-add -l >/dev/null 2>&1
+    eval (ssh-agent -c) >/dev/null
+end
+
 # A broken parent environment must never leave the shell without /usr/bin.
 contains -- /usr/bin $PATH; or set -gx PATH /usr/bin $PATH
