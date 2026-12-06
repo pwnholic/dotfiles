@@ -35,3 +35,6 @@ set -g fish_greeting
 
 # opencode's bin dir lives in conf.d/00-environment.fish (PATH section)
 # so every shell sees it, not only interactive ones.
+
+# Added by codebase-memory-mcp install
+fish_add_path /home/pwnholic/.local/bin

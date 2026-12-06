@@ -2,10 +2,10 @@
 [wallpaper]
 enabled = true
 fill_mode = "fit"
-transition = ["fade"]                            # single cheap effect, no random shader pool
+transition = ["fade"]                                    # single cheap effect, no random shader pool
 transition_duration = 600.0
-transition_on_startup = false                    # first frame immediate; no startup fade redraw
-directory = "/home/pwnholic/Pictures/Wallpapers"
+transition_on_startup = false                            # first frame immediate; no startup fade redraw
+directory = "/home/pwnholic/.config/noctalia/wallpapers"
 edge_smoothness = 0.2
 
 [wallpaper.automation]
@@ -13,10 +13,10 @@ enabled = true         # no periodic re-decode/re-theme
 interval_seconds = 600
 
 [wallpaper.default]
-path = "/home/pwnholic/Pictures/Wallpapers/wallhaven-m0jx5n.jpg"
+path = "/home/pwnholic/.config/noctalia/wallpapers/wallhaven-ox678m.jpg"
 
 [wallpaper.last]
-path = "/home/pwnholic/Pictures/Wallpapers/wallhaven-m0jx5n.jpg"
+path = "/home/pwnholic/.config/noctalia/wallpapers/wallhaven-ox678m.jpg"
 
 [wallpaper.monitors.eDP-1]
-path = "/home/pwnholic/Pictures/Wallpapers/wallhaven-m0jx5n.jpg"
+path = "/home/pwnholic/.config/noctalia/wallpapers/wallhaven-ox678m.jpg"

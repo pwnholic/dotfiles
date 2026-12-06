@@ -16,18 +16,23 @@ sync_color_scheme = true        # GTK/Qt/Electron apps follow dark mode
 [theme.templates]
 enable_builtin_templates = true
 builtin_ids = ["btop", "gtk3", "gtk4", "kitty", "luciole", "qt", "umbriel"]
-# Zed tidak pakai template lagi: tema statis persis VSCode Ayu di
-# zed/themes/ayu-vscode.json (lihat settings.json zed).
 enable_community_templates = true
+community_ids = [
+  "opencode",
+  "obsidian",
+  "fastfetch",
+  "bat",
+  "eza",
+  "fzf",
+  "herdr",
+  "tuios",
+  "yazi",
+]
 
-# omp TUI theme (catalog: ~/.local/share/omp/agent/themes/<name>.json,
-# selected via theme.dark in ~/.local/share/omp/agent/config.yml).
 [theme.templates.user.omp-tui]
 input_path = "templates/omp-theme.json"
 output_path = "~/.local/share/omp/agent/themes/noctalia.json"
 
-# Hue syntax Ayu persis untuk template omp (blend = false: jangan digeser
-# ke arah palette). Token: colors.ayu_<name>.default.hex
 [theme.templates.custom_colors.ayu_keyword]
 color_dark = "#ff8f40"
 color_light = "#fa8532"

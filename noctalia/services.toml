@@ -3,6 +3,8 @@
 
 [audio]
 enable_sounds = true
+enable_notification_sounds = true
+sound_theme = "noctalia-custom"
 sound_volume = 0.4
 enable_overdrive = true
 # Spectrum rate: only analyses while audio plays; the visualizer redraws
@@ -38,6 +40,36 @@ show_progress_bar = true
 width = 360
 max_visible = 3
 history_retention_hours = 24
+filter_order = ["battery-critical", "noctalia-errors", "critical-important"]
+
+[notification.filter.battery-critical]
+enabled = true
+match = "Battery"
+allowed_urgencies = ["critical"]
+show_toast = true
+save_history = true
+play_sound = false
+bypass_dnd = true
+allow_permanent = true
+
+[notification.filter.noctalia-errors]
+enabled = true
+match = "Noctalia"
+allowed_urgencies = ["critical"]
+show_toast = true
+save_history = true
+play_sound = true
+bypass_dnd = true
+allow_permanent = true
+
+[notification.filter.critical-important]
+enabled = true
+allowed_urgencies = ["critical"]
+show_toast = true
+save_history = true
+play_sound = true
+bypass_dnd = true
+allow_permanent = true
 
 [osd]
 enabled = true

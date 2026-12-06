@@ -11,12 +11,12 @@ clipboard_history_max_entries = 200
 telemetry_enabled = false
 settings_show_advanced = true
 settings_expand_all_groups = true
-setup_wizard_enabled = false                                           # declarative setup; jangan buka wizard
-avatar_path = "/home/pwnholic/Downloads/photo_2026-11-25_11-44-40.jpg"
+setup_wizard_enabled = false                                             # declarative setup; jangan buka wizard
+avatar_path = "/home/pwnholic/.config/noctalia/wallpapers/face/face.jpg"
 polkit_agent = true
-corner_radius_scale = 0.0                                              # square corners everywhere
-popup_shadows = false                                                  # no drop-shadow blur behind popups/menus
-shared_gl_context = true                                               # one EGL context group: textures uploaded once
+corner_radius_scale = 0.0                                                # square corners everywhere
+popup_shadows = false                                                    # no drop-shadow blur behind popups/menus
+shared_gl_context = true                                                 # one EGL context group: textures uploaded once
 
 [shell.greeter_sync]
 auto_sync = false

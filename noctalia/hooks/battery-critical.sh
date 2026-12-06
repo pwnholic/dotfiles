@@ -16,7 +16,10 @@ mkdir -p "$state_dir"
 if (( percent <= 5 )); then
   [[ -e "$marker" ]] && exit 0
   touch "$marker"
-  notify-send -u critical "Battery critical" "${percent}% — suspending to protect data."
+  # Play the alarm before suspending. The [notification.filter.battery-critical]
+  # rule mutes Noctalia's normal bell for battery critical notifications.
+  pw-play "$HOME/.config/noctalia/sounds/mixkit-orchestral-emergency-alarm-2974.wav" || true
+  notify-send -a Battery -u critical "Battery critical" "${percent}% — suspending to protect data."
   logger -t noctalia-hooks "battery critical ${percent}%: lock-and-suspend"
   noctalia msg session lock
   systemctl suspend
