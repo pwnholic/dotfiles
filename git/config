@@ -1,81 +1,138 @@
-# ~/.config/git/config -- global Git configuration.
+# ~/.config/git/config — global git configuration.
 #
-# Git reads this file natively from $XDG_CONFIG_HOME/git/config. Because this
-# file exists and ~/.gitconfig does not, `git config --global` writes here too.
-# Identity is intentionally left unset: fill it in with your own values, or
-# Git will refuse to create commits.
+# Why here: git reads $XDG_CONFIG_HOME/git/config natively (default
+# ~/.config/git/config), same precedence as ~/.gitconfig. Keeps a dotfile
+# out of $HOME. `git config --global` still writes to ~/.gitconfig, which
+# takes precedence over this file — anything set there wins.
+#
+# Sections: identity · signing · credentials · display · diffs · history &
+#           merges · network · core · advice · aliases
+#
+# After editing:  git config --global --list --show-origin   (must parse cleanly)
 
+# ===================== identity =====================
+# From the GPG key on this machine (gpg --list-secret-keys).
 [user]
 	name = pwnholic
 	email = wigtono41@gmail.com
-	# name = Your Name
-	# email = you@example.com
-	# signingkey = <fingerprint>
+	signingkey = 433F4D89F8AEE365
 
-[init]
-	defaultBranch = main
+# ===================== signing =====================
+[commit]
+	gpgsign = true
+[tag]
+	forcesignannotated = true
+[gpg]
+	format = openpgp
+	# pinentry needs GPG_TTY; fish exports it (conf.d/03-shell-env.fish).
 
-[pull]
-	rebase = true
+# ===================== credentials =====================
+# HTTPS credentials from `pass` via pass-git-helper.
+# Host → pass-path mapping: ~/.config/pass-git-helper/git-pass-mapping.ini
+[credential]
 
-[rebase]
-	autoStash = true
-
-[push]
-	default = simple
-	autoSetupRemote = true
-
-[fetch]
-	prune = true
-
-[core]
-	editor = nvim
-	abbrev = auto
-	autocrlf = input
-	sshCommand = ssh -F ~/.config/ssh/config
-
+# ===================== display =====================
 [color]
 	ui = auto
-
 [color "diff"]
-	moved = blue dim
-
+	moved = "blue dim"
+	oldMoved = "blue dim"
 [log]
 	decorate = short
-	date = iso
-
+	date = relative
+[core]
+	abbrev = auto
+	editor = nvim
 [status]
 	short = true
 	branch = true
+[column]
+	ui = auto
 
+# ===================== diffs =====================
 [diff]
+	renames = copies
+	mnemonicPrefix = true
 	algorithm = histogram
-	colorMoved = default
 
+# ===================== history & merges =====================
+[init]
+	defaultBranch = main
 [merge]
-	conflictStyle = zdiff3
-
+	tool = vimdiff
+	conflictstyle = zdiff3
 [rerere]
 	enabled = true
+	autoupdate = true
+[pull]
+	rebase = true
+[rebase]
+	autoStash = true
+	# forkPoint is a plain boolean (true/false). Any other value is FATAL for
+	# every `git rebase` — including `git pull` (pull.rebase=true) and the
+	# rebase paru runs on every AUR clone.
+	forkPoint = true
+	missingCommitsCheck = error
+[fetch]
+	prune = true
+	writeCommitGraph = true
+[push]
+	default = simple
+	autoSetupRemote = true
+[branch]
+	autoSetupMerge = true
+[tag]
+	sort = -creatordate
+[help]
+	autocorrect = prompt
 
-# In-memory credential cache only. The socket lives under
-# $XDG_CACHE_HOME/git/credential unless ~/.git-credential-cache exists.
-# Replace with pass-git-helper or another helper if you prefer.
-[credential]
-	helper = cache --timeout=3600
+# ===================== network =====================
+[http]
+	lowSpeedLimit = 1000
+	lowSpeedTime = 30
+	postBuffer = 524288000
 
-[filter "lfs"]
-	clean = git-lfs clean -- %f
-	smudge = git-lfs smudge -- %f
-	process = git-lfs filter-process
-	required = true
+# ===================== core =====================
+# [core] appears twice on purpose: display keys above, behaviour keys here.
+# Git merges sections; both are read.
+[core]
+	ignorecase = false
+	untrackedCache = true
+	fsmonitor = false
+	commitGraph = true
+	excludesfile = ~/.config/git/ignore
 
+# ===================== advice =====================
+[advice]
+	pushNonFastForward = true
+	statusHints = false
+	detachedHead = false
+
+# ===================== aliases =====================
+# Shell-level abbrs live in fish (conf.d/30-abbr.fish); these are for
+# contexts without fish (editors, scripts, other shells).
 [alias]
 	st = status -sb
 	co = checkout
-	br = branch
-	lg = log --oneline --graph --decorate
-	last = log -1 HEAD
-	unstage = restore --staged
-	amend = commit --amend --no-edit
-	up = pull --rebase --autostash
+	br = branch -vv
+	ci = commit
+	cm = commit -m
+	ca = commit --amend
+	unstage = reset HEAD --
+	last = log -1 --stat
+	undo = reset --soft HEAD~1
+	lg = log --oneline --graph --decorate --all
+	contributors = shortlog -sn --all
+	ida = "!f() { x=\"/home/pwnholic/ida-pro-9.5/tools/teams/git-ida\"; if [ -x \"$x\" ]; then cd \"${GIT_PREFIX:-.}\" || exit; exec \"$x\" \"$@\"; fi; echo \"git-ida: $x not found (IDA was moved or uninstalled).\" >&2; echo \"Start IDA to repair alias.ida, or point alias.ida at a git-ida binary, then retry.\" >&2; exit 1; }; f"
+[filter "git-ida"]
+	clean = git ida clean %f
+	smudge = git ida smudge %f
+	required = true
+[merge "git-ida"]
+	name = git-ida 3-way merge
+	driver = git ida merge %O %A %B %L %P
+[diff "git-ida"]
+	name = git-ida structural diff
+	command = git ida diff
+[difftool "ida"]
+	cmd = git ida difftool \"$LOCAL\" \"$REMOTE\" \"$MERGED\"

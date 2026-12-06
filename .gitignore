@@ -84,6 +84,8 @@
 # ---- ALLOW: only these files are committed ------------------------------
 # shell
 !/fish/config.fish
+!/fish/fish_plugins
+!/fish/README.md
 !/fish/conf.d/*.fish
 !/fish/functions/*.fish
 !/fish/completions/*.fish

@@ -1,8 +1,8 @@
 # 30-keys.fish -- abbreviations and custom key bindings. Interactive only.
 #
 # Loads after 20-tools.fish so custom bindings win over tool bindings.
-# Abbreviations use fish's default command position: they expand only as the
-# command word, so `echo cat` never becomes `cat -n`.
+# Abbreviations use fish's default command position: they expand only as
+# the command word, so `echo cat` never becomes `cat -n`.
 #
 # Deliberately NOT shadowed: `ps` (typing `ps aux` must not become
 # `pacman -Ss aux`). If you want pacman search, use `pss`.
@@ -96,7 +96,7 @@ __cmd_abbr bb 'bun run build'
 __cmd_abbr bd 'bun dev'
 __cmd_abbr btst 'bun test'
 
-## Paru
+# Paru
 __cmd_abbr prsync 'paru -Syyu && limine-enroll-config && limine-update'
 
 # Computed expansions (fish >= 3.6)
@@ -125,7 +125,7 @@ bind -M default ctrl-l 'clear; commandline -f repaint'
 bind -M insert alt-. history-token-search-backward
 
 # Ctrl-O: fzf file picker into the command line.
-if type -q fzf
+if type -q fzf; and __fish_enabled fzf
     bind -M insert ctrl-o 'commandline -i (fzf | string escape); commandline -f repaint'
 end
 

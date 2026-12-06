@@ -1,5 +1,5 @@
 ---
 update_poll_secs: 3600
-explicit_release: !Channel stable
-releases_dir: /home/pwnholic/.local/share/solana/releases
-active_release_dir: /home/pwnholic/.local/share/solana/active_release
+explicit_release: !Semver 4.1.2
+releases_dir: /home/pwnholic/.local/share/solana/install/releases
+active_release_dir: /home/pwnholic/.local/share/solana/install/active_release

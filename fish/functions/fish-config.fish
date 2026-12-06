@@ -55,6 +55,11 @@ function fish-config --description 'Inspect and check the fish configuration'
             echo "Ctrl-R     : "(bind -M insert \cr 2>/dev/null | string replace -r '^bind -M insert ctrl-r ' '' | string replace -r '^bind .* ' '' | head -1)
             echo "/ (normal) : "(bind -M default / 2>/dev/null | string replace -r '^bind .* ' '' | head -1)
             echo "abbr       : "(abbr --show 2>/dev/null | count)
+            set -l off
+            for t in starship fzf atuin zoxide direnv fnm vi
+                __fish_enabled $t; or set -a off $t
+            end
+            echo "disabled   : "(test (count $off) -gt 0; and string join ', ' $off; or echo none)
             echo "PATH       :"
             for p in $PATH
                 echo "  $p"

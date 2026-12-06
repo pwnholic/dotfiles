@@ -1,47 +1,54 @@
-# sol — manage the Solana toolchain on this machine.
+# sol -- manage the Solana tools installed on this machine.
+#
+# Only installed components are managed here (inventory, 2026-12-06):
+#   agave      solana CLI 4.4.2 + cargo-build-sbf + spl-token, tarball
+#              from github.com/anza-xyz/agave releases ->
+#              $XDG_DATA_HOME/solana/releases/<ver>, active_release
+#              symlink, sha256 checked against the release .yml manifest.
+#              Ships solana, solana-keygen, cargo-build-sbf, spl-token,
+#              solana-test-validator.
+#   avm        cargo +stable install --git https://github.com/otter-sec/anchor
+#              avm --locked --force (STABLE toolchain, never the default)
+#   anchor     avm install <ver> && avm use <ver> (prebuilt binary,
+#              falls back to --from-source; see update case below)
+#   surfpool   binary from github.com/solana-foundation/surfpool
+#              releases -> ~/.local/bin/surfpool
+#
+# Deliberately NOT managed (not installed here -- add a component only
+# when it actually gets installed): trident, solana-verify.
 #
 # Usage:
-#   sol status            every component: installed version, path, health
+#   sol status            every managed component: version, path, health
 #   sol versions          compact one-line-per-component table (for reports)
 #   sol env               Solana-related env vars and directories
-#   sol doctor [--fix]    PATH, env, SBF toolchain, platform-tools, Docker;
+#   sol doctor [--fix]    PATH, agave binaries, platform-tools, anchor/avm;
 #                         --fix also runs `cargo build-sbf --install-only`
 #   sol latest            newest stable release on GitHub vs installed
-#   sol update <comp>|all update one component; never touches the Rust default
-#                         toolchain, /usr/bin/node, or any fish config
-#   sol completions       regenerate fish completions for every CLI
-#
-# Components (how `update` works — verified against upstream sources):
-#   agave      tarball from github.com/anza-xyz/agave releases ->
-#              $XDG_DATA_HOME/solana/releases/<ver>, `active_release`
-#              symlink, sha256 checked against the release .yml manifest.
-#              `agave-install update` is NOT used: it requires
-#              ~/.config/solana/install/config.yml, which a tarball install
-#              does not create.
-#   avm        cargo +stable install --git https://github.com/otter-sec/anchor
-#              avm --locked --force   (STABLE toolchain, never the default)
-#   anchor     avm install <ver> && avm use <ver>   (prebuilt binary)
-#   surfpool   binary from github.com/solana-foundation/surfpool releases →
-#              ~/.local/bin/surfpool  (bypasses run.surfpool.run, which
-#              appends to config.fish)
-#   trident    cargo +stable install trident-cli --locked
-#   verify     cargo +stable install solana-verify --locked
+#   sol update <comp>|all update one installed component; never touches
+#                         the Rust default toolchain, /usr/bin/node, or
+#                         any fish config
+#   sol completions       regenerate fish completions for installed CLIs
+#                         (avm, anchor, surfpool -- see the case below for
+#                         why solana itself is skipped)
 #
 # Rules: fish builtins only (string/path/test/math); network only in
 # `latest`/`update`; no sudo; never prints keypair bytes.
 #
 # Errors handled:
-#   - binary missing                → shown as "—"
-#   - GitHub unreachable            → "?(offline)", update aborts
-#   - sha256 mismatch (agave)       → abort, old release untouched
-#   - unknown component/arg         → usage, return 1
+#   - binary missing                -> shown as "---" in status; update of
+#                                      that component refuses to run
+#   - GitHub unreachable            -> "?(offline)", update aborts
+#   - sha256 mismatch (agave)       -> abort, old release untouched
+#   - unknown/uninstalled component -> usage, return 1
+#   - anchor completions hangs      -> 20s timeout in `completions`;
+#                                      the previous completion file is kept
 #
 # NB fish pitfalls (all have bitten this file before):
-#   `${VAR:-def}` is BASH → `set -l x $VAR; test -n "$x"; or set -l x def`.
+#   `${VAR:-def}` is BASH -> `set -l x $VAR; test -n "$x"; or set -l x def`.
 #   A regex starting with `-` needs `--` before it or it is read as a flag.
-#   `type -q` does not accept an absolute path → use `test -x`.
+#   `type -q` does not accept an absolute path -> use `test -x`.
 
-function sol --description 'Manage the Solana toolchain (status, update, doctor)'
+function sol --description 'Manage the installed Solana toolchain (status, update, doctor)'
     set -l cmd status
     test (count $argv) -ge 1; and set -l cmd $argv[1]
 
@@ -59,21 +66,21 @@ function sol --description 'Manage the Solana toolchain (status, update, doctor)
     set -l pt_root $SOLANA_PLATFORM_TOOLS_DIR
     test -n "$pt_root"; or set pt_root $HOME/.cache/solana/platform-tools
 
-    # __sol_ver <path> — first line of `<path> --version`, or "—"
+    # __sol_ver <path> -- first line of `<path> --version`, or "---"
     function __sol_ver
         test -x $argv[1]; or begin
-            echo "—"
+            echo ---
             return 1
         end
         command $argv[1] --version 2>/dev/null | head -1 | string trim
     end
-    # __sol_onpath <name> — resolve a command on PATH to its path, or "—"
+    # __sol_onpath <name> -- resolve a command on PATH to its path, or "---"
     # (`type -pq` is not a valid combination: -q prints nothing, -p prints
     # the path; use -p alone and fall back on failure.)
     function __sol_onpath
-        type -p $argv[1] 2>/dev/null; or echo "—"
+        type -p $argv[1] 2>/dev/null; or echo ---
     end
-    # __sol_anchor_ver — version of the AVM-managed anchor binary.
+    # __sol_anchor_ver -- version of the AVM-managed anchor binary.
     # Runs $AVM_HOME/bin/anchor-<ver> directly: the `anchor` stub wraps avm, which
     # performs a platform-tools/network check on every call (slow, and it tries
     # to install when the GitHub API is rate-limited). `sol` stays offline.
@@ -81,7 +88,7 @@ function sol --description 'Manage the Solana toolchain (status, update, doctor)
         # fish locals are NOT visible to called functions: take the dir as $argv[1]
         set -l b (path filter -f $argv[1]/bin/anchor-* | sort -V | tail -1)
         test -n "$b"; or begin
-            echo "—"
+            echo ---
             return 1
         end
         __sol_strip (__sol_ver $b)
@@ -91,7 +98,7 @@ function sol --description 'Manage the Solana toolchain (status, update, doctor)
             | string match -r '"tag_name":\s*"[^"]+"' | string replace -r '.*"([^"]+)"$' '$1')
         test -n "$tag"; and echo $tag; or echo "?(offline)"
     end
-    # __sol_strip <ver-string> — "solana-cli 4.4.2 (src:…)" → "4.4.2"
+    # __sol_strip <ver-string> -- "solana-cli 4.4.2 (src:...)" -> "4.4.2"
     function __sol_strip
         string replace -ri '^[a-z][a-z-]* ' '' -- $argv[1] | string replace -r ' \(.*' '' | string replace -r -- '-x86_64.*' ''
     end
@@ -100,28 +107,24 @@ function sol --description 'Manage the Solana toolchain (status, update, doctor)
         case status versions
             set -l agave (__sol_strip (__sol_ver $sol_bin/solana))
             set -l sbf (__sol_strip (__sol_ver $sol_bin/cargo-build-sbf))
-            set -l avmv (__sol_strip (__sol_ver (string replace '—' "$cargo_bin/avm" -- (__sol_onpath avm))))
+            set -l avmv (__sol_strip (__sol_ver (string replace -- '---' "$cargo_bin/avm" (__sol_onpath avm))))
             set -l anchorv (__sol_anchor_ver $avm_home)
-            set -l surf (__sol_strip (__sol_ver (string replace '—' "$HOME/.local/bin/surfpool" -- (__sol_onpath surfpool))))
-            set -l trid (__sol_strip (__sol_ver (string replace '—' "$cargo_bin/trident" -- (__sol_onpath trident))))
-            set -l ver (__sol_strip (__sol_ver (string replace '—' "$cargo_bin/solana-verify" -- (__sol_onpath solana-verify))))
+            set -l surf (__sol_strip (__sol_ver (string replace -- '---' "$HOME/.local/bin/surfpool" (__sol_onpath surfpool))))
             set -l spl (__sol_strip (__sol_ver $sol_bin/spl-token))
             set -l rust (rustc +stable --version 2>/dev/null | awk '{print $2}')
             set -l rustdef (rustup default 2>/dev/null | string replace -r ' \(default\)' '' | string replace -r -- '-x86_64.*' '')
 
             if test "$cmd" = versions
-                printf '%-10s %s\n' agave "$agave" sbf "$sbf" avm "$avmv" anchor "$anchorv" surfpool "$surf" trident "$trid" verify "$ver" spl-token "$spl" rust-stable "$rust" rust-default "$rustdef"
+                printf '%-10s %s\n' agave "$agave" sbf "$sbf" avm "$avmv" anchor "$anchorv" surfpool "$surf" spl-token "$spl" rust-stable "$rust" rust-default "$rustdef"
                 return 0
             end
 
-            echo "Solana toolchain"
+            echo "Solana toolchain (installed only)"
             printf '  %-10s %-14s %s\n' agave "$agave" "$sol_bin/solana"
             printf '  %-10s %-14s %s\n' sbf "$sbf" "$sol_bin/cargo-build-sbf"
             printf '  %-10s %-14s %s\n' avm "$avmv" (__sol_onpath avm)
             printf '  %-10s %-14s %s\n' anchor "$anchorv" (__sol_onpath anchor)
             printf '  %-10s %-14s %s\n' surfpool "$surf" (__sol_onpath surfpool)
-            printf '  %-10s %-14s %s\n' trident "$trid" (__sol_onpath trident)
-            printf '  %-10s %-14s %s\n' verify "$ver" (__sol_onpath solana-verify)
             printf '  %-10s %-14s %s\n' spl-token "$spl" "$sol_bin/spl-token"
             echo
             echo "Rust       stable=$rust  default=$rustdef  (SBF uses platform-tools rustc, not these)"
@@ -139,7 +142,7 @@ function sol --description 'Manage the Solana toolchain (status, update, doctor)
             echo "directories:"
             echo "  cli config  $HOME/.config/solana/cli/config.yml"
             echo "  releases    $sol_root/releases/"
-            echo "  active      $sol_root/active_release → "(path resolve $sol_root/active_release 2>/dev/null; or echo "—")
+            echo "  active      $sol_root/active_release -> "(path resolve $sol_root/active_release 2>/dev/null; or echo "---")
             echo "  platform    $pt_root/"
             echo "  avm         $avm_home"
 
@@ -149,65 +152,50 @@ function sol --description 'Manage the Solana toolchain (status, update, doctor)
             contains -- --fix $argv; and set fix 1
             echo doctor
             if contains -- $sol_bin $PATH
-                echo "  ✔ PATH has $sol_bin"
+                echo "  OK PATH has $sol_bin"
             else
-                echo "  ✘ PATH lacks $sol_bin — check conf.d/00-environment.fish" >&2
+                echo "  XX PATH lacks $sol_bin -- check conf.d/00-environment.fish" >&2
                 set bad (math $bad + 1)
             end
             for b in solana solana-keygen cargo-build-sbf spl-token solana-test-validator
                 if test -x $sol_bin/$b
-                    echo "  ✔ $b"
+                    echo "  OK $b"
                 else
-                    echo "  ✘ $b missing in $sol_bin" >&2
+                    echo "  XX $b missing in $sol_bin" >&2
                     set bad (math $bad + 1)
                 end
             end
             for v in SOLANA_PLATFORM_TOOLS_DIR
                 if test -n "$$v"
-                    echo "  ✔ $v = $$v"
+                    echo "  OK $v = $$v"
                 else
-                    echo "  ✘ $v unset — re-login or: systemctl --user set-environment" >&2
+                    echo "  XX $v unset -- re-login or: systemctl --user set-environment" >&2
                     set bad (math $bad + 1)
                 end
             end
             set -l pt_dirs
             test -d $pt_root; and set pt_dirs (path filter -d $pt_root/*)
             if test (count $pt_dirs) -gt 0
-                echo "  ✔ platform-tools present under $pt_root"
+                echo "  OK platform-tools present under $pt_root"
             else if test $fix -eq 1
-                echo "  • installing platform-tools (≈507 MB download)…"
-                $sol_bin/cargo-build-sbf --install-only; and echo "  ✔ platform-tools installed"; or set bad (math $bad + 1)
+                echo "  * installing platform-tools (approx. 507 MB download)..."
+                $sol_bin/cargo-build-sbf --install-only; and echo "  OK platform-tools installed"; or set bad (math $bad + 1)
             else
-                echo "  • platform-tools not yet downloaded (first anchor build fetches it; or: sol doctor --fix)"
+                echo "  * platform-tools not yet downloaded (first anchor build fetches it; or: sol doctor --fix)"
             end
             if test -n (path filter -f $avm_home/bin/anchor-*)
-                echo "  ✔ anchor "(__sol_anchor_ver $avm_home)
+                echo "  OK anchor "(__sol_anchor_ver $avm_home)
                 if test -f $avm_home/.version
-                    echo "  ✔ avm active: "(string trim <$avm_home/.version)
+                    echo "  OK avm active: "(string trim <$avm_home/.version)
                 else
-                    echo "  • avm: no version selected (avm use <ver>)"
+                    echo "  * avm: no version selected (avm use <ver>)"
                 end
             else
-                echo "  ✘ anchor not on PATH" >&2
+                echo "  XX anchor not on PATH" >&2
                 set bad (math $bad + 1)
             end
-            set -l def (rustup default 2>/dev/null)
-            if string match -q '*nightly*' -- $def
-                echo "  ✔ rust default is nightly (unchanged)"
-            else
-                echo "  • rust default is '$def' (expected nightly on this machine)"
-            end
-            if type -q docker
-                set -l di (docker info --format '{{.ServerVersion}}' 2>/dev/null)
-                if test -n "$di"
-                    echo "  ✔ docker $di ("(docker context show 2>/dev/null)")"
-                else
-                    echo "  • docker CLI present, daemon not reachable (solana-verify needs it)"
-                end
-            else
-                echo "  • docker not installed (solana-verify builds impossible)"
-            end
-            echo "  ✔ /usr/bin/node → "(pacman -Qo /usr/bin/node 2>/dev/null | awk '{print $4" "$5}')" ("(node --version 2>/dev/null)")"
+            set -l def (rustup default 2>/dev/null | string replace -r ' \(default\)' '' | string replace -r -- '-x86_64.*' '')
+            echo "  * rust default is '$def' (avm builds pin +stable; SBF uses platform-tools)"
 
             if test $bad -eq 0
                 echo OK
@@ -218,10 +206,9 @@ function sol --description 'Manage the Solana toolchain (status, update, doctor)
 
         case latest
             set -l ag $sol_bin/solana
-            set -l an (type -p anchor 2>/dev/null; or echo /nonexistent)
             set -l sf (type -p surfpool 2>/dev/null; or echo /nonexistent)
-            echo "agave    latest: "(__sol_latest anza-xyz/agave)"   installed: "(__sol_strip (__sol_ver $sol_bin/solana))
-            echo "anchor   latest: "(__sol_latest otter-sec/anchor)"   installed: "(__sol_strip (__sol_ver $an))
+            echo "agave    latest: "(__sol_latest anza-xyz/agave)"   installed: "(__sol_strip (__sol_ver $ag))
+            echo "anchor   latest: "(__sol_latest otter-sec/anchor)"   installed: "(__sol_anchor_ver $avm_home)
             echo "surfpool latest: "(__sol_latest solana-foundation/surfpool)"   installed: "(__sol_strip (__sol_ver $sf))
 
         case update
@@ -233,6 +220,10 @@ function sol --description 'Manage the Solana toolchain (status, update, doctor)
                     return $status
 
                 case agave
+                    test -x $sol_bin/solana; or begin
+                        echo "agave: not installed at $sol_bin/solana -- skipping" >&2
+                        return 1
+                    end
                     set -l cur (__sol_strip (__sol_ver $sol_bin/solana))
                     set -l tag (__sol_latest anza-xyz/agave)
                     string match -q 'v*' -- $tag; or begin
@@ -244,7 +235,7 @@ function sol --description 'Manage the Solana toolchain (status, update, doctor)
                         echo "agave: $cur is latest"
                         return 0
                     end
-                    echo "agave: $cur → $v"
+                    echo "agave: $cur -> $v"
                     set -l name solana-release-x86_64-unknown-linux-gnu
                     set -l url https://github.com/anza-xyz/agave/releases/download/$tag/$name.tar.bz2
                     set -l tmp (mktemp -d)
@@ -256,7 +247,7 @@ function sol --description 'Manage the Solana toolchain (status, update, doctor)
                     set -l want (curl -sSfL --max-time 20 $url.yml 2>/dev/null | awk '/sha256:/{print $2; exit}')
                     set -l got (sha256sum $tmp/$name.tar.bz2 | awk '{print $1}')
                     if test -n "$want"; and test "$want" != "$got"
-                        echo "agave: sha256 MISMATCH (want $want, got $got) — aborted, old release untouched" >&2
+                        echo "agave: sha256 MISMATCH (want $want, got $got) -- aborted, old release untouched" >&2
                         rm -rf $tmp
                         return 1
                     end
@@ -271,7 +262,11 @@ function sol --description 'Manage the Solana toolchain (status, update, doctor)
                     echo "agave: now "$sol_bin/solana --version | string replace 'solana-cli ' '' | string replace -r ' \(.*' ''
 
                 case avm
-                    echo "avm: rebuilding with +stable (nightly default untouched)…"
+                    test -x $cargo_bin/avm; or begin
+                        echo "avm: not installed at $cargo_bin/avm -- skipping" >&2
+                        return 1
+                    end
+                    echo "avm: rebuilding with +stable (rust default untouched)..."
                     cargo +stable install --git https://github.com/otter-sec/anchor avm --locked --force 2>&1 | tail -3
                     echo "avm: "$cargo_bin/avm --version
 
@@ -294,6 +289,10 @@ function sol --description 'Manage the Solana toolchain (status, update, doctor)
                     echo "anchor: "$cargo_bin/anchor --version
 
                 case surfpool
+                    test -x $HOME/.local/bin/surfpool; or begin
+                        echo "surfpool: not installed at $HOME/.local/bin/surfpool -- skipping" >&2
+                        return 1
+                    end
                     set -l tag (__sol_latest solana-foundation/surfpool)
                     string match -q 'v*' -- $tag; or begin
                         echo "surfpool: could not resolve latest ($tag)" >&2
@@ -315,46 +314,48 @@ function sol --description 'Manage the Solana toolchain (status, update, doctor)
                     rm -rf $tmp
                     echo "surfpool: "$HOME/.local/bin/surfpool --version
 
-                case trident
-                    # Trident 0.12.0's Cargo.lock pins openssl-sys 0.9.111 /
-                    # openssl 0.10.75, which abort on OpenSSL 4.x (Arch has
-                    # 4.1.0): "This crate is only compatible with OpenSSL
-                    # 1.0.2-1.1.1 or 3". Bump both in a scratch clone, then
-                    # build from that path. Plain `cargo install trident-cli`
-                    # keeps resolving the pinned versions and fails.
-                    set -l td (mktemp -d)
-                    git clone -q --depth 1 https://github.com/Ackee-Blockchain/trident $td/t; or begin
-                        echo "trident: clone failed" >&2; rm -rf $td; return 1
-                    end
-                    cargo +stable --manifest-path $td/t/Cargo.toml update -p openssl-sys -p openssl 2>&1 | tail -2
-                    cargo +stable install --path $td/t/crates/cli 2>&1 | tail -3
-                    or begin
-                        echo "trident: build failed" >&2; rm -rf $td; return 1
-                    end
-                    rm -rf $td
-                    echo "trident: "(__sol_strip (__sol_ver $cargo_bin/trident))
-
-                case verify
-                    cargo +stable install solana-verify --locked 2>&1 | tail -3
-                    echo "verify: "(__sol_strip (__sol_ver $cargo_bin/solana-verify))
-
                 case '*'
-                    echo "sol: unknown component '$what' (agave | avm | anchor | surfpool | trident | verify | all)" >&2
+                    echo "sol: unknown or uninstalled component '$what' (installed: agave | avm | anchor | surfpool)" >&2
                     return 1
             end
 
         case completions
             set -l cdir $__fish_config_dir/completions
             mkdir -p $cdir
-            test -x $sol_bin/solana; and $sol_bin/solana completion fish >$cdir/solana.fish 2>/dev/null; and echo "solana ✔"
-            type -q avm; and avm completions fish >$cdir/avm.fish 2>/dev/null; and echo "avm ✔"
-            type -q anchor; and anchor completions fish >$cdir/anchor.fish 2>/dev/null; and echo "anchor ✔"
-            type -q surfpool; and surfpool completions fish >$cdir/surfpool.fish 2>/dev/null; and echo "surfpool ✔"
-            type -q trident; and trident completions fish >$cdir/trident.fish 2>/dev/null; and echo "trident ✔"
+            # Only installed CLIs, and only ones that can emit fish
+            # completions. solana is skipped: the installed agave
+            # `solana completion` rejects a fish argument and its bare
+            # output is bash, not fish. trident is not installed.
+            # Output goes to a temp file first and is moved into place
+            # only on success, so a failure cannot truncate the
+            # completion file already in use. anchor gets a 20s timeout:
+            # its avm wrapper can hang on network/platform checks.
+            for c in avm anchor
+                type -q $c; or continue
+                set -l tmp (mktemp $cdir/$c.XXXXXX)
+                timeout 20 $c completions fish >$tmp 2>/dev/null
+                if test $status -eq 0; and test -s $tmp
+                    mv -f $tmp $cdir/$c.fish
+                    printf '%s OK\n' $c
+                else
+                    rm -f $tmp
+                    printf '%s FAILED (20s timeout or error) -- old completion kept\n' $c >&2
+                end
+            end
+            if type -q surfpool
+                # surfpool writes ./surfpool.fish in the cwd and prints only
+                # a confirmation, so run it inside $cdir instead of
+                # redirecting stdout (which captures the confirmation text).
+                pushd $cdir >/dev/null 2>&1
+                surfpool completions fish >/dev/null 2>&1
+                set -l rc $status
+                popd >/dev/null 2>&1
+                test $rc -eq 0; and echo "surfpool OK"
+            end
 
         case '*'
             echo "usage: sol status | versions | env | doctor [--fix] | latest | update <comp>|all | completions" >&2
-            echo "  components: agave avm anchor surfpool trident verify" >&2
+            echo "  installed components: agave avm anchor surfpool" >&2
             return 1
     end
 end
