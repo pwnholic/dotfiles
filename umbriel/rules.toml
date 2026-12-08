@@ -22,6 +22,13 @@ match.is_focused = false
 blur = false
 blur_client_requests = false
 
+# Shadow only the active window: unfocused tiled windows stay flat.
+# Floating windows (dialogs, PiP) keep their shadow.
+[[window_rule]]
+match.is_focused = false
+match.is_floating = false
+shadow = false
+
 # GPG password dialog (pass, git signing): a small centered floating dialog,
 # never a half-screen tile. Native Wayland app_id and the Xwayland title.
 [[window_rule]]
@@ -99,7 +106,7 @@ title_bar = "off"
 match.app_id = "^dev.noctalia.Noctalia$"
 default_floating = true
 default_floating_size_px = { width = 1020, height = 900 }
-# The app draws its own frame; no compositor border or shadow on it.
+# The app draws its own frame; keep only a 1px focus ring, no shadow.
 border_width = 1
 shadow = false
 

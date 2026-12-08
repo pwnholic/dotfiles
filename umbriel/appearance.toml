@@ -24,9 +24,9 @@ saturation = 1.1
 
 [appearance.shadow]
 enabled = true
-softness = 16
+softness = 18
 offset_x = 0
-offset_y = 5
+offset_y = 0
 
 # Tab groups (Mod+W): Iosevka titles, palette slots via [colors.tab_bar].
 [appearance.tab_bar]
@@ -38,7 +38,7 @@ padding = 8
 tab_gap = 2
 gap = -1
 corner_radius = -1
-title_format = "{title}"
+title_format = "{index}  {title}"
 title_align = "center"
 visible = true
 hide_when_single = true
@@ -54,3 +54,4 @@ font = "Iosevka 10"
 title_align = "left"
 button_position = "right"
 buttons = ["minimize", "maximize", "close"]
+button_glyph = "always"

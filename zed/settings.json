@@ -1,5 +1,111 @@
 {
+  "cli_default_open_behavior": "new_window",
+  "agent_servers": {
+    "opencode": {
+      "type": "registry"
+    },
+    "Oh My Pi": {
+      "default_config_options": {
+        "thinking": "max",
+        "model": "surplus/deepseek-v4.1-flash-1017",
+        "mode": "default",
+      },
+      "type": "custom",
+      "command": "omp",
+      "args": ["acp"],
+    },
+  },
+  "project_panel": {
+    "dock": "left",
+  },
+  "agent": {
+    "dock": "right",
+    "favorite_models": [],
+    "model_parameters": [],
+  },
+  "theme": "Ayu Dark",
+  "buffer_font_family": "Iosevka",
+  "ui_font_family": "Iosevka",
+  "vim_mode": true,
+  "vim": {
+    "toggle_relative_line_numbers": true,
+    "use_smartcase_find": true,
+  },
+  "which_key": {
+    "enabled": true,
+    "delay_ms": 300,
+  },
+  "autosave": "on_focus_change",
+  "format_on_save": "on",
+  "use_smartcase_search": true,
+  "show_whitespaces": "boundary",
+  "relative_line_numbers": "enabled",
+  "sticky_scroll": {
+    "enabled": true,
+  },
+  "indent_guides": {
+    "coloring": "indent_aware",
+  },
+  "diagnostics": {
+    "inline": {
+      "enabled": true,
+    },
+  },
+  "tabs": {
+    "file_icons": true,
+    "git_status": true,
+  },
+  "status_bar": {
+    "show_active_file": true,
+  },
+  "git": {
+    "inline_blame": {
+      "enabled": true,
+      "delay_ms": 300, // show blame only after the cursor stops moving
+    },
+  },
+  "terminal": {
+    "line_height": "comfortable",
+    "toolbar": {
+      "breadcrumbs": true,
+    },
+  },
+  "file_scan_exclusions": [
+    "**/.git",
+    "**/.svn",
+    "**/.hg",
+    "**/.jj",
+    "**/.sl",
+    "**/.repo",
+    "**/CVS",
+    "**/.DS_Store",
+    "**/Thumbs.db",
+    "**/.classpath",
+    "**/.settings",
+    "**/node_modules",
+    "**/target",
+    "**/dist",
+    "**/.venv",
+    "**/__pycache__",
+    "**/.direnv",
+  ],
+  "auto_update": false,
+  "telemetry": {
+    "diagnostics": false,
+    "metrics": false,
+  },
+  "prettier": {
+    "allowed": true,
+  },
+  "languages": {
+    "JSON": {
+      "tab_size": 4,
+    },
+  },
   "context_servers": {
-    "codebase-memory-mcp": {"command":"/home/pwnholic/.local/bin/codebase-memory-mcp","args":[]}
-  }
+    "codebase-memory-mcp": {
+      "command": "/home/pwnholic/.local/bin/codebase-memory-mcp",
+      "args": [],
+    },
+  },
 }

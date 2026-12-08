@@ -61,7 +61,9 @@ set -l solana_bin $data_home/solana/active_release/bin
 set -l dirs
 for d in $local_bin $cargo_bin $bun_bin $go_bin $uv_bin $avm_bin \
     $solana_bin $deno_bin $HOME/.elan/bin $HOME/.config/.foundry/bin \
-    $HOME/.opencode/bin
+    $HOME/.opencode/bin \
+    $HOME/.pdtm/go/bin
+
     test -n "$d"; and test -d $d; and set -a dirs $d
 end
 test (count $dirs) -gt 0; and fish_add_path -P -p $dirs

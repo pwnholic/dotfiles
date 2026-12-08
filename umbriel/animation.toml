@@ -30,6 +30,15 @@ curve = "spring:1,900"
 enabled = true
 curve = "spring:1,900"
 
+[animation.windows_minimize]
+enabled = true
+scale = 0.8
+curve = "spring:1,1000"
+
+[animation.dim_unfocused]
+enabled = true
+dim = 0.06
+
 [animation.workspaces]
 enabled = true
 style = "slide"

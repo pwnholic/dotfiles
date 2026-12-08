@@ -11,7 +11,7 @@
 #
 # Mental model: one key = one noun, modifiers = verbs on that noun.
 #   H J K L  focus          Shift+HJKL move it       Ctrl+HJKL swap it
-#   1..0     go to ws I-X   Shift+1..0 send it there
+#   1..0     go to ws 1-10  Shift+1..0 send it there
 #   Tab      last window    grave     last workspace  (fast toggling)
 #   A S D G F  width presets (A=⅓ S=½ D=⅔ G=full), R cycles
 #   Q close   W tab          E ctrl-center           V clipboard
@@ -122,8 +122,10 @@
 "Mod+Shift+WheelUp" = "column-move-left"
 "Mod+Shift+WheelDown" = "column-move-right"
 
-# ── Overview ───────────────────────────────────────────────────────────
+# ── Overview & layout ─────────────────────────────────────────────────
 "Mod+O" = { action = "overview-toggle", repeat = false }
+# Cycle this workspace's layout: scrolling → dwindle → master → stacking.
+"Mod+Shift+O" = { action = "workspace-set-layout toggle", repeat = false }
 
 # ── Workspaces 1-10 ───────────────────────────────────────────────────
 # Mod+1..0 = positions 1-10 on the focused output; the Shift twin sends

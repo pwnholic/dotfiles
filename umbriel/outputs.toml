@@ -14,7 +14,7 @@ focus_at_startup = true
 # vrr = "fullscreen" and boot with i915.enable_psr=0, then re-test.
 vrr = "disabled"
 tearing = false
-direct_scanout = true # fullscreen games bypass composition
+direct_scanout = true # fullscreen games bypass composition only when no color mapping is staged
 # HDR only for fullscreen content that carries supported HDR metadata;
 # the desktop stays SDR. Panel peak ~300 nits -> modest HDR, but correct.
 hdr = "auto"
@@ -35,4 +35,6 @@ workspace_axis = "vertical"
 
 # External monitor: same fixed 10-position inventory; mode/position auto-detected.
 [output.DP-1]
+mode = "highest_refresh" # MSI MD2412P advertises ~100 Hz; preferred mode is only 60
 workspaces = 10
+cyclic_workspaces = true
