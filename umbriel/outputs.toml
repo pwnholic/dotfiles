@@ -28,11 +28,11 @@ bit_depth = 8
 color_profile = "edid"
 sdr_gamut = "srgb"
 sdr_transfer = "gamma22"
-# Fixed Roman-numeral workspaces, I..X (Mod+1..0 bind positions 1-10).
-workspaces = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"]
+# Fixed 10 positions (Mod+1..0 switch positions 1-10 with --index).
+workspaces = 10
 cyclic_workspaces = true
 workspace_axis = "vertical"
 
-# External monitor: same Roman inventory; mode/position auto-detected.
+# External monitor: same fixed 10-position inventory; mode/position auto-detected.
 [output.DP-1]
-workspaces = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"]
+workspaces = 10
