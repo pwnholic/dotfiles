@@ -5,13 +5,13 @@
 #
 # Layer 1 — Mod <key>            daily, left hand stays on the home row
 # Layer 2 — Mod+Shift <key>      the "move / send / destructive" twin of layer 1
-# Layer 3 — Mod+Ctrl <key>       swap / toggle variants
+# Layer 3 — Mod+Ctrl <key>       swap / silent send / tab reorder
 # Layer 4 — Mod+Alt  <key>       monitor & output scope
 # Submap  — Mod+Z                resize: bare keys, Esc/Return to leave
 #
 # Mental model: one key = one noun, modifiers = verbs on that noun.
 #   H J K L  focus          Shift+HJKL move it       Ctrl+HJKL swap it
-#   1..0     go to ws 1-10  Shift+1..0 send it there
+#   1..0     go to ws 1-10  Shift+1..0 send+follow   Ctrl+1..0 send silently
 #   Tab      last window    grave     last workspace  (fast toggling)
 #   A S D G F  width presets (A=⅓ S=½ D=⅔ G=full), R cycles
 #   Q close   W tab          E ctrl-center           V clipboard
@@ -112,6 +112,8 @@
 "Mod+BracketRight" = "column-focus-tab-next"
 "Mod+Alt+Left" = "column-focus-tab-previous"
 "Mod+Alt+Right" = "column-focus-tab-next"
+"Mod+Ctrl+BracketLeft" = "column-move-tab-previous" # reorder within the group
+"Mod+Ctrl+BracketRight" = "column-move-tab-next"
 "Mod+Ctrl+W" = { action = "column-toggle-tab-bar", repeat = false }
 "Mod+Shift+B" = { action = "column-set-display normal", repeat = false } # un-tab a column
 "Mod+Ctrl+B" = { action = "column-set-display tabbed", repeat = false }  # tab a column
@@ -124,12 +126,14 @@
 
 # ── Overview & layout ─────────────────────────────────────────────────
 "Mod+O" = { action = "overview-toggle", repeat = false }
+"Mod+Ctrl+O" = { action = "overview-toggle spread", repeat = false } # all windows, one grid
 # Cycle this workspace's layout: scrolling → dwindle → master → stacking.
 "Mod+Shift+O" = { action = "workspace-set-layout toggle", repeat = false }
 
 # ── Workspaces 1-10 ───────────────────────────────────────────────────
-# Mod+1..0 = positions 1-10 on the focused output; the Shift twin sends
-# the window there. Positions are on the monitor under the pointer.
+# Mod+1..0 = positions 1-10 on the focused output; Shift+1..0 sends the
+# window there and follows it; Ctrl+1..0 sends it there silently and
+# keeps the current workspace active. Positions follow the pointer output.
 "Mod+1" = "workspace-switch --index 1"
 "Mod+2" = "workspace-switch --index 2"
 "Mod+3" = "workspace-switch --index 3"
@@ -152,6 +156,17 @@
 "Mod+Shift+9" = "window-move-to-workspace --index 9"
 "Mod+Shift+0" = "window-move-to-workspace --index 10"
 
+"Mod+Ctrl+1" = "window-move-to-workspace-silent --index 1"
+"Mod+Ctrl+2" = "window-move-to-workspace-silent --index 2"
+"Mod+Ctrl+3" = "window-move-to-workspace-silent --index 3"
+"Mod+Ctrl+4" = "window-move-to-workspace-silent --index 4"
+"Mod+Ctrl+5" = "window-move-to-workspace-silent --index 5"
+"Mod+Ctrl+6" = "window-move-to-workspace-silent --index 6"
+"Mod+Ctrl+7" = "window-move-to-workspace-silent --index 7"
+"Mod+Ctrl+8" = "window-move-to-workspace-silent --index 8"
+"Mod+Ctrl+9" = "window-move-to-workspace-silent --index 9"
+"Mod+Ctrl+0" = "window-move-to-workspace-silent --index 10"
+
 # Workspace flow (vertical axis = Up/Down; Left/Right kept as aliases)
 "Mod+Ctrl+Down" = { action = "workspace-next", cooldown_ms = 150 }
 "Mod+Ctrl+Up" = { action = "workspace-previous", cooldown_ms = 150 }
@@ -171,6 +186,7 @@
 "Mod+Shift+Space" = { action = "window-move-to-scratchpad", repeat = false }
 "Mod+Ctrl+Space" = { action = "window-restore-from-scratchpad", repeat = false }
 "Mod+Alt+Space" = { action = "window-toggle-scratchpad", repeat = false }        # toggle focused in/out
+"Mod+Ctrl+Tab" = { action = "scratchpad-focus-next", repeat = false }            # cycle visible members
 
 # ── Noctalia panels: frequent ones on easy chords ──────────────────────
 "Mod+N" = { action = "spawn noctalia msg panel-toggle notifications", repeat = false }
@@ -187,6 +203,8 @@
 "Mod+Alt+L" = "output-focus-right"
 "Mod+Alt+J" = "window-move-to-output-next"
 "Mod+Alt+K" = "window-move-to-output-previous"
+"Mod+Alt+Shift+H" = "workspace-move-to-output-left"   # move the workspace, windows included
+"Mod+Alt+Shift+L" = "workspace-move-to-output-right"
 "Mod+Alt+O" = { action = "dpms-off", repeat = false } # screens off now (lock first if needed)
 "Mod+Alt+P" = { action = "dpms-on", repeat = false }
 

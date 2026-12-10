@@ -14,6 +14,7 @@ opaque_fullscreen = true
 
 [appearance.blur]
 enabled = true
+client_requests = true # honor app blur requests unless a rule opts out
 optimized = true
 passes = 3
 radius = 5
