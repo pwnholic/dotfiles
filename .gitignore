@@ -148,3 +148,5 @@ systemd/user/default.target.wants/
 systemd/user/*.timer
 systemd/user/*.socket
 
+
+!/cachyos-post-install-asus-v16.md
