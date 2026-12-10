@@ -33,7 +33,7 @@ speed = 2.0
 [shell.panel]
 transparency_mode = "solid"
 borders = true
-border_color = "hover"      # palette role; Ayu accent
+border_color = "primary"    # palette role; Ayu accent
 border_width = 1.0
 shadow = true               # GUI override: panel shadow enabled
 # Attached panels are borderless by design; floating placement draws the

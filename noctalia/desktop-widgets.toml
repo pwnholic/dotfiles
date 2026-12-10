@@ -1,6 +1,7 @@
 # Desktop widgets — hand-written ids (docs pattern: clock_main), promoted from
 # the GUI editor's generated names (desktop-widget-<16 hex>).
 [desktop_widgets]
+enabled = true
 schema_version = 2
 widget_order = ["visualizer_main", "clock_main"]
 
@@ -13,7 +14,7 @@ visible = true
 type = "fancy_audio_visualizer"
 output = "eDP-1"
 cx = 960.0
-cy = 700.0                      # eDP-1 1920x1200 → true screen center (960, 600)
+cy = 700.0                      # 100 px below center so the ring clears the clock at y=256
 box_width = 650.0
 box_height = 550.0
 rotation = 0.0

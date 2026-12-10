@@ -1,16 +1,12 @@
-# Theme — Ayu, persis VSCode Ayu (ayu-theme/vscode-ayu).
-# Palette custom v2: palettes/ayu.json (nilai hex dari paket upstream ayu@9.1.0,
-# sumber yang sama dengan tema VSCode Ayu). Dark + light + terminal ANSI.
+# Theme — Ayu Dark as the single global theme (VSCode Ayu, ayu-theme/vscode-ayu).
+# Palette custom v2: palettes/ayu.json (hex from upstream ayu@9.1.0).
+# Only source="custom" is active; builtin/community/wallpaper keys do nothing here.
 [theme]
 mode = "dark"
 shell_mode = "follow"
 source = "custom"
-builtin = "Noctalia"
-community_palette = "Oxocarbon"
 custom_palette = "ayu"          # file name in palettes/ is case-sensitive: palettes/ayu.json
-wallpaper_scheme = "m3-content"
 pure_black_dark = false
-terminal_colors = "palette"
 sync_color_scheme = true        # GTK/Qt/Electron apps follow dark mode
 
 [theme.templates]

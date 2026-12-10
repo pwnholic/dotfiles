@@ -1,4 +1,7 @@
 # Bar — transparent strip; only the bordered square capsules draw ink.
+[bar]
+order = ["default"]
+
 [bar.default]
 position = "top"
 thickness = 38
@@ -17,7 +20,7 @@ hover_highlight = true
 capsule = true                     # every widget gets its own capsule
 capsule_fill = "surface_container"
 capsule_opacity = 1.0
-capsule_border = "hover"           # Ayu accent, theme-driven
+capsule_border = "primary"         # Ayu accent, theme-driven
 capsule_foreground = "on_surface"
 capsule_border_width = 1.0
 capsule_radius = 0.0               # square, matches umbriel/omp
@@ -46,7 +49,7 @@ accordion_direction = "start"
 accordion_duration = 150
 accordion_delay_ms = 100
 fill = "surface_container"
-border = "hover"
+border = "primary"
 border_width = 1.0
 radius = 0.0
 opacity = 1.0
@@ -62,7 +65,7 @@ accordion_direction = "start"
 accordion_duration = 150
 accordion_delay_ms = 100
 fill = "surface_container"
-border = "hover"
+border = "primary"
 border_width = 1.0
 radius = 0.0
 opacity = 1.0
@@ -79,7 +82,7 @@ accordion_direction = "start"
 accordion_duration = 150
 accordion_delay_ms = 100
 fill = "surface_container"
-border = "hover"
+border = "primary"
 border_width = 1.0
 radius = 0.0
 opacity = 1.0
@@ -92,9 +95,14 @@ widget_spacing = 8
 id = "audio"
 members = ["volume", "mic"]
 fill = "surface_container"
-border = "hover"
+border = "primary"
 border_width = 1.0
 radius = 0.0
 opacity = 1.0
 padding = 8.0
 widget_spacing = 8
+
+# The strip is fully transparent and only capsules take input; let clicks in the
+# empty margins reach the window underneath instead of being swallowed.
+[bar.default.dead_zone]
+click_through = true

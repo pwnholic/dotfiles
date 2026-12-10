@@ -6,7 +6,6 @@
 
 # Taskbar (start lane). Promoted from GUI overrides so settings live in one folder.
 [widget.taskbar]
-hide_empty_workspaces = true
 item_spacing = 1
 only_active_workspace = true
 
@@ -87,6 +86,7 @@ icon_color = "primary"
 type = "volume"
 device = "input"
 peek = false
+hide_when_inactive = true      # input-only: mic pill appears only while an app captures
 color = "on_surface"
 icon_color = "primary"
 

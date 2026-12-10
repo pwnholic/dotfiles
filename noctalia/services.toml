@@ -4,6 +4,7 @@
 [audio]
 enable_sounds = true
 enable_notification_sounds = true
+enable_power_sounds = false      # no charger/USB dings
 sound_theme = "noctalia-custom"
 sound_volume = 0.4
 enable_overdrive = true
@@ -16,12 +17,19 @@ warning_threshold = 20
 
 [brightness]
 enable_scheduled_brightness = true
+minimum_brightness = 0.1         # never let the panel reach black
+scheduled_day_brightness = 1.0
+scheduled_night_brightness = 0.5
 
 [calendar]
 enabled = true
+dedupe_events = true
 
-[calendar.account.personal_google]
-type = "google"
+# Google Calendar needs a Secret Service provider (gnome-keyring, KWallet, ...)
+# to store the OAuth token; none is installed here, so this account cannot
+# authorize. Install one, then uncomment and add the account in Settings.
+# [calendar.account.personal_google]
+# type = "google"
 
 [location]
 auto_locate = true
@@ -33,13 +41,14 @@ enabled = true
 position = "top_right"
 background_opacity = 1.0
 border = true
-border_color = "hover"
+border_color = "primary"
 border_width = 1.0
 group_by_app = true
 show_progress_bar = true
 width = 360
 max_visible = 3
 history_retention_hours = 24
+keep_dismissed_in_history = false
 filter_order = ["battery-critical", "noctalia-errors", "critical-important"]
 
 [notification.filter.battery-critical]
@@ -77,11 +86,12 @@ position = "top_center"
 background_opacity = 1.0
 hide_delay_ms = 1400
 border = true
-border_color = "hover"
+border_color = "primary"
 border_width = 1.0
 
 [lockscreen]
 enabled = true
+fingerprint = false        # no fingerprint reader on this machine
 lock_before_suspend = true
 dnd = true                 # built-in: silence notifications while locked
 blurred_desktop = true     # one-shot blur at lock time only

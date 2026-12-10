@@ -1,22 +1,17 @@
-# Wallpaper — static image, cheap fade only when it changes.
+# Wallpaper — static image, crop fill, cheap fade only when it changes.
 [wallpaper]
 enabled = true
-fill_mode = "fit"
+fill_mode = "crop"                                       # fills 16:10 without letterbox bands
 transition = ["fade"]                                    # single cheap effect, no random shader pool
 transition_duration = 600.0
 transition_on_startup = false                            # first frame immediate; no startup fade redraw
 directory = "/home/pwnholic/.config/noctalia/wallpapers"
 edge_smoothness = 0.2
 
+# Static desktop: no periodic rotation. Set enabled = true (plus interval_seconds,
+# order, pause_on_fullscreen) only if automatic wallpaper rotation is wanted.
 [wallpaper.automation]
-enabled = true         # no periodic re-decode/re-theme
-interval_seconds = 600
+enabled = false
 
 [wallpaper.default]
-path = "/home/pwnholic/.config/noctalia/wallpapers/wallhaven-ox678m.jpg"
-
-[wallpaper.last]
-path = "/home/pwnholic/.config/noctalia/wallpapers/wallhaven-ox678m.jpg"
-
-[wallpaper.monitors.eDP-1]
-path = "/home/pwnholic/.config/noctalia/wallpapers/wallhaven-ox678m.jpg"
+path = "/home/pwnholic/.config/noctalia/wallpapers/wallhaven-0qrodr.jpg"
