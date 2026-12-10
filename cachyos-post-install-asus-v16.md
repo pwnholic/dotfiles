@@ -22,8 +22,6 @@ Implikasi langsung:
 
 - CPU ini hanya x86-64-v3. Jangan aktifkan repo v4, meskipun beberapa tool melaporkan dukungan v4 (AVX-512 dimatikan pada CPU consumer Intel 12th gen ke atas).
 - RTX 5050 adalah Blackwell. Gunakan kernel module open (`linux-cachyos-nvidia-open` / `nvidia-open`); ini default yang memberi dukungan Blackwell.
-- IOMMU saat ini tidak aktif (`ls /sys/class/iommu` kosong). EAC Linux v2 membutuhkan VT-d/IOMMU aktif di BIOS.
-- TPM 2.0 ada, tetapi boot Limine tidak mengukur TPM (`bootctl status`: `Measured OS: no`). EAC paling mudah dengan systemd-boot.
 
 ## Keputusan saat install ulang
 
@@ -32,7 +30,7 @@ Implikasi langsung:
 | Partisi | Manual | "Install alongside" dan "Replace partition" tidak reliable |
 | `/boot` | 5 GiB FAT32, flag boot (minimum 4 GiB untuk Limine) | `limine-snapper-sync` butuh ruang; sekarang 4 GiB sudah mepet |
 | Root | Sisa disk, Btrfs | Snapshot + zstd + subvolume default |
-| Bootloader | Limine (sekarang) atau systemd-boot jika EAC penting | Limine: snapshot out-of-the-box, `/boot` FAT32. systemd-boot: TPM measured boot untuk EAC |
+| Bootloader | Limine (sekarang) | Snapshot out-of-the-box, `/boot` FAT32 |
 | Secure Boot | OFF saat install, aktifkan setelahnya | Installer UEFI mensyaratkan Secure Boot dan CSM off |
 | DE | Bebas; Umbriel tidak dibahas di wiki | Panduan DE-spesifik di bawah sengaja generik |
 | Kernel | `linux-cachyos` + `linux-cachyos-lts` cadangan | Default + fallback; pasang module NVIDIA open untuk keduanya |
@@ -94,7 +92,7 @@ pacman -Q linux-cachyos linux-cachyos-nvidia-open linux-cachyos-lts linux-cachyo
 
 ## Hybrid graphics Intel + RTX 5050
 
-PRIME offload sudah otomatis (switcheroo-control aktif). Tidak perlu optimus-manager, Bumblebee, atau nvidia-xrun.
+PRIME offload sudah otomatis (switcheroo-control aktif). Tidak perlu optimus-manager, Bumblebee, atau nvidia-xrun. Offload berguna untuk beban berat di dGPU (CUDA, render, video encode).
 
 ```sh
 # Cek iGPU default
@@ -103,13 +101,6 @@ glxinfo -B | grep -E 'OpenGL renderer|OpenGL vendor'
 # Jalankan aplikasi di dGPU
 prime-run <program>
 prime-run glxinfo -B | grep 'OpenGL renderer'
-```
-
-- Steam: `prime-run %command%` di launch options.
-- DX12 yang tidak mau memilih dGPU:
-
-```sh
-VK_DRIVER_FILES=/usr/share/vulkan/icd.d/nvidia_icd.json prime-run %command%
 ```
 
 - Verifikasi beban GPU: `nvidia-smi dmon` atau `nvtop`.
@@ -131,7 +122,7 @@ Power profile:
 ```sh
 powerprofilesctl get
 powerprofilesctl set balanced      # default
-powerprofilesctl set performance   # gaming / kompilasi
+powerprofilesctl set performance   # kompilasi / render
 powerprofilesctl set power-saver   # baterai
 ```
 
@@ -222,7 +213,6 @@ Saat install: Secure Boot harus OFF. Setelah install:
    ```
 - Limine >= 11.2.0 mewajibkan checksum BLAKE2B config ter-enroll; mesin ini Limine 12.11.3.
 - `sbctl-batch-sign` tidak kompatibel dengan Limine; jangan dipakai.
-- Jangan sign `vmlinuz-linux-cachyos-eac` atau binary CachyOS EAC jika memakai EAC.
 - ASUS: `OS Type = Windows UEFI Mode`, `Secure Boot Mode = Custom`.
 - Perubahan key Secure Boot mengubah TPM measurement; siapkan recovery key BitLocker/LUKS.
 
@@ -245,7 +235,7 @@ Saat ini `scx_loader` dan `scx.service` sama-sama disabled. Default kernel memak
   sudo systemctl enable --now scx_loader.service
   ```
 - Jangan jalankan `scx.service` bersama `scx_loader.service`; loader akan diam saja.
-- `power-profiles-daemon` CachyOS memetakan profile ke mode sched-ext; `game-performance` memicu mode Gaming.
+- `power-profiles-daemon` CachyOS memetakan profile ke mode sched-ext.
 - Jika ragu, biarkan default EEVDF.
 
 ## Audio, Wi-Fi, Bluetooth
@@ -270,19 +260,6 @@ Firmware ada di `linux-firmware-realtek`. Jika Wi-Fi putus saat idle, cek log `j
 
 Bluetooth: terdeteksi `IMC Networks Bluetooth Radio` (USB `13d3:3571`); cek `bluetoothctl show`. Tidak ada tweak khusus di wiki.
 
-## Gaming (opsional)
-
-```sh
-sudo pacman -S cachyos-gaming-meta cachyos-gaming-applications
-sudo pacman -S proton-cachyos-slr
-```
-
-- Steam launch options: `prime-run game-performance %command%`.
-- Jangan gabungkan `gamemode` dan `ananicy-cpp` (konflik niceness).
-- Jangan taruh game Proton di NTFS.
-- Anti-cheat EAC: lihat bagian EAC Linux v2; butuh IOMMU + TPM measured boot.
-- `game-performance` mungkin tidak memberi manfaat di CPU lama; uji sendiri sebelum dipakai permanen.
-
 ## Browser hardware decode (opsional)
 
 Paket yang relevan sudah ada: `intel-media-driver`, `libva-nvidia-driver`, `vpl-gpu-rt`. Pasang tool verifikasi:
@@ -295,17 +272,6 @@ vainfo
 - Chrome/Brave: cek `chrome://gpu`; wiki tidak menyediakan profil khusus Intel, jadi jangan salin flag AMD/NVIDIA mentah-mentah.
 - Verifikasi runtime lewat DevTools -> Media -> Video Decoder (`Hardware decoder: true`) atau `sudo intel_gpu_top` (iGPU) / `nvidia-smi dmon` (dGPU).
 - Di Wayland, flag `--ozone-platform=wayland` hanya jika browser bermasalah.
-
-## EAC Linux v2 (hanya jika main game anti-cheat)
-
-Prasyarat mesin ini:
-
-- TPM 2.0: ada.
-- IOMMU: belum aktif. Aktifkan VT-d/IOMMU di BIOS ASUS.
-- Secure Boot: harus aktif dengan CachyOS EAC CA.
-- Boot manager: systemd-boot paling mudah; Limine tidak mengukur TPM.
-
-Jika EAC penting, pertimbangkan memilih systemd-boot saat install. Jika tetap Limine, gunakan `eac-setup` dan boot lewat entry CachyOS-signed systemd-boot (BootNext), bukan dari menu Limine langsung. Jangan sign binary EAC dengan key sendiri. Jika tidak main game EAC, lewati bagian ini.
 
 ## Maintenance
 
@@ -342,7 +308,6 @@ Uji juga suspend/resume, tutup-tutup lid, audio speaker/headphone, dan Wi-Fi set
 - Jangan ganti ke driver NVIDIA closed tanpa alasan; default Blackwell adalah `nvidia-open`.
 - Jangan jalankan `scx.service` bersama `scx_loader.service`.
 - Jangan pakai `--firmware-builtin` saat enroll key di ASUS.
-- Jangan sign binary EAC dengan key sendiri.
 - Jangan andalkan snapshot sebagai backup.
 - Jangan pakai `fstab` untuk drive tambahan jika systemd `.mount` bisa; fstab salah bisa membuat sistem tidak boot.
 - Jangan aktifkan TRIM LUKS tanpa memahami trade-off privasi.
@@ -351,6 +316,6 @@ Uji juga suspend/resume, tutup-tutup lid, audio speaker/headphone, dan Wi-Fi set
 ## Sumber wiki
 
 - installation/installation_prepare, installation/installation_on_root, installation/filesystem, installation/boot_managers
-- configuration/post_install_setup, configuration/boot_manager_configuration, configuration/btrfs_snapshots, configuration/dual_gpu, configuration/general_system_tweaks, configuration/secure_boot_setup, configuration/gaming, configuration/sched-ext, configuration/easy_anti_cheat
+- configuration/post_install_setup, configuration/boot_manager_configuration, configuration/btrfs_snapshots, configuration/dual_gpu, configuration/general_system_tweaks, configuration/secure_boot_setup, configuration/sched-ext
 - features/chwd/chwd, features/kernel, features/cachyos_recovery, features/cachy_chroot
 - cachyos_basic/faq, cachyos_basic/changelogs/gui_installer

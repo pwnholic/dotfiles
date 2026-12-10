@@ -80,7 +80,9 @@ settle_after_pause_s = 0.25
 #   pulse border  -> ~2.7 GPU-engine s/s, +140 MiB private, 705 MiB active
 #                    buffers held (its light pass redraws every frame).
 #   cursor trail  -> cheaper but still continuous frames.
-# Both disabled to keep the GPU idle at rest and direct scanout available.
+#   audio border  -> 36-72% Intel GPU during 60 Hz audio, +24-42% over the
+#                    bar visualizer; max_fps 15-30 did not cap spectrum frames.
+# All disabled to keep the GPU idle at rest and direct scanout available.
 # Static borders, shadows, blur and spring animations stay on.
 [effects]
 border = ""
