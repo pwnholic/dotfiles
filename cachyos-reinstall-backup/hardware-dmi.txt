@@ -1,0 +1,4 @@
+sys_vendor: ASUSTeK COMPUTER INC.
+product_name: ASUS V16 V3607VH_V3607VH
+product_version: 1.0
+board_name: V3607VH

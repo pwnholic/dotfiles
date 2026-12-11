@@ -86,7 +86,7 @@ icon_color = "primary"
 type = "volume"
 device = "input"
 peek = false
-hide_when_inactive = true      # input-only: mic pill appears only while an app captures
+hide_when_inactive = true # input-only: mic pill appears only while an app captures
 color = "on_surface"
 icon_color = "primary"
 

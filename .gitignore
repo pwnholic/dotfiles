@@ -4,6 +4,8 @@
 
 /atuin/*
 !/atuin/
+!/omp/
+!/cachyos-reinstall-backup
 /btop/*
 !/btop/
 /btop/themes/*

@@ -1,13 +1,73 @@
 {
+  "language_models": {
+    "openai_compatible": {
+      "surplus": {
+        "api_url": "https://api.surplusintelligence.ai/v1",
+        "available_models": [
+          {
+            "name": "deepseek-v4.1-flash-1017",
+            "max_tokens": 1000000,
+            "reasoning_effort": "max",
+            "max_output_tokens": 32000,
+            "max_completion_tokens": 200000,
+            "capabilities": {
+              "tools": true,
+              "images": true,
+              "parallel_tool_calls": true,
+              "prompt_cache_key": false,
+              "chat_completions": true,
+              "interleaved_reasoning": false,
+              "max_tokens_parameter": false,
+            },
+          },
+          {
+            "name": "glm-5.4",
+            "max_tokens": 1000000,
+            "max_output_tokens": 32000,
+            "reasoning_effort": "max",
+            "max_completion_tokens": 200000,
+            "capabilities": {
+              "tools": true,
+              "images": true,
+              "parallel_tool_calls": true,
+              "prompt_cache_key": false,
+              "chat_completions": true,
+              "interleaved_reasoning": false,
+              "max_tokens_parameter": false,
+            },
+          },
+          {
+            "name": "qwen4-35b-a3b",
+            "max_tokens": 1000000,
+            "max_output_tokens": 32000,
+            "reasoning_effort": "max",
+            "max_completion_tokens": 200000,
+            "capabilities": {
+              "tools": true,
+              "images": true,
+              "parallel_tool_calls": true,
+              "prompt_cache_key": false,
+              "chat_completions": true,
+              "interleaved_reasoning": false,
+              "max_tokens_parameter": false,
+            },
+          },
+        ],
+      },
+    },
+  },
+  "git_panel": {
+    "dock": "left",
+  },
   "cli_default_open_behavior": "new_window",
   "agent_servers": {
     "opencode": {
-      "type": "registry"
+      "type": "registry",
     },
     "Oh My Pi": {
       "default_config_options": {
         "thinking": "max",
-        "model": "surplus/deepseek-v4.1-flash-1017",
+        "model": "surplusIntelligence/deepseek-v4.1-flash-1017",
         "mode": "default",
       },
       "type": "custom",
@@ -19,6 +79,97 @@
     "dock": "left",
   },
   "agent": {
+    "sandbox_permissions": {
+      "allow_unsandboxed": true,
+      "write_paths": [
+        {
+          "requested": "/home/pwnholic/Projects/orbitra/temp/screening-probe/src/screening_probe/eval",
+          "resolved": "/home/pwnholic/Projects/orbitra/temp/screening-probe/src/screening_probe/eval"
+        },
+        {
+          "requested": "/home/pwnholic/Projects/orbitra/temp/screening-probe/src/screening_probe/backtest",
+          "resolved": "/home/pwnholic/Projects/orbitra/temp/screening-probe/src/screening_probe/backtest"
+        }
+      ],
+      "network_hosts": [
+        "gmgn.ai",
+        "dlmm.datapi.meteora.ag",
+        "pypi.org",
+        "files.pythonhosted.org",
+        "api.surplusintelligence.ai"
+      ]
+    },
+    "tool_permissions": {
+      "tools": {
+        "mcp:codebase-memory-mcp:search_graph": {
+          "default": "allow"
+        },
+        "mcp:codebase-memory-mcp:search_code": {
+          "default": "allow"
+        },
+        "mcp:codebase-memory-mcp:list_projects": {
+          "default": "allow"
+        },
+        "write_file": {
+          "default": "allow",
+          "always_allow": [
+            {
+              "pattern": "^temp/screening-probe/src/screening_probe/scoring/"
+            },
+            {
+              "pattern": "^temp/screening-probe/"
+            }
+          ]
+        },
+        "delete_path": {
+          "always_allow": [
+            {
+              "pattern": "^orbitra/temp/screening-probe/"
+            },
+            {
+              "pattern": "^temp/screening-probe/"
+            },
+            {
+              "pattern": "^screening-probe/"
+            }
+          ]
+        },
+        "create_directory": {
+          "always_allow": [
+            {
+              "pattern": "^orbitra/temp/screening-probe/"
+            }
+          ]
+        },
+        "skill": {
+          "default": "allow"
+        },
+        "mcp:mcp-server-exa-search:web_fetch_exa": {
+          "default": "allow"
+        },
+        "terminal": {
+          "default": "allow",
+        },
+        "mcp:mcp-server-exa-search:agent_run_status": {
+          "default": "allow",
+        },
+        "mcp:mcp-server-exa-search:agent_run": {
+          "default": "allow",
+        },
+        "mcp:mcp-server-exa-search:web_search_exa": {
+          "default": "allow",
+        },
+        "mcp:mcp-server-tavily:tavily-search": {
+          "default": "allow",
+        },
+      },
+    },
+    "default_model": {
+      "effort": "max",
+      "provider": "surplus",
+      "model": "deepseek-v4.1-flash-1017",
+      "enable_thinking": true,
+    },
     "dock": "right",
     "favorite_models": [],
     "model_parameters": [],
@@ -103,6 +254,20 @@
     },
   },
   "context_servers": {
+    "mcp-server-tavily": {
+      "enabled": true,
+      "remote": false,
+      "settings": {
+        "tavily_api_key": "tvly-1AQAIM-8nWj8Qerzesz6XoF103CIpNMP3g7cYAoddlnAwOWwg",
+      },
+    },
+    "mcp-server-exa-search": {
+      "enabled": true,
+      "remote": false,
+      "settings": {
+        "exa_api_key": "626ccca8-97ec-4cc1-b7dc-5d67c4147f20",
+      },
+    },
     "codebase-memory-mcp": {
       "command": "/home/pwnholic/.local/bin/codebase-memory-mcp",
       "args": [],

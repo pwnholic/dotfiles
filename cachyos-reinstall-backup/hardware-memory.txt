@@ -1,0 +1,5 @@
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi       5.0Gi       4.6Gi       893Mi       6.4Gi        10Gi
+Swap:           15Gi       2.7Mi        15Gi
+NAME       ALGORITHM DISKSIZE DATA  COMPR TOTAL STREAMS MOUNTPOINT
+/dev/zram0 zstd         15.2G 2.7M 518.1K  1.5M         [SWAP]

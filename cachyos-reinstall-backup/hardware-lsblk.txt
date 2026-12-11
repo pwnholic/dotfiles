@@ -1,0 +1,11 @@
+NAME        FSTYPE FSVER LABEL UUID                                 FSAVAIL FSUSE% MOUNTPOINTS
+zram0       swap   1     zram0 b93d21f8-8cbe-4ebe-9909-2cfa8aeeaf78                [SWAP]
+nvme0n1                                                                            
+├─nvme0n1p1 vfat   FAT32       A905-2F5C                               3.6G     9% /boot
+└─nvme0n1p2 btrfs              2b1005cf-8c6d-4143-8c1c-7e0d6e5dfb07  403.8G    14% /var/cache
+                                                                                   /var/tmp
+                                                                                   /var/log
+                                                                                   /home
+                                                                                   /srv
+                                                                                   /root
+                                                                                   /

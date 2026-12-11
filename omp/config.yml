@@ -1,0 +1,183 @@
+symbolPreset: nerd
+composer:
+  shape: claude
+theme:
+  dark: noctalia
+  light: light
+update:
+  auto: true
+setupVersion: 3
+
+extendedContext: true
+defaultThinkingLevel: high
+
+advisor:
+  enabled: true
+  syncBacklog: "1"
+
+task:
+  maxConcurrency: 8
+  maxRuntimeMs: 3600000
+  enableLsp: true
+  isolation:
+    enabled: true
+    apply: true
+    merge: patch
+  agentModelOverrides:
+    sonic: "@smol"
+    task: "@slow"
+  agentCompactionThresholdOverrides:
+    scout: "80%"
+    task: 120000
+
+plan:
+  enabled: true
+  defaultOnStartup: false
+  autosave: true
+  autosaveDir: "~/.omp/agent/plans"
+
+goal:
+  enabled: true
+  statusInFooter: true
+  continuationModes: [ interactive ]
+
+github:
+  enabled: true
+  cache:
+    enabled: true
+    softTtlSec: 300
+    hardTtlSec: 604800
+
+commit:
+  enabled: true
+  cacheEnabled: true
+  changelogMaxDiffChars: 120000
+
+statusLine:
+  preset: custom
+  separator: slash
+  transparent: false
+  sessionAccent: false
+  contextLine: "off"
+  leftSegments: [ model, mode, tree, path, git, pr, subagents ]
+  rightSegments: [ token_total, token_rate, context_pct, cost ]
+  segmentOptions:
+    model:
+      showProvider: false
+      maxLength: 24
+
+memory:
+  backend: local
+
+memories:
+  maxRolloutAgeDays: 90
+  minRolloutIdleHours: 6
+  phase1InputTokenLimit: 6000
+  summaryInjectionTokenLimit: 6000
+
+ttsr:
+  judge: on
+
+autolearn:
+  enabled: true
+  autoContinue: false
+  minToolCalls: 5
+
+lsp:
+  enabled: true
+  lazy: true
+  shared: true
+  diagnosticsOnWrite: true
+  diagnosticsOnEdit: true
+  formatOnWrite: true
+  requestTimeout: 20
+
+edit:
+  autoRepair:
+    enabled: true
+
+display:
+  subagentLivePreview: true
+
+compaction:
+  # Default trigger on a 1M window is 690K tokens. Compacting earlier keeps the working
+  # context focused; 400K still leaves far more room than most tasks need.
+  # A judgment call: raise it (or delete the entry) if long tasks lose detail after compaction.
+  modelThresholds:
+    "deepseek/*": "f400000"
+    "surplusIntelligence/*": "f400000"
+  # Keep more recent history verbatim after a compaction (default 20000).
+  keepRecentTokens: 60000
+  summaryMaxTokens: 24000
+  experimentalContextManagement: true
+  idleEnabled: true
+  idleThresholdTokens: 200000
+  idleTimeoutSeconds: 300
+  handoffSaveToDisk: true
+
+session:
+  warnCost: 5 # USD: one warning when a session (subagents included) reaches it; nothing stops
+
+checkpoint:
+  enabled: true # `checkpoint` and `rewind` tools, used by the AGENTS.md context rule
+
+secrets:
+  # Replace API keys, tokens, and passwords (from env vars, secrets.yml, and known token
+  # shapes) with placeholders before anything is sent to the provider; tool calls get
+  # the real values back locally.
+  enabled: on
+
+tools:
+  approvalMode: yolo
+  restrictedFolders:
+    - ~/.omp/agent # config, rules, gates, skills, credentials: the agent must not edit its own guardrails
+    - ~/.ssh
+    - ~/.gnupg
+    - ~/.aws
+    - ~/.config/gcloud
+    - ~/.kube
+    - ~/.docker
+    - ~/.config/gh
+
+toolInterceptor:
+  enabled: true
+  rules:
+    - tools: [ bash ]
+      # Command words match only in command position (line start, `;`, `&`, `| `, `$(`,
+      # so `grep -rn shutdown src` and `rg 'mkfs|reboot'` still run.
+      pattern: '(?:^|[;&\n]|\|\s|\$\()\s*(?:sudo\s+)?(?:(?:shutdown|poweroff|reboot|halt)\b|systemctl\s+(?:poweroff|reboot|halt)\b|init\s+0\b|mkfs\b|cryptsetup\b|n(?:c|cat)\b[^|;\n]*\s-[a-zA-Z]*[ec][a-zA-Z]*\s)|\bkill\s+-9\s+1\b|:\(\)\s*\{\s*:\s*\|\s*:|>\s*/dev/sd[a-z]|\bdd\s+if=.+of=/dev/(?!(?:null|zero|stdout|stderr|tty|fd/\d+)(?:[\s;&|)<>]|$))|\bshred\s+/dev/|>\s*/etc/(?:passwd|shadow|sudoers)\b|\btee\s+(?:-a\s+)?/etc/(?:passwd|shadow|sudoers)\b|\brm\s+(?:-\S+\s+)*--no-preserve-root\b|\bch(?:mod|own)\s+-R\s+\S+\s+/(?:etc|usr|bin|sbin|boot|var|lib\w*|System|Library)?/?(?:\s|$)'
+      message: "Refused: this command can destroy the host, its disks, or its security (OMP critical pattern). Do not retry or work around it; tell the user what you wanted to run and why."
+    # eval reaches a shell without passing bash.patterns.
+    - tools: [ eval ]
+      flags: m
+      pattern: '^\s*!|^\s*%%?(?:bash|sh|sx|system|script)\b|\bsubprocess\b|\bos\.(?:system|popen|exec\w*|spawn\w*|posix_spawn\w*)\s*\(|\bpty\.spawn\b|\bchild_process\b|\b(?:exec|execFile|spawn)Sync\s*\(|\bBun\.(?:spawn|spawnSync|\$)|\.\$\s*`|\{[^}]*\$[^}]*\}\s*(?:from\s*["'''']bun["'''']|=\s*(?:await\s+)?(?:import|require)\s*\(\s*["'''']bun["''''])|\bDeno\.Command\b'
+      message: "Refused: run shell commands through the bash tool, not eval, so the approval rules see them."
+    # eval deletes trees without passing the rm rules.
+    - tools: [ eval ]
+      pattern: '\bshutil\.rmtree\b|\brmSync\s*\(|\bfs\.(?:promises\.)?rm\s*\(|\brmdirSync\b|\bfs\.(?:promises\.)?rmdir\s*\('
+      message: "Refused: delete directory trees with rm through the bash tool, not eval, so the user can approve it."
+    # Outward GitHub operations that the github tool would run without a prompt in yolo.
+    - tools: [ github ]
+      pattern: '"op"\s*:\s*"pr_(?:create|update|push)"'
+      message: "Refused: outward GitHub action. Only if the user authorized it in this conversation, run the equivalent gh command through bash (for example gh pr create) so the user approves it; otherwise ask the user first."
+
+modelRoles:
+  task: surplusIntelligence/qwen4-35b-a3b:high # task subagents
+  advisor: surplusIntelligence/glm-5.4:high # both WATCHDOG.yml advisors use this role
+  smol: surplusIntelligence/deepseek-v4-pro:max # scouts, quick helpers, job widgets
+  commit: surplusIntelligence/glm-5.3-flash:high # commit messages
+  web: web/exa
+  default: surplusIntelligence/deepseek-v4.1-flash-1017
+
+retry:
+  # Keyed by model so each chain applies in every role; reverts to the primary on cooldown expiry.
+  fallbackChains:
+    surplusIntelligence/glm-5.4:
+      - surplusIntelligence/qwen4-35b-a3b:high # hard roles continue on qwen4 during glm overload
+    surplusIntelligence/qwen4-35b-a3b:
+      - surplusIntelligence/glm-5.4:high # main session continues on glm-5.4 during qwen4 outage
+    default:
+      - surplusIntelligence/deepseek-v4.1-flash-1017
+
+browser:
+  headless: true

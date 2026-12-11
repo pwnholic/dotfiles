@@ -1,0 +1,5 @@
+Installed:	✓ sbctl is installed
+Owner GUID:	098b3825-1f00-4d0b-9bda-0c7f385d6407
+Setup Mode:	✓ Disabled
+Secure Boot:	✓ Enabled
+Vendor Keys:	microsoft

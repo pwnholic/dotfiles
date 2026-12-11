@@ -1,0 +1,2 @@
+MODULES=()
+HOOKS=(base systemd autodetect microcode modconf block keyboard sd-vconsole plymouth filesystems)

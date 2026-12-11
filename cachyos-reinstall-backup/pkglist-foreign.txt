@@ -1,0 +1,6 @@
+hushmic-bin
+opencode-beta
+serein
+tabularis-bin
+telegram-desktop-bin
+umbriel-git
