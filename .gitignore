@@ -1,0 +1,92 @@
+# ~/.config is tracked as a whitelist: ignore everything first, then
+# re-include only what belongs in the repo. A directory has to be
+# re-included on its own line before anything inside it can be tracked,
+# which is why the entries below end with "/" and start with "/".
+
+/*
+
+# ---- the ignore file itself
+!/.gitignore
+
+# ---- shell, prompt, terminal
+!/fish/
+!/kitty/
+!/fzf/
+!/bat/
+!/btop/
+!/eza/
+!/fastfetch/
+!/starship.toml
+!/ripgrep/
+!/yazi/
+!/atuin/
+
+# ---- editors, git, CLI tools
+!/nvim/
+!/git/
+!/gh/
+!/gopass/
+!/containers/
+!/solana/
+!/environment.d/
+!/systemd/
+!/fontconfig/
+!/mimeapps.list
+!/user-dirs.dirs
+!/user-dirs.locale
+
+# ---- desktop theme stack (noctalia, umbriel, ...)
+!/noctalia/
+!/umbriel/
+!/herdr/
+!/luciole/
+!/hushmic/
+!/gtk-3.0/
+!/gtk-4.0/
+!/qt5ct/
+!/qt6ct/
+!/cachyos-hello.json
+
+# ---- AI agents
+!/omp/
+!/opencode/
+
+# ---- omp: config and prompts only, never runtime state
+/omp/*
+!/omp/agent/
+/omp/agent/*
+!/omp/agent/AGENTS.md
+!/omp/agent/RULES.md
+!/omp/agent/config.yml
+!/omp/agent/models.yml
+!/omp/agent/mcp.json
+!/omp/agent/agents/
+!/omp/agent/rules/
+!/omp/agent/skills/
+!/omp/agent/themes/
+
+# ---- noctalia: text config only, no master key, media, or LFS store
+/noctalia/storage.key
+/noctalia/wallpapers/
+/noctalia/sounds/
+/noctalia/lfs/
+
+# ---- credentials and session data
+/gh/hosts.yml
+/fish/fish_variables
+/pulse/
+
+# ---- generated, cached, or machine-local junk
+*.log
+*.db
+*.sqlite
+*.sqlite-*
+*.lock
+*.tmp
+*.bak
+*~
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+__pycache__/
