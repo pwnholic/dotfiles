@@ -11,7 +11,8 @@ edge_smoothness = 0.2
 # Static desktop: no periodic rotation. Set enabled = true (plus interval_seconds,
 # order, pause_on_fullscreen) only if automatic wallpaper rotation is wanted.
 [wallpaper.automation]
-enabled = false
+enabled = true
+interval_seconds = 600
 
 [wallpaper.default]
 path = "/home/pwnholic/.config/noctalia/wallpapers/wallhaven-0qrodr.jpg"
