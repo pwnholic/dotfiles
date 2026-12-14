@@ -1,9 +1,2 @@
-vim.loader.enable(true)
-
-local opt = vim.opt
-opt.clipboard = "unnamedplus"
-opt.number = true
-opt.relativenumber = true
-
-
-
+-- bootstrap lazy.nvim, LazyVim and your plugins
+require("config.lazy")
