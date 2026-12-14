@@ -10,3 +10,4 @@ providers:
       - id: glm-5.4
       - id: qwen4-35b-a3b
       - id: deepseek-v4-pro
+      - id: gpt-6.2-astra

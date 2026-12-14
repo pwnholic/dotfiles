@@ -1,56 +1,207 @@
 "$schema" = "https://starship.rs/config-schema.json"
 
+# Noctalia Ayu Dark. Terminal background/foreground come from
+# ~/.config/kitty/themes/noctalia.conf (background #0d1017, foreground #bfbdb6);
+# the palette below mirrors ~/.config/noctalia/palettes/ayu.json and the fish
+# colors in ~/.config/fish/conf.d/05-theme.fish. Keep the three in sync.
+# Starship never paints a background itself, so the prompt inherits the kitty
+# ones and only uses foreground colors from this palette.
 palette = "ayu"
 add_newline = true
+command_timeout = 500
 
-format = '[](fg:primary)$directory[](fg:foreground)$git_branch$git_status$cmd_duration$jobs[](fg:green_bright)$character '
+# Two lines: directory, git info and the right-hand timing on the first line,
+# the input character on the second. Icons are TOML \uXXXX escapes in basic
+# strings: the file stays ASCII and starship receives real glyphs. Never put
+# \u in a single-quoted string; the format parser rejects it with
+# "expected escaped_char".
+format = """\
+$directory$git_branch$git_status$golang$rust$python$nodejs$bun$deno$java$kotlin$swift$dart$lua$ruby$php$elixir$erlang$haskell$scala$julia$zig$nim$crystal$ocaml$perl$rlang$c$cpp$dotnet$fill$cmd_duration$time
+$character
+"""
+
+# Narrow terminals: fish/conf.d/20-prompt.fish passes --profile=<tier> from
+# $COLUMNS. Starship profiles are format strings only, so a tier decides which
+# modules appear. Starship never truncates a line, and $fill collapses to
+# nothing once the content is wider than the terminal, hence the tiers.
+# The widest path this machine produces in a non-repository directory is
+# 30 columns ("\uF07C  \u2026/.local/share/applications"; the folder icon takes
+# two cells here, hence the wider figure than a one-space layout would give),
+# which is why the micro tier alone cannot be trusted at its 20-column
+# threshold: fish_prompt renders, measures, and steps down to nano when the
+# chosen tier still does not fit.
+profiles.compact = "$directory$git_branch$git_status$golang$rust$python$nodejs$bun$deno$java$lua$perl$c$cpp$fill$cmd_duration\n$character"
+profiles.minimal = "$directory$git_branch$git_status$fill\n$character"
+profiles.tiny = "$directory$git_status$fill\n$character"
+profiles.micro = "$directory$fill\n$character"
+profiles.nano = "$fill\n$character"
+
+# $fill pushes the timing block to the right edge of line 1. right_format is
+# not used: fish draws fish_right_prompt on the input line, next to $character.
+[fill]
+symbol = " "
 
 [palettes.ayu]
 background = '#0d1017'
 foreground = '#bfbdb6'
-black = '#1b1f29'
-red = '#f06b73'
-green = '#70bf56'
-yellow = '#fdb04c'
 blue = '#4fbfff'
-purple = '#d0a1ff'
-cyan = '#93e2c8'
-white = '#c7c7c7'
-gray = '#686868'
-red_bright = '#f07178'
-green_bright = '#aad94c'
-yellow_bright = '#ffb454'
 blue_bright = '#59c2ff'
-purple_bright = '#d2a6ff'
-cyan_bright = '#95e6cb'
-white_bright = '#ffffff'
-primary = '#e6b450'
-surface = '#141821'
+green_bright = '#aad94c'
+yellow = '#fdb04c'
+cyan = '#95e6cb'
+magenta = '#d2a6ff'
+red_bright = '#f07178'
 muted = '#5a6378'
 
-[character]
-success_symbol = '[>](bold green_bright)'
-error_symbol = '[>](bold red_bright)'
-vimcmd_symbol = '[<](bold blue_bright)'
-
+# truncate_to_repo keeps the path short once the cwd is inside a repository.
+# Two spaces after the icon on purpose: kitty runs Iosevka NF (the non-Mono
+# variant), where \uF07C advances two cells and paints over the first one, so a
+# single space left the icon touching "~". A second space restores the 10px gap
+# a normal word space gives.
 [directory]
-style = 'fg:primary'
-format = '[ $path ]($style)'
+style = "bold fg:blue_bright"
+format = "[\uF07C](fg:blue)  [$path]($style)"
 truncation_length = 3
-truncation_symbol = '../'
+truncate_to_repo = false
+truncation_symbol = "\u2026/"
+read_only = "\uF023"
 
+# "on <branch mark> <branch>", green as in the reference.
 [git_branch]
-style = 'fg:purple'
-format = '[ $branch ]($style)'
+style = "fg:green_bright"
+symbol = "\uE0A0 "
+format = " [on](fg:foreground) [$symbol$branch]($style)"
+truncation_length = 20
+truncation_symbol = "\u2026"
 
+# One icon per changed-file class plus its count. Each item format starts with
+# a space, so groups stay separated -- the separators live on the items, not on
+# the branch, so a lone path does not end in trailing blanks -- and items whose
+# count is zero disappear on their own.
+# The format variable is $ahead_behind, not $ahead/$behind/$diverged: those
+# three are the item templates the variable dispatches to, and naming them in
+# the format string makes starship drop them silently.
 [git_status]
-style = 'fg:yellow'
-format = '([$all_status$ahead_behind ]($style))'
+style = "fg:yellow"
+format = "$conflicted$staged$renamed$typechanged$modified$deleted$untracked$stashed$ahead_behind"
+conflicted = " [\uF071 ${count}](fg:red_bright)"
+staged = " [\uF067 ${count}](fg:green_bright)"
+renamed = " [\uF064 ${count}](fg:blue_bright)"
+typechanged = " [\uF0F6 ${count}](fg:yellow)"
+modified = " [\uF044 ${count}](fg:yellow)"
+deleted = " [\uF014 ${count}](fg:red_bright)"
+untracked = " [\uF059 ${count}](fg:cyan)"
+stashed = " [\uF01C ${count}](fg:magenta)"
+ahead = " [\uF062 ${count}](fg:blue_bright)"
+behind = " [\uF063 ${count}](fg:blue_bright)"
+diverged = " [\uF07D ${ahead_count}/${behind_count}](fg:yellow)"
+up_to_date = ""
+
+# Language badges: icon plus major.minor version. The space before the version
+# lives in version_format, not in format, so a badge whose toolchain is not
+# installed renders as the bare icon instead of a trailing blank. major.minor
+# keeps every badge at a fixed, short width; full versions made the line as
+# wide as the deepest installed toolchain. Each version costs one toolchain
+# invocation, so a directory with many manifests is slower than an icon-only
+# prompt; fish_prompt re-checks the render and steps down to a narrower tier
+# when the extra columns do not fit.
+[golang]
+format = " [\uE724${version}](fg:cyan)"
+version_format = " v${major}.${minor}"
+[rust]
+format = " [\uE7A8${version}](fg:yellow)"
+version_format = " v${major}.${minor}"
+[python]
+format = " [\uE73C${version}](fg:blue_bright)"
+version_format = " v${major}.${minor}"
+[nodejs]
+format = " [\uE718${version}](fg:green_bright)"
+version_format = " v${major}.${minor}"
+[bun]
+format = " [\uE76F${version}](fg:magenta)"
+version_format = " v${major}.${minor}"
+[deno]
+format = " [\uE7C0${version}](fg:foreground)"
+version_format = " v${major}.${minor}"
+[java]
+format = " [\uE738${version}](fg:red_bright)"
+version_format = " v${major}.${minor}"
+[kotlin]
+format = " [\uE81B${version}](fg:magenta)"
+version_format = " v${major}.${minor}"
+[swift]
+format = " [\uE755${version}](fg:yellow)"
+version_format = " v${major}.${minor}"
+[dart]
+format = " [\uE798${version}](fg:blue)"
+version_format = " v${major}.${minor}"
+[lua]
+format = " [\uE620${version}](fg:blue_bright)"
+version_format = " v${major}.${minor}"
+[ruby]
+format = " [\uE739${version}](fg:red_bright)"
+version_format = " v${major}.${minor}"
+[php]
+format = " [\uE73D${version}](fg:magenta)"
+version_format = " v${major}.${minor}"
+[elixir]
+format = " [\uE7CD${version}](fg:magenta)"
+version_format = " v${major}.${minor}"
+[erlang]
+format = " [\uE7B1${version}](fg:red_bright)"
+version_format = " v${major}.${minor}"
+[haskell]
+format = " [\uE777${version}](fg:magenta)"
+version_format = " v${major}.${minor}"
+[scala]
+format = " [\uE737${version}](fg:red_bright)"
+version_format = " v${major}.${minor}"
+[julia]
+format = " [\uE624${version}](fg:green_bright)"
+version_format = " v${major}.${minor}"
+[zig]
+format = " [\uE6A9${version}](fg:yellow)"
+version_format = " v${major}.${minor}"
+[nim]
+format = " [\uE677${version}](fg:yellow)"
+version_format = " v${major}.${minor}"
+[crystal]
+format = " [\uE62F${version}](fg:foreground)"
+version_format = " v${major}.${minor}"
+[ocaml]
+format = " [\uE67A${version}](fg:yellow)"
+version_format = " v${major}.${minor}"
+[perl]
+format = " [\uE67E${version}](fg:blue)"
+version_format = " v${major}.${minor}"
+[rlang]
+format = " [\uE881${version}](fg:blue_bright)"
+version_format = " v${major}.${minor}"
+[c]
+format = " [\uE649${version}](fg:blue)"
+version_format = " v${major}.${minor}"
+# starship ships cpp disabled by default; $cpp is in the format above, so it
+# has to be switched on here or a C++ path shows no badge at all.
+[cpp]
+disabled = false
+format = " [\uE646${version}](fg:blue_bright)"
+version_format = " v${major}.${minor}"
+[dotnet]
+format = " [\uE77F${version}](fg:magenta)"
+version_format = " v${major}.${minor}"
 
 [cmd_duration]
-style = 'fg:muted'
-format = '[ $duration ]($style)'
+style = "fg:yellow dimmed"
+format = " [took](fg:foreground) [\uF252 $duration]($style)"
+min_time = 1000
 
-[jobs]
-style = 'fg:blue'
-format = '[ $number ]($style)'
+[time]
+disabled = false
+style = "fg:cyan"
+format = " [at](fg:foreground) [\uF250 $time]($style)"
+time_format = "%H:%M:%S"
+
+[character]
+success_symbol = "[\uF105](bold green_bright)"
+error_symbol = "[\uF105](bold red_bright)"
+vimcmd_symbol = "[\uF104](bold blue_bright)"

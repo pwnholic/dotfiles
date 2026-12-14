@@ -112,10 +112,10 @@ compaction:
   handoffSaveToDisk: true
 
 session:
-  warnCost: 5 
+  warnCost: 5
 
 checkpoint:
-  enabled: true 
+  enabled: true
 
 secrets:
   enabled: on
@@ -123,7 +123,7 @@ secrets:
 tools:
   approvalMode: yolo
   restrictedFolders:
-    - ~/.omp/agent 
+    - ~/.omp/agent
     - ~/.config/gcloud
     - ~/.config/gh
 
@@ -150,12 +150,12 @@ toolInterceptor:
       message: "Refused: outward GitHub action. Only if the user authorized it in this conversation, run the equivalent gh command through bash (for example gh pr create) so the user approves it; otherwise ask the user first."
 
 modelRoles:
-  task: surplusIntelligence/qwen4-35b-a3b:high 
-  advisor: surplusIntelligence/glm-5.4:high 
-  smol: surplusIntelligence/deepseek-v4-pro:max 
-  commit: surplusIntelligence/glm-5.3-flash:high 
+  task: surplusIntelligence/qwen4-35b-a3b:high
+  advisor: surplusIntelligence/glm-5.4:high
+  smol: surplusIntelligence/deepseek-v4-pro:max
+  commit: surplusIntelligence/glm-5.3-flash:high
   web: web/exa
-  default: surplusIntelligence/deepseek-v4.1-flash-1017:max
+  default: surplusIntelligence/deepseek-v4.1-flash-1017:high
 
 retry:
   fallbackChains:
