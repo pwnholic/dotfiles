@@ -18,13 +18,6 @@ focus_on_activate = false
 attach_modal_dialogs = true
 honor_restored_maximize = false
 
-# Environment (restart-only): native Wayland for toolkits that support it.
-[environment]
-ELECTRON_OZONE_PLATFORM_HINT = "auto"
-SDL_VIDEODRIVER = "wayland"
-QT_QPA_PLATFORM = "wayland;xcb"
-MOZ_ENABLE_WAYLAND = "1"
-
 # Lid events: remove the panel from the desktop while closed (clamshell),
 # restore on open. Workspaces evacuate to any other output and return.
 [events]
