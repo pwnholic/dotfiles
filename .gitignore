@@ -65,6 +65,9 @@
 !/omp/agent/skills/
 !/omp/agent/themes/
 
+!/paru/
+!pacman.conf
+
 # ---- noctalia: text config only, no master key, media, or LFS store
 /noctalia/storage.key
 /noctalia/wallpapers/
