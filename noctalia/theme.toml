@@ -14,13 +14,11 @@ enable_builtin_templates = true
 builtin_ids = ["btop", "gtk3", "gtk4", "kitty", "luciole", "qt", "umbriel"]
 enable_community_templates = true
 community_ids = [
-  "opencode",
   "obsidian",
   "fastfetch",
   "bat",
   "eza",
   "fzf",
-  "tuios",
   "yazi",
 ]
 
