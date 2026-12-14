@@ -1,0 +1,56 @@
+"$schema" = "https://starship.rs/config-schema.json"
+
+palette = "ayu"
+add_newline = true
+
+format = '[](fg:primary)$directory[](fg:foreground)$git_branch$git_status$cmd_duration$jobs[](fg:green_bright)$character '
+
+[palettes.ayu]
+background = '#0d1017'
+foreground = '#bfbdb6'
+black = '#1b1f29'
+red = '#f06b73'
+green = '#70bf56'
+yellow = '#fdb04c'
+blue = '#4fbfff'
+purple = '#d0a1ff'
+cyan = '#93e2c8'
+white = '#c7c7c7'
+gray = '#686868'
+red_bright = '#f07178'
+green_bright = '#aad94c'
+yellow_bright = '#ffb454'
+blue_bright = '#59c2ff'
+purple_bright = '#d2a6ff'
+cyan_bright = '#95e6cb'
+white_bright = '#ffffff'
+primary = '#e6b450'
+surface = '#141821'
+muted = '#5a6378'
+
+[character]
+success_symbol = '[>](bold green_bright)'
+error_symbol = '[>](bold red_bright)'
+vimcmd_symbol = '[<](bold blue_bright)'
+
+[directory]
+style = 'fg:primary'
+format = '[ $path ]($style)'
+truncation_length = 3
+truncation_symbol = '../'
+
+[git_branch]
+style = 'fg:purple'
+format = '[ $branch ]($style)'
+
+[git_status]
+style = 'fg:yellow'
+format = '([$all_status$ahead_behind ]($style))'
+
+[cmd_duration]
+style = 'fg:muted'
+format = '[ $duration ]($style)'
+
+[jobs]
+style = 'fg:blue'
+format = '[ $number ]($style)'

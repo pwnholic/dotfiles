@@ -1,0 +1,4 @@
+[mounts]
+	path = ~/.local/share/gopass/stores/root
+[recipients]
+	hash = a72017a0804f68c5d606a95e499859ce29845fed36a96c20c9ac09a24fe653ac

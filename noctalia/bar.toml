@@ -1,0 +1,104 @@
+# Bar — transparent strip; only the bordered square capsules draw ink.
+[bar]
+order = ["default"]
+
+[bar.default]
+position = "top"
+thickness = 38
+background_opacity = 0.0           # fully transparent strip; widgets float
+compositor_blur = false            # never blur noctalia surfaces
+border_width = 0.0                 # no bar outline
+shadow = false
+radius = 0
+margin_edge = 6                    # capsule sits 1.5 px inside the bar at 0.92 thickness: edge lands ~8 px in, same as the umbriel gap
+margin_ends = 8                    # same inset as window gaps
+padding = 0                        # no extra inset; capsules align to windows
+widget_spacing = 12                # gap between capsules; wider than the 10 px inner padding
+font_family = "Iosevka Nerd Font"
+font_weight = 500
+hover_highlight = true
+capsule = true                     # every widget gets its own capsule
+capsule_fill = "surface_container"
+capsule_opacity = 1.0
+capsule_border = "primary"         # Ayu accent, theme-driven
+capsule_foreground = "on_surface"
+capsule_border_width = 1.0
+capsule_radius = 0.0               # square, matches umbriel/omp
+capsule_padding = 10.0
+capsule_thickness = 0.92
+
+start = ["workspaces", "privacy", "taskbar"]
+center = ["media", "clock"]
+end = [
+  "group:sysmon",
+  "group:connectivity",
+  "group:battery",
+  "group:audio",
+  "tray",
+  "notifications",
+  "control-center",
+]
+
+# Connectivity accordion: network glyph at rest; SSID, internet speed
+# (down + up) and bluetooth (only while connected) unfold on hover.
+[[bar.default.capsule_group]]
+id = "connectivity"
+members = ["network", "net-speed", "net-tx", "bluetooth"]
+accordion = true
+accordion_direction = "start"
+accordion_duration = 150
+accordion_delay_ms = 100
+fill = "surface_container"
+border = "primary"
+border_width = 1.0
+radius = 0.0
+opacity = 1.0
+padding = 10.0
+
+# Sysmon accordion: CPU % only at rest; temp, RAM, GPU unfold on hover.
+[[bar.default.capsule_group]]
+id = "sysmon"
+members = ["sysmon", "temp", "ram", "gpu"]
+accordion = true
+accordion_direction = "start"
+accordion_duration = 150
+accordion_delay_ms = 100
+fill = "surface_container"
+border = "primary"
+border_width = 1.0
+radius = 0.0
+opacity = 1.0
+padding = 10.0
+
+# Battery accordion: battery glyph + % at rest; brightness glyph + %
+# unfolds on hover (same reveal behaviour as sysmon/connectivity).
+[[bar.default.capsule_group]]
+id = "battery"
+members = ["battery", "brightness"]
+accordion = true
+accordion_direction = "start"
+accordion_duration = 150
+accordion_delay_ms = 100
+fill = "surface_container"
+border = "primary"
+border_width = 1.0
+radius = 0.0
+opacity = 1.0
+padding = 10.0
+
+# Audio group: speaker % and mic % both always visible (no accordion),
+# one shared capsule like the other groups.
+[[bar.default.capsule_group]]
+id = "audio"
+members = ["volume", "mic"]
+fill = "surface_container"
+border = "primary"
+border_width = 1.0
+radius = 0.0
+opacity = 1.0
+padding = 10.0
+
+# The strip is fully transparent and only capsules take input; let clicks in the
+# empty margins reach the window underneath instead of being swallowed.
+[bar.default.dead_zone]
+click_through = true

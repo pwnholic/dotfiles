@@ -1,0 +1,9 @@
+# Enter copies the chosen command onto the prompt; it never runs it by itself.
+enter_accept = false
+
+# Local only: no sync account, so never try to sync.
+auto_sync = false
+
+# Only `atuin search` started by hand needs a startup keymap; the Ctrl-R and Up
+# widgets pass fish's current vi mode to atuin.
+keymap_mode = "vim-normal"

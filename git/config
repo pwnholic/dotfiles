@@ -1,0 +1,58 @@
+# Global git configuration, kept in the XDG location: when ~/.gitconfig does
+# not exist, `git config --global` writes to this file.
+# core.excludesFile already defaults to ~/.config/git/ignore, so it is not set.
+
+[user]
+	name = pwnholic
+	email = wigtono41@gmail.com
+	signingkey = D50D486BBE2A81D9A23F892961FCC8C1E9C8E3BA
+
+[init]
+	defaultBranch = main
+
+[commit]
+	gpgsign = true
+
+[pull]
+	rebase = true
+
+[rebase]
+	autoStash = true
+
+[push]
+	default = simple
+	autoSetupRemote = true
+
+[fetch]
+	prune = true
+
+[merge]
+	conflictStyle = zdiff3
+
+[diff]
+	algorithm = histogram
+
+[rerere]
+	enabled = true
+
+[column]
+	ui = auto
+
+[branch]
+	sort = -committerdate
+
+[tag]
+	sort = version:refname
+[filter "lfs"]
+	clean = git-lfs clean -- %f
+	smudge = git-lfs smudge -- %f
+	process = git-lfs filter-process
+	required = true
+[credential "https://github.com"]
+	helper = 
+	helper = !/usr/bin/gh auth git-credential
+[credential "https://gist.github.com"]
+	helper = 
+	helper = !/usr/bin/gh auth git-credential
+[url "git@github.com:"]
+	insteadOf = https://github.com/

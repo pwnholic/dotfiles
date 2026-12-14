@@ -1,0 +1,26 @@
+# Umbriel — entry file. Settings live in the split files below; this file
+# only wires them together (docs: /umbriel/configuration/#include).
+#
+# Load order: includes in list order, then this file on top. Tables merge by
+# key; [[window_rule]] / [[layer_rule]] collect; plain arrays and scalars
+# are replaced by the last file that sets them.
+#
+# Most changes apply on save; restart-only keys are marked in general.toml.
+# Validate: `umbriel config validate`. Runtime peek: `umbriel config get <key>`.
+
+[include]
+files = [
+  "general.toml",    # mod key, xwayland, env, lid events
+  "outputs.toml",    # eDP-1 panel + external DP-1
+  "appearance.toml", # borders, blur, shadow, tab bar, title bar
+  "animation.toml",  # springs + [effects]
+  "input.toml",      # mouse, touchpad, keyboard, cursor
+  "layout.toml",     # scrolling layout, workspaces, overview, hot corners
+  "rules.toml",      # window_rule / layer_rule (generic + Noctalia shell)
+  "keybinds.toml",   # full keybind table
+]
+
+# Noctalia's umbriel template writes [colors] (+ its scratchpad rule) here.
+# Optional: ignored until Noctalia generates it; it wins over the includes.
+[include.optional]
+files = ["noctalia.toml"]

@@ -1,0 +1,7 @@
+# Noctalia Ayu Dark colors, from ~/.config/noctalia/palettes/ayu.json.
+# ripgrep accepts only the eight ANSI color names, not hex values.
+--smart-case
+--colors=path:fg:yellow
+--colors=line:fg:white
+--colors=match:fg:black
+--colors=match:bg:yellow

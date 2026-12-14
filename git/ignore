@@ -1,0 +1,7 @@
+# Global gitignore; core.excludesFile defaults to this path.
+.DS_Store
+Thumbs.db
+*~
+*.swp
+*.swo
+.direnv/
