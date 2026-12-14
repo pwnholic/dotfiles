@@ -86,6 +86,14 @@ background_render = true
 match.app_id = "^virt-manager$"
 allow_shortcuts_inhibit = false
 
+# Private apps: left out of screenshots and recordings (output, region, and
+# direct window capture). Display, input, focus and layout are unchanged;
+# output/region captures show whatever sits underneath. App IDs verified with
+# `umbriel windows --json`.
+[[window_rule]]
+match.app_id = ["^org[.]telegram[.]desktop$", "^brave-browser$", "^md[.]obsidian[.]Obsidian$"]
+block_capture = true
+
 # Stacking workspaces get title bars for modifier-free window management.
 [[window_rule]]
 match.layout = "stacking"
