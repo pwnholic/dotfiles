@@ -59,6 +59,7 @@
 !/omp/agent/RULES.md
 !/omp/agent/config.yml
 !/omp/agent/models.yml
+!/omp/agent/lsp.yml
 !/omp/agent/mcp.json
 !/omp/agent/agents/
 !/omp/agent/rules/
