@@ -1,4 +1,4 @@
-function __complete_ssh_servers --description 'Complete user@server using ~/.ssh/known_hosts'
+function __complete_ssh_servers --description 'Complete user@server using known_hosts'
     set -l input $argv[1]
     set -l known_hosts ~/.ssh/known_hosts
     set -q argv[2]; and set known_hosts $argv[2]
@@ -8,7 +8,7 @@ function __complete_ssh_servers --description 'Complete user@server using ~/.ssh
     set -l prefix (string sub -l (math (string length $input) - (string length $server_part)) -- $input)
 
     set -l servers
-    for line in (cat $known_hosts)
+    while read -l line
         # Each line is: host[,host...] keytype key
         set -l field (string split -m1 ' ' -- $line)[1]
         test -n "$field"; or continue
@@ -17,7 +17,7 @@ function __complete_ssh_servers --description 'Complete user@server using ~/.ssh
         for host in (string split ',' -- $field)
             set -a servers (string replace -r '^.*@' '' -- $host)
         end
-    end
+    end <$known_hosts
 
     set -q servers[1]; or return 0
     for server in (printf '%s\n' $servers | sort -u)

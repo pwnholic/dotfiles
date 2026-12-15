@@ -9,14 +9,16 @@ function solana-doctor --description 'Show Solana toolchain paths and versions (
         end
     end
 
-    command -q solana; and solana --version
-    command -q avm; and avm --version
-    command -q surfpool; and surfpool --version
+    command -q solana; and command solana --version
+    command -q avm; and command avm --version
+    command -q surfpool; and command surfpool --version
 
     # Read AVM state instead of `anchor --version`: the latter installs and
     # switches toolchains, which a doctor command must not do.
-    if set -q AVM_HOME; and test -r $AVM_HOME/.version
-        printf '%-14s %s (active)\n' anchor (string collect < $AVM_HOME/.version)
+    set -l avm_home $AVM_HOME
+    set -q avm_home[1]; or set avm_home $XDG_DATA_HOME/avm
+    if test -r $avm_home/.version
+        printf '%-14s %s (active)\n' anchor (string collect <$avm_home/.version)
     else
         printf '%-14s not initialized; run anchor-use VERSION\n' anchor >&2
         set missing 1

@@ -11,7 +11,7 @@ if isatty stdin
     set -gx GPG_TTY (tty)
 end
 
-# Must run before 15-fzf.fish: fzf --fish resets every binding.
+# Must run before 40-fzf.fish: fzf --fish resets every binding.
 fish_vi_key_bindings
 
 # Fish 4.9 ships no alt-backspace binding; restore word deletion.

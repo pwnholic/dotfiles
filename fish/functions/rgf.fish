@@ -1,26 +1,10 @@
 function rgf --description 'Search file contents with ripgrep; type the query in fzf'
-    command -q rg
-    or begin
-        echo 'rgf: ripgrep is not installed' >&2
-        return 1
-    end
-
-    command -q fzf
-    or begin
-        echo 'rgf: fzf is not installed' >&2
-        return 1
-    end
-
-    command -q bat
-    or begin
-        echo 'rgf: bat is not installed' >&2
-        return 1
-    end
-
-    command -q nvim
-    or begin
-        echo 'rgf: nvim is not installed' >&2
-        return 1
+    for tool in rg fzf bat nvim
+        command -q $tool
+        or begin
+            echo "rgf: $tool is not installed" >&2
+            return 1
+        end
     end
 
     set -l initial (string join ' ' $argv)

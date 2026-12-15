@@ -154,8 +154,7 @@ modelRoles:
   advisor: surplusIntelligence/glm-5.4:high
   smol: surplusIntelligence/deepseek-v4-pro:max
   commit: surplusIntelligence/glm-5.3-flash:high
-  web: web/exa
-  default: surplusIntelligence/deepseek-v4.1-flash-1017:high
+  default: surplusIntelligence/deepseek-v4.1-flash-1214:high
 
 retry:
   fallbackChains:

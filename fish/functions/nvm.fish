@@ -1,7 +1,3 @@
-# nvm ships a bash-only init script (/usr/share/nvm/init-nvm.sh); fish cannot
-# source it. Run nvm inside bash and copy back the environment it changes
-# (PATH, NVM_*), so `nvm use` affects the calling fish shell.
-# Removed when nvm gains a native fish entry point.
 function nvm --description 'Run nvm (bash-only) and import its environment'
     set -l init /usr/share/nvm/init-nvm.sh
     command -q bash

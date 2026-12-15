@@ -4,3 +4,6 @@ attn_limit = 100.0
 set_default = false
 autostart = false
 close_notice_sent = true
+tray_icon = "symbolic"
+voice_hold = true
+appearance = "dark"

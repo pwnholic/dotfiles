@@ -10,4 +10,6 @@ providers:
       - id: glm-5.4
       - id: qwen4-35b-a3b
       - id: deepseek-v4-pro
-      - id: gpt-6.2-astra
+      - id: deepseek-v4.1-flash-1214
+        contextWindow: 1000000
+        maxTokens: 384000
