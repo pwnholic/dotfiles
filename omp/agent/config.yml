@@ -154,16 +154,7 @@ modelRoles:
   advisor: surplusIntelligence/glm-5.4:high
   smol: surplusIntelligence/deepseek-v4-pro:max
   commit: surplusIntelligence/glm-5.3-flash:high
-  default: surplusIntelligence/deepseek-v4.1-flash-1214:high
-
-retry:
-  fallbackChains:
-    surplusIntelligence/glm-5.4:
-      - surplusIntelligence/qwen4-35b-a3b:high # hard roles continue on qwen4 during glm overload
-    surplusIntelligence/qwen4-35b-a3b:
-      - surplusIntelligence/glm-5.4:high # main session continues on glm-5.4 during qwen4 outage
-    default:
-      - surplusIntelligence/deepseek-v4.1-flash-1017
+  default: deepseek/deepseek-flash:max
 
 browser:
   headless: true

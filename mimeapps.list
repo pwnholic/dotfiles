@@ -149,6 +149,7 @@ application/vnd.comicbook+zip=mupdf.desktop
 application/vnd.comicbook-rar=mupdf.desktop
 application/x-cb7=mupdf.desktop
 application/x-cbt=mupdf.desktop
+x-scheme-handler/tabularis=tabularis-handler.desktop
 
 [Added Associations]
 x-scheme-handler/tonsite=org.telegram.desktop.desktop;
