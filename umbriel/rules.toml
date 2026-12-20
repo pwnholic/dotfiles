@@ -90,9 +90,13 @@ allow_shortcuts_inhibit = false
 # direct window capture). Display, input, focus and layout are unchanged;
 # output/region captures show whatever sits underneath. App IDs verified with
 # `umbriel windows --json`.
-# [[window_rule]]
-# match.app_id = ["^org[.]telegram[.]desktop$", "^brave-browser$", "^md[.]obsidian[.]Obsidian$"]
-# block_capture = true
+[[window_rule]]
+match.app_id = [
+  "^org[.]telegram[.]desktop$", 
+  "^brave-browser$"
+  # "^md[.]obsidian[.]Obsidian$"
+]
+block_capture = true
 
 # Stacking workspaces get title bars for modifier-free window management.
 [[window_rule]]

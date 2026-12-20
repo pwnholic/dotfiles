@@ -8,6 +8,7 @@ set -q SSH_AUTH_SOCK; or return 0
 test -f ~/.ssh/id_ed25519_github; or return 0
 
 ssh-add -l >/dev/null 2>&1
+
 switch $status
     case 0
         # Agent has identities; skip the passphrase prompt when ours is there.
