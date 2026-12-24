@@ -26,4 +26,4 @@ interruptMode: always
 repeatMode: always
 ---
 
-The output contains what looks like a live credential. Do not put it in files, commands, memory, logs, or replies. Reference it through an environment variable or the project's secret store, and redact it in prose (for example `sk-...abcd`). If it is a test fixture, make it obviously fake. If a real secret is already committed or shared, tell the user it must be rotated.
+A value resembles a live credential. Keep it out of tools, replies, logs, memory and files. Refer to the variable or secret-store entry by name. Use unmistakably fake fixtures. Recommend rotation if a real value was exposed.

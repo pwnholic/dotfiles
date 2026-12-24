@@ -8,4 +8,4 @@ interruptMode: tool-only
 repeatMode: always
 ---
 
-Keep default cache, dependency, and module locations. If a permission or sandbox error blocks the default location, stop and ask instead of overriding the variable or redirecting to `/tmp`. Proceed only when the project's own scripts or docs set the variable the same way.
+Keep standard cache, dependency and module paths. If access fails, report the required permission and ask. Never use an environment override or temporary install path to escape restrictions.

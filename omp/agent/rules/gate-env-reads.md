@@ -9,4 +9,4 @@ interruptMode: tool-only
 repeatMode: always
 ---
 
-This reads or copies a secrets file, which puts live values into the conversation and the provider logs. Do not print it. To learn which variables exist, read `.env.example` or the code that loads them, and refer to values by name. If the user asked for exactly this file, read only what is needed and never repeat the values in your reply.
+Avoid revealing credentials in tool results and provider logs. Use example files or loader code to identify variable names. Only inspect a specifically requested secret file to the minimum extent necessary. Never echo values.

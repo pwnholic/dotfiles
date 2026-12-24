@@ -1,10 +1,5 @@
 {
   "mcp": {
-    "codebase-memory-mcp": {
-      "command": [
-        "/home/pwnholic/.local/bin/codebase-memory-mcp"
-      ],
-      "type": "local"
-    }
+    "codebase-memory-mcp": {"command":["/home/pwnholic/.local/bin/codebase-memory-mcp"],"type":"local"}
   }
 }

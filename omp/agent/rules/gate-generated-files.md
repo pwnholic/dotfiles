@@ -26,4 +26,4 @@ interruptMode: tool-only
 repeatMode: after-gap
 ---
 
-This file is generated or vendored. Do not hand-edit it. Change the source and regenerate with the project's own command (the package manager for lockfiles, the generator for `*.pb.go` and similar). If a manual edit is truly unavoidable, tell the user why first.
+Find the source and regenerate this artifact with its owning tool. Avoid manual changes to generated or vendored files. Explain any unavoidable exception before editing.

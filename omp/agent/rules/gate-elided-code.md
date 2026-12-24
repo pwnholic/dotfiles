@@ -8,4 +8,4 @@ interruptMode: tool-only
 repeatMode: always
 ---
 
-This write contains an elision placeholder, so it would replace real code with a comment. Write the complete content, or use an edit that touches only the lines that change.
+A placeholder could replace existing code. Supply the complete implementation or narrow the edit to the exact changed lines.

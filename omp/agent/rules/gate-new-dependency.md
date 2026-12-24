@@ -12,4 +12,4 @@ interruptMode: tool-only
 repeatMode: after-gap
 ---
 
-This adds a third-party dependency. Read `rule://dependency-check` first: is it needed (standard library or an existing dependency), maintained, free of known vulnerabilities (OSV or NVD), and acceptably licensed? Pin the version the project's way. If the user named this package, or you already ran the check, run the same command again.
+Apply `rule://dependency-check` even when the package was named by the user. Verify identity, maintenance, vulnerabilities, license and need. Proceed only with required authorization. A denied operation stays denied.

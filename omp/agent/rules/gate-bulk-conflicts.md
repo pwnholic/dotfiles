@@ -6,4 +6,4 @@ interruptMode: tool-only
 repeatMode: always
 ---
 
-Bulk resolution applies one side to every conflict hunk. First read each conflict (`read <file>:conflicts`) and confirm the same side is right for all of them. Otherwise resolve hunk by hunk (`conflict://N`) or merge by hand. Never drop the other side's changes without understanding them.
+Read every hunk with `read <file>:conflicts`. Apply one side globally only if correct for every hunk. Otherwise resolve individual `conflict://N` entries or merge manually, preserving both sides' intent.

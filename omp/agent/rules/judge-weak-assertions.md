@@ -14,4 +14,4 @@ scope: "tool:edit, tool:write"
 repeatMode: after-gap
 ---
 
-A test assertion is too weak to catch a regression. Assert the actual outcome (the return value, the stored state, the outgoing request), not that something exists or did not throw. Never catch an exception inside a test to hide a failure. See `rule://test-standards`.
+Assert the expected observable result or specific error. Ensure a wrong result fails the test and unexpected failures propagate. See `rule://test-standards`.

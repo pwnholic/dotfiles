@@ -19,4 +19,4 @@ scope: "tool:edit, tool:write"
 repeatMode: after-gap
 ---
 
-Committed personal data spreads into clones, logs, and provider traffic, and may carry legal obligations. Use synthetic values only: reserved example domains and TLDs (`example.com`, `example.test`, `.invalid` per RFC 2606), or documented fake-data generators; never copy fixtures from production databases, logs, screenshots, or real accounts. If real personal data is already in the change, stop and tell the user it must be scrubbed before commit.
+Use fictional people, synthetic identifiers and reserved example domains in fixtures. Avoid production exports, real contacts and genuine records. Report any existing exposure and require removal before commit.

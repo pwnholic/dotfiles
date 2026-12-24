@@ -1,17 +1,13 @@
 ---
-description: Use for a bug, crash, hang, flaky test, or wrong output whose cause is not obvious after one look. A systematic loop from reproduction to a verified root-cause fix.
+description: Use for crashes, hangs, flaky tests and unexpected results.
 ---
 
 # Debugging
 
-- Reproduce first: get a deterministic failing command or test and record its exact input and output. A bug you cannot reproduce, you cannot claim to have fixed.
-- Read all the evidence: the whole error and stack trace, and the first failure in the log; later errors are often consequences.
-- Minimize: shrink the input and the code path until every remaining part matters.
-- One falsifiable hypothesis at a time: predict what you will observe before you look, and change one variable per experiment.
-- Observe instead of guessing: `debug` (breakpoints, stepping, stack, variables) over print statements. For a regression with a known-good revision, `git bisect run` with the reproduction as the test.
-- Fix the root cause, not the symptom: ask why the bad state arose, not only where it surfaced. Never catch-and-ignore an error to make it disappear.
-- Check for siblings: search for the same pattern elsewhere; fix them if in scope, otherwise report them.
-- Verify: the reproduction passes, the relevant suite passes, and (when tests are in scope) a regression test guards the fix.
-- Flaky failures: find the source of nondeterminism (time, ordering, shared state, concurrency, network) instead of adding retries or sleeps.
-- Stop rule: after three failed hypotheses, step back. Re-read the evidence and question assumptions (versions, config, environment, caches, the test itself). If still stuck, report what you know, what you ruled out, and what you would try next.
-- If the cause was your own earlier change, follow `rule://post-mortem`.
+1. Capture a reproducible input, command and observed failure. Read the first error and complete stack before interpreting secondary failures.
+2. Minimize the reproduction. For regressions with a known good revision, consider automated bisection in an isolated checkout.
+3. Predict a falsifiable result, vary one factor and inspect state with the debugger when available. Trace flaky behavior to timing, order, randomness or shared state.
+4. Fix the cause without hiding errors, adding arbitrary sleeps or relying on retries. Look for similar failures and report any outside scope.
+5. Repeat the reproduction and relevant tests. Prefer a failing-then-passing regression test. State any reproduction gap.
+
+When evidence contradicts repeated hypotheses, revisit versions, configuration, environment and caches. If blocked, report observations, exclusions and the next useful experiment. Apply `rule://post-mortem` to self-caused failures.

@@ -12,4 +12,4 @@ interruptMode: tool-only
 repeatMode: always
 ---
 
-Do not bypass hooks, signing, or pre-commit checks to get a commit or push through. Read what the hook reported and fix that. If the hook itself is broken or wrong, stop and tell the user so they can decide.
+Keep hooks, signing and pre-commit checks enabled. Diagnose the reported failure. If the check itself is broken, explain the problem and ask before changing it.

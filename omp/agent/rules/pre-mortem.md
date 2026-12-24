@@ -1,15 +1,11 @@
 ---
-description: Run before risky or non-trivial changes (migrations, schemas, auth, concurrency, data deletion, public APIs, CI or deploy config, multi-file refactors) to find failure modes before the first edit.
+description: Use before risky or non-trivial changes, including cross-file refactors and CI changes.
 ---
 
 # Pre-mortem
 
-Assume the change has already shipped and failed. Before the first edit, write down:
+Before editing, assume the change failed. Record the most plausible failure modes and who or what each affects. Consider data integrity, compatibility, ordering, concurrency, permissions, cost, platform differences, partial writes and recovery.
 
-- Failure modes: the 3 to 5 most plausible ways it breaks. Walk this list: data loss or corruption; compatibility with existing callers, stored data, and clients; concurrency and ordering; security and permissions; performance at real scale; partial failure midway (what state is left behind); rollback; environment differences (OS, versions, config, time zones).
-- Blast radius: who or what is affected if each one happens, and whether it is reversible.
-- Mitigations: for each mode, the design choice or check that prevents or detects it (a test, a guard at a boundary, a dry run, a backup, a feature flag, an idempotent step, a smaller first step).
-- Exit criteria: the observable results that prove the change works (link them to `rule://verification`), and the signal that should stop the work.
-- Assumptions: what you are taking on faith; verify the cheap ones now.
+For each material risk, choose a mitigation and a way to detect failure. Verify cheap assumptions immediately. Identify the rollback path, stop conditions and observable success criteria using `rule://verification`.
 
-Keep it to a few lines per item. When a failure mode is irreversible or touches real data, show the pre-mortem to the user and wait for approval before editing; otherwise fold the mitigations into the plan and proceed. When delegating, pass the relevant mitigations into each subagent assignment.
+For irreversible operations or changes to real data, present the assessment and obtain explicit approval first. Otherwise incorporate mitigations into the work plan and any delegated assignments.

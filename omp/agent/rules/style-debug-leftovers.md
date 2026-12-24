@@ -14,4 +14,4 @@ interruptMode: never
 repeatMode: after-gap
 ---
 
-A debug statement was added. Remove it before finishing. For runtime inspection, prefer the `debug` tool (breakpoints, stepping, stack, variables).
+Check whether this debug output belongs in the finished code. Remove temporary breakpoints and dumps before completion. Prefer the debugger for inspection.

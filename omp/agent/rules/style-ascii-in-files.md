@@ -6,4 +6,4 @@ interruptMode: never
 repeatMode: after-gap
 ---
 
-New text contains non-ASCII punctuation. In your next edit, replace it with ASCII: `--` or `-` for dashes, straight quotes, `->` for arrows, `*` or `-` for bullets, `...` for ellipsis, a plain space for a non-breaking space. Keep it only when the character was already in the file, the content requires it (translations, copy in another language, tests of Unicode handling), or the file's existing convention uses it.
+Use ASCII punctuation for new text where appropriate. Prefer straight quotes, `--`, `->`, `...` and ordinary spaces. Preserve existing conventions, translations, Unicode tests and required characters.

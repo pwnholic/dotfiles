@@ -1,20 +1,18 @@
 ---
-description: Use to review a diff, branch, or PR, either your own before reporting done or someone else's when asked. A priority-ordered checklist and a findings format.
+description: Use when reviewing a diff, branch or pull request.
 ---
 
 # Code review
 
-Read the whole diff and enough surrounding code to know the callers and invariants (`git diff`, `pr://N`). Check in priority order:
+Read the complete diff and relevant callers, contracts and tests. Keep review read-only unless asked to edit. Posting or approving requires explicit authorization.
 
-- Correctness: logic, edge cases (empty, null, zero, max, unicode, concurrency, time zones), off-by-one, error paths, resource cleanup.
-- Contracts: public APIs, stored data, config, and wire formats stay compatible, or the break is intended and approved.
-- Security: the `rule://security-review` items for every boundary the diff touches.
-- Tests: the change is covered, assertions check outcomes, and nothing was skipped or weakened.
-- Fit: follows existing patterns; no dead code, stubs, debug leftovers, or speculative abstraction; names say what things are.
-- Performance: no new N+1 queries, unbounded loops or memory, or blocking calls on hot paths.
+Check in order.
 
-Findings:
+1. Correctness, including empty and boundary values, Unicode, time, concurrent access, failure paths and cleanup.
+2. Compatibility of APIs, CLI, configuration, stored data and wire formats.
+3. Every affected trust boundary using `rule://security-review`.
+4. Tests that prove behavior and preserve previous guarantees.
+5. Consistency with local patterns, clear names, unnecessary code, stubs and debugging leftovers.
+6. Repeated queries, unbounded work or storage, and blocking hot paths.
 
-- One finding per issue: severity (`blocker`, `major`, `minor`, `nit`), `file:line`, what is wrong, why it matters, and a concrete fix.
-- Report only real issues, each verified against the code. Say so explicitly when nothing significant was found.
-- Reviewing is read-only: do not edit, comment on a PR, or approve unless asked; outward actions need authorization.
+Report verified findings in severity order. Give each issue a severity (blocker, major, minor or nit), file and line, impact, and concrete fix. State when no significant issue was found and identify coverage gaps.

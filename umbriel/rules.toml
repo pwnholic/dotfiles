@@ -92,8 +92,8 @@ allow_shortcuts_inhibit = false
 # `umbriel windows --json`.
 [[window_rule]]
 match.app_id = [
-  "^org[.]telegram[.]desktop$", 
-  "^brave-browser$"
+  "^org[.]telegram[.]desktop$"
+  # "^brave-browser$"
   # "^md[.]obsidian[.]Obsidian$"
 ]
 block_capture = true

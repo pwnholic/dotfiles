@@ -12,4 +12,4 @@ interruptMode: tool-only
 repeatMode: always
 ---
 
-This command waits for a human (editor, pager, prompt, REPL, or an endless stream) and will hang the shell. Use the non-interactive form: `git --no-pager`, `-y` or `--yes` flags, `git commit -m`, `tail -n`, a one-shot `-c` or `-e` argument, or pipe the input. For a long-running process, use a background job and read its log.
+Use a bounded, non-interactive invocation. Disable pagers, supply explicit inputs or use a one-shot command. For long-running jobs, use a managed background process with logs. Preserve approval prompts.

@@ -1,28 +1,55 @@
-symbolPreset: nerd
-composer:
-  shape: claude
-theme:
-  dark: noctalia
-  light: light
+# OMP global settings. Project overrides live in .omp/config.yml.
+setupVersion: 3
 update:
   auto: true
-setupVersion: 3
 
-extendedContext: true
+# Model and session budget
+modelRoles:
+  default: openai-codex/gpt-6.3-astra:medium
 defaultThinkingLevel: high
+extendedContext: true
+session:
+  warnCost: 5
 
+# Context and recovery
+compaction:
+  keepRecentTokens: 60000
+  summaryMaxTokens: 24000
+  experimentalContextManagement: true
+  handoffSaveToDisk: true
+  # Fixed thresholds apply only when using these providers.
+  modelThresholds:
+    "deepseek/*": "f400000"
+    "surplusIntelligence/*": "f400000"
+checkpoint:
+  enabled: true
+
+# Local memory and skill learning
+memory:
+  backend: local
+memories:
+  maxRolloutAgeDays: 90
+  minRolloutIdleHours: 6
+  phase1InputTokenLimit: 6000
+  summaryInjectionTokenLimit: 6000
+autolearn:
+  enabled: true
+
+# Planning and delegation
+plan:
+  autosave: true
+  # Keep plans centralized across projects.
+  autosaveDir: "~/.omp/agent/plans"
+goal:
+  continuationModes: [interactive]
 advisor:
-  enabled: false
   syncBacklog: "1"
-
 task:
   maxConcurrency: 8
   maxRuntimeMs: 3600000
-  enableLsp: true
   isolation:
     enabled: true
-    apply: true
-    merge: patch
+  enableLsp: true
   agentModelOverrides:
     sonic: "@smol"
     task: "@slow"
@@ -30,131 +57,70 @@ task:
     scout: "80%"
     task: 120000
 
-plan:
-  enabled: true
-  defaultOnStartup: false
-  autosave: true
-  autosaveDir: "~/.omp/agent/plans"
-
-goal:
-  enabled: true
-  statusInFooter: true
-  continuationModes: [ interactive ]
-
+# Editing and integrations. Server-specific overrides live in lsp.yml.
+lsp:
+  diagnosticsOnEdit: true
+  formatOnWrite: true
+  requestTimeout: 20
+edit:
+  autoRepair:
+    enabled: true
 github:
   enabled: true
-  cache:
-    enabled: true
-    softTtlSec: 300
-    hardTtlSec: 604800
 
-commit:
-  enabled: true
-  cacheEnabled: true
-  changelogMaxDiffChars: 120000
-
+# Terminal
+theme:
+  dark: noctalia
+symbolPreset: nerd
+composer:
+  shape: claude
+display:
+  subagentLivePreview: true
 statusLine:
   preset: custom
   separator: slash
-  transparent: false
   sessionAccent: false
   contextLine: "off"
-  leftSegments: [ model, mode, tree, path, git, pr, subagents ]
-  rightSegments: [ token_total, token_rate, context_pct, cost ]
+  leftSegments: [model, mode, tree, path, git, pr, subagents]
+  rightSegments: [token_total, token_rate, context_pct, cost]
   segmentOptions:
     model:
       showProvider: false
       maxLength: 24
 
-memory:
-  backend: local
-
-memories:
-  maxRolloutAgeDays: 90
-  minRolloutIdleHours: 6
-  phase1InputTokenLimit: 6000
-  summaryInjectionTokenLimit: 6000
-
-ttsr:
-  judge: on
-
-autolearn:
-  enabled: true
-  autoContinue: false
-  minToolCalls: 5
-
-lsp:
-  enabled: true
-  lazy: true
-  shared: true
-  diagnosticsOnWrite: true
-  diagnosticsOnEdit: true
-  formatOnWrite: true
-  requestTimeout: 20
-
-edit:
-  autoRepair:
-    enabled: true
-
-display:
-  subagentLivePreview: true
-
-compaction:
-  modelThresholds:
-    "deepseek/*": "f400000"
-    "surplusIntelligence/*": "f400000"
-  keepRecentTokens: 60000
-  summaryMaxTokens: 24000
-  experimentalContextManagement: true
-  idleEnabled: true
-  idleThresholdTokens: 200000
-  idleTimeoutSeconds: 300
-  handoffSaveToDisk: true
-
-session:
-  warnCost: 5
-
-checkpoint:
-  enabled: true
-
+# Permissions and sensitive data
 secrets:
-  enabled: on
-
+  enabled: "on"
+ttsr:
+  judge: "on"
 tools:
   approvalMode: yolo
+  # Keep both the active XDG directory and the legacy plan directory protected.
   restrictedFolders:
+    - ~/.config/omp/agent
     - ~/.omp/agent
     - ~/.config/gcloud
     - ~/.config/gh
 
+# Refuse high-risk calls before execution.
 toolInterceptor:
   enabled: true
   rules:
-    - tools: [ bash ]
+    - tools: [bash]
       # Command words match only in command position (line start, `;`, `&`, `| `, `$(`,
       # so `grep -rn shutdown src` and `rg 'mkfs|reboot'` still run.
       pattern: '(?:^|[;&\n]|\|\s|\$\()\s*(?:sudo\s+)?(?:(?:shutdown|poweroff|reboot|halt)\b|systemctl\s+(?:poweroff|reboot|halt)\b|init\s+0\b|mkfs\b|cryptsetup\b|n(?:c|cat)\b[^|;\n]*\s-[a-zA-Z]*[ec][a-zA-Z]*\s)|\bkill\s+-9\s+1\b|:\(\)\s*\{\s*:\s*\|\s*:|>\s*/dev/sd[a-z]|\bdd\s+if=.+of=/dev/(?!(?:null|zero|stdout|stderr|tty|fd/\d+)(?:[\s;&|)<>]|$))|\bshred\s+/dev/|>\s*/etc/(?:passwd|shadow|sudoers)\b|\btee\s+(?:-a\s+)?/etc/(?:passwd|shadow|sudoers)\b|\brm\s+(?:-\S+\s+)*--no-preserve-root\b|\bch(?:mod|own)\s+-R\s+\S+\s+/(?:etc|usr|bin|sbin|boot|var|lib\w*|System|Library)?/?(?:\s|$)'
       message: "Refused: this command can destroy the host, its disks, or its security (OMP critical pattern). Do not retry or work around it; tell the user what you wanted to run and why."
     # eval reaches a shell without passing bash.patterns.
-    - tools: [ eval ]
+    - tools: [eval]
       flags: m
       pattern: '^\s*!|^\s*%%?(?:bash|sh|sx|system|script)\b|\bsubprocess\b|\bos\.(?:system|popen|exec\w*|spawn\w*|posix_spawn\w*)\s*\(|\bpty\.spawn\b|\bchild_process\b|\b(?:exec|execFile|spawn)Sync\s*\(|\bBun\.(?:spawn|spawnSync|\$)|\.\$\s*`|\{[^}]*\$[^}]*\}\s*(?:from\s*["'''']bun["'''']|=\s*(?:await\s+)?(?:import|require)\s*\(\s*["'''']bun["''''])|\bDeno\.Command\b'
       message: "Refused: run shell commands through the bash tool, not eval, so the approval rules see them."
     # eval deletes trees without passing the rm rules.
-    - tools: [ eval ]
+    - tools: [eval]
       pattern: '\bshutil\.rmtree\b|\brmSync\s*\(|\bfs\.(?:promises\.)?rm\s*\(|\brmdirSync\b|\bfs\.(?:promises\.)?rmdir\s*\('
       message: "Refused: delete directory trees with rm through the bash tool, not eval, so the user can approve it."
     # Outward GitHub operations that the github tool would run without a prompt in yolo.
-    - tools: [ github ]
+    - tools: [github]
       pattern: '"op"\s*:\s*"pr_(?:create|update|push)"'
       message: "Refused: outward GitHub action. Only if the user authorized it in this conversation, run the equivalent gh command through bash (for example gh pr create) so the user approves it; otherwise ask the user first."
-
-modelRoles:
-  task: surplusIntelligence/qwen4-35b-a3b:high
-  advisor: surplusIntelligence/glm-5.4:high
-  smol: surplusIntelligence/deepseek-v4-pro:max
-  commit: surplusIntelligence/glm-5.3-flash:high
-  default: surplusIntelligence/deepseek-v4.1-flash-1214:max
-
-browser:
-  headless: true

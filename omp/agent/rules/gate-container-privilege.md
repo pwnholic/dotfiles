@@ -9,4 +9,4 @@ interruptMode: tool-only
 repeatMode: always
 ---
 
-This gives the container the host. `--privileged` enables all Linux kernel capabilities and disables the default seccomp profile, giving the container full access to the host. A bind mount of `/`, a home directory, `/etc`, `/root`, or the Docker socket lets container processes read and write host files; the socket means full daemon control, i.e., root on the host. Prefer named volumes or one narrow project directory; when a host path must be mounted, mount the smallest directory that works and add `:ro` unless the container must write. Run this only when the user asked for this exact flag or mount; otherwise stop and ask, stating what the container would be able to touch.
+Privileged containers and sensitive host mounts can expose the host, including through the Docker socket. Require explicit approval for the exact privilege or mount. Prefer named volumes or the smallest sufficient read-only mount. Explain the exposure before asking.

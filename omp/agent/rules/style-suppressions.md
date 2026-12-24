@@ -18,4 +18,4 @@ interruptMode: never
 repeatMode: after-gap
 ---
 
-A diagnostic was suppressed. Fix the cause first. If the suppression is truly needed, scope it to one line, name the specific rule or error code, and add a comment saying why it is safe and when it can go. Report it in your summary.
+Fix the cause of the diagnostic. If suppression is essential, limit it to the affected line and rule. Document why it is safe and when to remove it. Disclose the exception.

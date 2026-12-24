@@ -146,7 +146,7 @@ active_color = "error"
 
 # Clock: full day + date • 24h:minute.
 [widget.clock]
-format = "{:%A %d %B • %H:%M}"
+format = "{:%A %d %B • %H:%M:%S}"
 tooltip_format = "{:%A, %B %d, %Y}"
 color = "on_surface"
 

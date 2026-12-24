@@ -10,4 +10,4 @@ interruptMode: never
 repeatMode: after-gap
 ---
 
-A recursive delete uses an unguarded variable: if it is empty or unset, the command deletes the wrong tree. Guard it (`rm -rf -- "${DIR:?}/build"`), use `set -u`, or validate the path is non-empty and inside the expected root before deleting.
+Guard variable-derived recursive deletes. Use `set -u` and a nonempty check such as `${DIR:?}`. Verify the resolved target is confined to the intended directory before deletion.

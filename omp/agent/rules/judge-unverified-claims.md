@@ -6,4 +6,4 @@ scope: text
 repeatMode: after-gap
 ---
 
-A success claim was made without evidence. State the exact command you ran and what it reported (for example `bun test: 42 passed, 0 failed`). If you did not run a check, say it is unverified and run it now, or list it under what remains unverified.
+Identify the exact command and observed result behind each success claim. If verification is missing, run the relevant check or clearly state the gap.

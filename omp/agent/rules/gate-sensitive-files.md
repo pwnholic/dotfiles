@@ -28,4 +28,4 @@ interruptMode: tool-only
 repeatMode: always
 ---
 
-This file holds secrets or is never meant to be edited by hand. Continue only if the user asked for this exact change. Write placeholders, never real values copied from another file, and make sure the file is gitignored. Put new variable names in `.env.example` instead.
+Only change this sensitive path when explicitly requested. Use placeholders, keep real credentials out of source and verify appropriate ignore rules.

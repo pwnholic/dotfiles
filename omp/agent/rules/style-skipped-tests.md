@@ -14,4 +14,4 @@ interruptMode: never
 repeatMode: after-gap
 ---
 
-A test was skipped, focused, or marked as an expected failure. Restore it before finishing: fix the code or the test. If it must stay skipped, add a comment with the reason and a tracking reference, and report it to the user. A skipped test is not a passing test.
+Restore unintentionally skipped, focused or ignored tests. Fix the cause. Document any necessary exception with a reason and tracking reference, and report it separately from passing checks.

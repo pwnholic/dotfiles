@@ -18,4 +18,4 @@ interruptMode: never
 repeatMode: after-gap
 ---
 
-A risky sink was introduced (shell string, unsafe deserialization, HTML injection, dynamic code, or SQL built from a string). Confirm no user-controlled value reaches it, or switch to the safe form: argument arrays instead of shell strings, `yaml.safe_load`, `textContent`, parameterized queries. See `rule://security-review`.
+Trace input to this operation. Replace unsafe execution or interpolation with argument arrays, safe parsing, escaped text or parameterized queries. Verify trust boundaries with `rule://security-review`.

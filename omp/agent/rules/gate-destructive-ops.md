@@ -12,4 +12,4 @@ interruptMode: tool-only
 repeatMode: always
 ---
 
-This command destroys work or data that may not be recoverable. Run it only if the user explicitly asked for it, or if it touches only files you created in this session (build output, throwaway scripts). Otherwise stop and ask (with `ask` when available), stating what would be lost and how it could be recovered. Never use it to discard changes you did not make.
+Identify the target, potential loss and recovery path. Require explicit authorization before destructive changes. Routine cleanup is limited to disposable artifacts you created this session. Preserve all other work.

@@ -1,40 +1,15 @@
 servers:
-  rust-analyzer:
-    settings:
-      rust-analyzer:
-        checkOnSave: false
-
+  # settings replaces the entire built-in object. Keep OMP's analyses too.
   gopls:
-    initOptions:
-      semanticTokens: true
     settings:
       gopls:
         gofumpt: true
-        codelenses:
-          gc_details: false
-          generate: true
-          regenerate_cgo: true
-          run_govulncheck: true
-          test: true
-          tidy: true
-          upgrade_dependency: true
-          vendor: true
-        hints:
-          assignVariableTypes: true
-          compositeLiteralFields: true
-          compositeLiteralTypes: true
-          constantValues: true
-          functionTypeParameters: true
-          parameterNames: true
-          rangeVariableTypes: true
         analyses:
           nilness: true
           shadow: true
           unusedparams: true
           unusedwrite: true
           useany: true
-        usePlaceholders: true
-        completeUnimported: true
         staticcheck: true
         directoryFilters:
           - "-.git"
@@ -43,81 +18,54 @@ servers:
           - "-.vscode-test"
           - "-node_modules"
 
+  # One TS/JS provider for projects using the tsserver API.
   typescript-language-server:
     disabled: true
   typescript-native:
     disabled: true
+  # OMP's LSP tool has no completion action. Avoid a second JSX/CSS process.
+  emmet-language-server:
+    disabled: true
   vtsls:
     command: vtsls
-    args:
-      - "--stdio"
-    fileTypes:
-      - ".ts"
-      - ".tsx"
-      - ".mts"
-      - ".cts"
-      - ".js"
-      - ".jsx"
-      - ".mjs"
-      - ".cjs"
-    rootMarkers:
-      - "package.json"
-      - "tsconfig.json"
-      - "jsconfig.json"
+    args: ["--stdio"]
+    fileTypes: [.ts, .tsx, .mts, .cts, .js, .jsx, .mjs, .cjs]
+    rootMarkers: [package.json, tsconfig.json, jsconfig.json]
     settings:
-      complete_function_calls: true
       vtsls:
         enableMoveToFileCodeAction: true
         autoUseWorkspaceTsdk: true
-        experimental:
-          maxInlayHintLength: 30
-          completion:
-            enableServerSideFuzzyMatch: true
       typescript:
         updateImportsOnFileMove:
           enabled: always
-        suggest:
-          completeFunctionCalls: true
-        inlayHints:
-          enumMemberValues:
-            enabled: true
-          functionLikeReturnTypes:
-            enabled: true
-          parameterNames:
-            enabled: literals
-          parameterTypes:
-            enabled: true
-          propertyDeclarationTypes:
-            enabled: true
-          variableTypes:
-            enabled: false
       javascript:
         updateImportsOnFileMove:
           enabled: always
-        suggest:
-          completeFunctionCalls: true
-        inlayHints:
-          enumMemberValues:
-            enabled: true
-          functionLikeReturnTypes:
-            enabled: true
-          parameterNames:
-            enabled: literals
-          parameterTypes:
-            enabled: true
-          propertyDeclarationTypes:
-            enabled: true
-          variableTypes:
-            enabled: false
 
+  # The global tsc is native. Astro needs a JS SDK with tsserver.js.
   astro:
     initOptions:
       typescript:
         tsdk: "/home/pwnholic/.local/share/typescript-5/node_modules/typescript/lib"
 
+  # basedpyright handles types and navigation. Ruff handles lint and format.
+  basedpyright:
+    rootMarkers: [pyproject.toml, pyrightconfig.json, setup.py, setup.cfg, requirements.txt, Pipfile, .venv, venv, "*.py"]
   pyright:
     disabled: true
   pylsp:
     disabled: true
   ty:
     disabled: true
+
+  # VS Code servers request per-language settings over workspace/configuration.
+  vscode-json-language-server:
+    settings:
+      json:
+        validate:
+          enable: true
+  vscode-css-language-server:
+    settings:
+      css: { validate: true }
+      scss: { validate: true }
+      less: { validate: true }

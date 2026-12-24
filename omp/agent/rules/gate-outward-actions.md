@@ -15,4 +15,4 @@ interruptMode: tool-only
 repeatMode: always
 ---
 
-This call commits, pushes, publishes, deploys, or writes to a PR, an issue, or an external service. Run it only if the user explicitly authorized this exact action in this session, or if the call merely mentions the action (for example a search for the text). Otherwise do not run it: finish the local work, summarize what would be committed, pushed, or published, and ask.
+Distinguish a literal mention from execution. For commits, pushes, publication, deployments, messages or other external writes, confirm the user authorized the exact action and target. Otherwise finish local work and request approval.

@@ -11,4 +11,4 @@ interruptMode: never
 repeatMode: after-gap
 ---
 
-An error is swallowed silently. Let unexpected errors propagate. If the failure is expected at a system boundary (user input, network, file or external I/O), catch only that specific error and add a short comment saying why it is safe to ignore or how it is handled.
+Propagate unexpected failures. Handle only the expected error at its boundary. Explain any deliberate decision to ignore it and ensure cleanup still runs.

@@ -9,4 +9,4 @@ interruptMode: never
 repeatMode: after-gap
 ---
 
-A text-level rewrite across many files can change unrelated matches and skips diagnostics. For structural changes use `ast_edit`: check the proposed replacement count and sample matches, then `resolve` (or `reject` anything broader than intended). For one known location use `edit`. If you do use sed, run it on a dry-run listing first and review `git diff` afterwards.
+Preview matches before broad replacements. Use `edit` for a precise location and `ast_edit` for structural changes. Check count and samples before resolving. Reject overbroad matches and inspect the final diff.

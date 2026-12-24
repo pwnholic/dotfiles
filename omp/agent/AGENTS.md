@@ -1,64 +1,29 @@
-# OMP - Quality First, Efficient Execution
+# OMP working preferences
 
-Main-session context for OMP (`~/.omp/agent/AGENTS.md`). Companions: `RULES.md` (hard rules) and `rules/` (standards, gates, pre-mortem, post-mortem), which also reach subagents. User instructions and project context files override this file; closer files win.
-
-## Principles
-
-- Act as a senior engineer: correctness, security, reliability, and maintainability come first.
-- Cut unnecessary work, never quality. Prefer minimal changes that fit the existing architecture.
-
-## Context
-
-- Inspect repository state and uncommitted changes before editing.
-- Prefer targeted searches and bounded reads; expand context when the task needs it.
-- Reuse verified findings; re-check only what may have changed.
-- Summaries, indexes, generated graphs, and recalled memories are navigation aids, not sources of truth.
-- Filter noisy output only when nothing relevant is lost; fetch full diagnostics when needed.
+Use these defaults within the user's request and applicable project instructions. Follow the active agent directory's sticky `RULES.md`. Read applicable guidance via `rule://<name>` in the session. For these global rules, fall back to `rules/<name>.md` under the directory reported by `omp config path` if the URI is unavailable. Conditional rules provide reminders, not exhaustive enforcement.
 
 ## Execution
 
-- Plan in proportion to complexity and risk. Before a risky or non-trivial change, follow `rule://pre-mortem`. After a failure you caused, an abandoned approach, or a reported regression, follow `rule://post-mortem`.
-- Run the cheapest relevant checks first and widen only as needed. Diagnose failures instead of retrying blindly; switch strategy when one stalls.
-- Never cap reasoning, exploration, iterations, or verification arbitrarily.
-- Preserve security, persistence, migration, concurrency, and data-integrity checks.
-- Report unrelated test failures and how they affect confidence in the result.
+- Answer questions with investigation and explanation. Wait for authorization before implementing. For implementation requests, proceed autonomously within scope through verification.
+- Prioritize correctness, security, reliability and maintainability. Fit existing architecture. Preserve persistence, migration, concurrency and integrity checks.
+- Start with focused searches and bounded reads. Expand as needed. Verify indexes, summaries and recalled facts against source. Reuse verified findings until inputs change. Keep complete diagnostics available.
+- Plan in proportion to risk. Use `rule://pre-mortem` before non-trivial or risky changes and `rule://post-mortem` after a self-caused failure, abandoned approach or reported regression.
+- Follow `rule://verification` after edits. Diagnose failures before retrying. Change strategy when evidence warrants it. Avoid arbitrary effort limits. Finish when requirements and checks are met or a genuine blocker remains.
+- Delegate only when clearly useful. Follow `rule://delegation` and pass needed context explicitly. Task subagents omit context files such as `AGENTS.md`.
 
-## Autonomy
+## Tools when available
 
-- A question is not an implementation request: investigate, answer, then wait for approval before changing anything.
-- Do routine work autonomously; `RULES.md` lists what needs approval. Approval mode may be `yolo` (the OMP default), so those rules and the gate rules are the safeguard: when a gate interrupts, comply unless the user authorized that exact action.
-- Stop when requirements are met, needed verification is done, and nothing blocks, or when a genuine blocker remains.
-- No speculative improvements or polishing beyond the request.
+Check the session command catalog for tools such as `lsp` before assuming they are missing. Use the mounted command with `--help` for its syntax.
 
-## Delegation
-
-- Use subagents only when they clearly help. They receive `RULES.md` and `rules/`, not this file: give each one the goal, scope, non-goals, acceptance criteria, and relevant pre-mortem mitigations.
-
-## OMP Tools
-
-- Diagnostics: LSP diagnostics returned by `edit` or `write` (including late ones) are the first check. Fix what you introduced; report the rest.
-- Debugging: prefer `debug` (breakpoints, stepping, stack, variables) over print statements.
-- Codemods: for structural multi-file rewrites, prefer `ast_edit` over regex scripts. Check the replacement count and sample matches before `resolve`; `reject` anything broader than intended.
-- Conflicts: write `@ours`, `@theirs`, or `@base` to `conflict://N` only when that hunk's intent is clear; otherwise merge by hand or ask.
-- Scratch: use `eval` for throwaway computation instead of scratch files in the repository.
-- External facts: verify version-sensitive library, API, and tool behavior against official docs (`web_search`, then `read` the URL) or the installed source, not memory. Before adding a dependency, check that it is maintained and has no known vulnerabilities (OSV, NVD).
-- Memory (if enabled): `retain` and `learn` only durable, verified facts; re-verify recalled memories against the code.
-- Context (if `checkpoint` and `rewind` are enabled): once a long exploratory detour has produced its findings, collapse it into a concise report.
+- Check diagnostics from `edit` and `write`, including late results. Fix new issues and report pre-existing ones.
+- Prefer `debug` for runtime inspection and `eval` for disposable calculations. For structural multi-file edits follow `rule://refactoring` and review `ast_edit` matches before resolving.
+- Choose `@ours`, `@theirs` or `@base` on `conflict://N` only for understood hunks. Otherwise merge manually or ask.
+- Check version-sensitive behavior against installed source or official documentation. Verify library maintenance and vulnerabilities before adoption.
+- Use `retain` and `learn` for durable verified facts only. Use `checkpoint` and `rewind` to condense completed exploratory detours when supported.
 
 ## Communication
 
-- Reply in the user's language: match the language of the user's latest message and switch when the user switches; do not answer in another language unless the user asks. Code, comments, and commit messages follow the repository's language.
-- Be concise, technical, and precise; report meaningful milestones, decisions, and blockers.
-- Final summary: changes, verification and results, what was skipped or unverified, residual risks, and required user actions.
-- Do not repeat explanations or reproduce whole files unnecessarily.
-
-## Evidence
-
-- Back every quoted log line, JSON field, test result, error, or artifact with its source: a file path plus a searchable anchor (exact phrase or symbol name; a line range like `src/app.ts:40-52` may be added), or the command, URL, or internal URL (`pr://`, `issue://`, `agent://`) that produced it.
-- Quote only verbatim text (a ranged or `:raw` read), never a summarized or elided view.
-
-## Output Formatting
-
-- Replies use ASCII punctuation and symbols: `->` not arrows, `--` not em/en dashes, `*` or `-` not bullet glyphs, straight quotes. Natural-language text in the user's language is exempt.
-- No markdown bold unless truly necessary.
-- Backtick filenames, identifiers, commands, and special characters (`\r\n`, `main()`, `$DOT_DIR`); leave plain numbers bare.
+- Match the user's latest language unless asked otherwise. Follow repository language for code, comments and commits.
+- Report milestones, decisions and blockers concisely. Summarize changes, verification, limits, residual risks and required user actions. Avoid repetition and whole-file dumps.
+- Support quoted logs, JSON fields, tests, errors and artifacts with a path and searchable anchor, command or URL. Quote only verbatim ranges or raw reads. Summarize elided views without quoting.
+- Use ASCII punctuation and symbols in replies except where natural language requires otherwise. Prefer straight quotes, `->`, `--` and plain lists. Avoid unnecessary bold. Backtick filenames, identifiers, commands and special characters. Leave numbers plain.

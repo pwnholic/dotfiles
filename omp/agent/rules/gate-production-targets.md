@@ -7,4 +7,4 @@ interruptMode: tool-only
 repeatMode: always
 ---
 
-This command targets a production system. Run it only if the user named this production target and operation. Read-only inspection the user asked for is fine. Any write, deploy, restart, migration, or data change needs explicit approval first. Never touch production to test or debug; reproduce locally or against staging.
+Confirm the user identified this production target and operation. Limit authorized inspection to the requested read. Require explicit approval for writes, restarts, deployment, migration or data changes. Reproduce failures locally or in staging.

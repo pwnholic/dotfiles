@@ -29,4 +29,4 @@ interruptMode: tool-only
 repeatMode: once
 ---
 
-You are about to change a high-risk file. If you have not run a pre-mortem covering this change, read `rule://pre-mortem` and run it now (for schema or stored-data changes also `rule://schema-migration`), then continue. If one already covers it, continue.
+Confirm an existing pre-mortem covers this change. Otherwise follow `rule://pre-mortem` before editing. For persistent data or schema changes also apply `rule://schema-migration`.
