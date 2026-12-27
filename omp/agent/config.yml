@@ -5,8 +5,8 @@ update:
 
 # Model and session budget
 modelRoles:
-  default: openai-codex/gpt-6.3-astra:medium
-defaultThinkingLevel: high
+  default: deeprelay/deeprelay/deepseek-v4.1-flash-1214
+defaultThinkingLevel: auto
 extendedContext: true
 session:
   warnCost: 5
@@ -41,7 +41,7 @@ plan:
   # Keep plans centralized across projects.
   autosaveDir: "~/.omp/agent/plans"
 goal:
-  continuationModes: [interactive]
+  continuationModes: [ interactive ]
 advisor:
   syncBacklog: "1"
 task:
@@ -81,8 +81,8 @@ statusLine:
   separator: slash
   sessionAccent: false
   contextLine: "off"
-  leftSegments: [model, mode, tree, path, git, pr, subagents]
-  rightSegments: [token_total, token_rate, context_pct, cost]
+  leftSegments: [ model, mode, tree, path, git, pr, subagents ]
+  rightSegments: [ token_total, token_rate, context_pct, cost ]
   segmentOptions:
     model:
       showProvider: false
@@ -106,21 +106,21 @@ tools:
 toolInterceptor:
   enabled: true
   rules:
-    - tools: [bash]
+    - tools: [ bash ]
       # Command words match only in command position (line start, `;`, `&`, `| `, `$(`,
       # so `grep -rn shutdown src` and `rg 'mkfs|reboot'` still run.
       pattern: '(?:^|[;&\n]|\|\s|\$\()\s*(?:sudo\s+)?(?:(?:shutdown|poweroff|reboot|halt)\b|systemctl\s+(?:poweroff|reboot|halt)\b|init\s+0\b|mkfs\b|cryptsetup\b|n(?:c|cat)\b[^|;\n]*\s-[a-zA-Z]*[ec][a-zA-Z]*\s)|\bkill\s+-9\s+1\b|:\(\)\s*\{\s*:\s*\|\s*:|>\s*/dev/sd[a-z]|\bdd\s+if=.+of=/dev/(?!(?:null|zero|stdout|stderr|tty|fd/\d+)(?:[\s;&|)<>]|$))|\bshred\s+/dev/|>\s*/etc/(?:passwd|shadow|sudoers)\b|\btee\s+(?:-a\s+)?/etc/(?:passwd|shadow|sudoers)\b|\brm\s+(?:-\S+\s+)*--no-preserve-root\b|\bch(?:mod|own)\s+-R\s+\S+\s+/(?:etc|usr|bin|sbin|boot|var|lib\w*|System|Library)?/?(?:\s|$)'
       message: "Refused: this command can destroy the host, its disks, or its security (OMP critical pattern). Do not retry or work around it; tell the user what you wanted to run and why."
     # eval reaches a shell without passing bash.patterns.
-    - tools: [eval]
+    - tools: [ eval ]
       flags: m
       pattern: '^\s*!|^\s*%%?(?:bash|sh|sx|system|script)\b|\bsubprocess\b|\bos\.(?:system|popen|exec\w*|spawn\w*|posix_spawn\w*)\s*\(|\bpty\.spawn\b|\bchild_process\b|\b(?:exec|execFile|spawn)Sync\s*\(|\bBun\.(?:spawn|spawnSync|\$)|\.\$\s*`|\{[^}]*\$[^}]*\}\s*(?:from\s*["'''']bun["'''']|=\s*(?:await\s+)?(?:import|require)\s*\(\s*["'''']bun["''''])|\bDeno\.Command\b'
       message: "Refused: run shell commands through the bash tool, not eval, so the approval rules see them."
     # eval deletes trees without passing the rm rules.
-    - tools: [eval]
+    - tools: [ eval ]
       pattern: '\bshutil\.rmtree\b|\brmSync\s*\(|\bfs\.(?:promises\.)?rm\s*\(|\brmdirSync\b|\bfs\.(?:promises\.)?rmdir\s*\('
       message: "Refused: delete directory trees with rm through the bash tool, not eval, so the user can approve it."
     # Outward GitHub operations that the github tool would run without a prompt in yolo.
-    - tools: [github]
+    - tools: [ github ]
       pattern: '"op"\s*:\s*"pr_(?:create|update|push)"'
       message: "Refused: outward GitHub action. Only if the user authorized it in this conversation, run the equivalent gh command through bash (for example gh pr create) so the user approves it; otherwise ask the user first."

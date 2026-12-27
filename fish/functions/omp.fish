@@ -2,6 +2,6 @@ function omp --wraps=omp --description 'Run omp with provider API keys from gopa
     with-secret \
         EXA_API_KEY=apikeys/deeptutor/exa \
         TAVILY_API_KEY=apikeys/deeptutor/exa \
-        SURPLUS_OMP_KEY=apikeys/omp/surplus \
+        DEEPRELAY_API_KEY=apikeys/omp/deeprelay \
         -- omp $argv
 end
