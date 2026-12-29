@@ -70,6 +70,9 @@
 !/paru/
 !pacman.conf
 
+# ---- linux-notes: tracked
+!/linux-notes/
+
 # ---- noctalia: text config only, no master key, media, or LFS store
 /noctalia/storage.key
 /noctalia/wallpapers/
