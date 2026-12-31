@@ -1,0 +1,22 @@
+# Hooks — journal breadcrumbs + session/battery automation.
+[hooks]
+started = "logger -t noctalia-hooks 'shell started'"
+colors_changed = "logger -t noctalia-hooks 'palette resolved; templates applied'"
+theme_mode_changed = "logger -t noctalia-hooks \"theme mode: $NOCTALIA_THEME_MODE\""
+wallpaper_changed = "logger -t noctalia-hooks \"wallpaper $NOCTALIA_WALLPAPER_CONNECTOR: $NOCTALIA_WALLPAPER_PATH\""
+# Lock: pause media only. dock-hide/dock-show persist a GUI override in
+# settings.toml, so leave the dock under the lock screen layer. DND while
+# locked is the built-in [lockscreen].dnd in services.toml.
+session_locked = [
+  "noctalia msg media pause",
+  "logger -t noctalia-hooks 'session locked'",
+]
+session_unlocked = [
+  "logger -t noctalia-hooks 'session unlocked'",
+]
+# Battery: critical suspend at 5% while discharging, once per discharge cycle.
+# The 20% low warning is the built-in [battery].warning_threshold escalation.
+battery_percentage_changed = ["~/.config/noctalia/hooks/battery-critical.sh"]
+# Power policy: no profile forcing on AC/battery transitions. scx_lavd runs
+# with --autopower and follows the ppd profile's EPP on its own.
+power_profile_changed = "logger -t noctalia-hooks \"power profile: $NOCTALIA_POWER_PROFILE_PREVIOUS -> $NOCTALIA_POWER_PROFILE ($NOCTALIA_POWER_PROFILE_ORIGIN)\""

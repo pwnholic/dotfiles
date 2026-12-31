@@ -1,0 +1,46 @@
+# Desktop widgets - Ayu-themed clock and a lightened fancy audio visualizer.
+# The schema has no FPS cap for fancy_audio_visualizer, so keep it cheap:
+# bloom off, no idle rotation, and fade out when audio is idle.
+[desktop_widgets]
+enabled = true
+schema_version = 2
+widget_order = ["clock_main", "visualizer_main"]
+
+[desktop_widgets.grid]
+cell_size = 16
+major_interval = 4
+visible = true
+
+[desktop_widgets.widget.clock_main]
+type = "clock"
+output = "eDP-1"
+cx = 960.0
+cy = 256.0
+box_width = 240.0
+box_height = 112.0
+rotation = 0.0
+
+[desktop_widgets.widget.clock_main.settings]
+background = false
+background_padding = 7
+clock_style = "digital"
+
+[desktop_widgets.widget.visualizer_main]
+type = "fancy_audio_visualizer"
+output = "eDP-1"
+cx = 960.0
+cy = 700.0                      # clears the clock at y=256
+box_width = 650.0
+box_height = 550.0
+rotation = 0.0
+
+[desktop_widgets.widget.visualizer_main.settings]
+visualization_mode = "all"      # original mixed mode (bars, wave, rings)
+sensitivity = 1.8
+rotation_speed = 0.0            # no idle rotation; reacts to audio only
+ring_opacity = 0.6
+inner_diameter = 0.7
+bloom_intensity = 0.0           # skip the glow passes
+fade_when_idle = true           # no redraw while nothing plays
+primary_color = "primary"       # Ayu amber role
+secondary_color = "secondary"   # Ayu green role

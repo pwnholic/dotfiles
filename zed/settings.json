@@ -1,0 +1,43 @@
+// Zed settings
+//
+// For information on how to configure Zed, see the Zed
+// documentation: https://zed.dev/docs/configuring-zed
+//
+// To see all of Zed's default settings without changing your
+// custom settings, run `zed: open default settings` from the
+// command palette (cmd-shift-p / ctrl-shift-p)
+{
+  "vim_mode": true,
+  "relative_line_numbers": "enabled",
+  "vertical_scroll_margin": 8,
+  "tab_size": 4,
+  "hard_tabs": false,
+  "auto_indent": true,
+  "auto_indent_on_paste": true,
+  "indent_guides": {
+    "enabled": true,
+    "line_width": 1,
+    "active_line_width": 2
+  },
+  "show_whitespaces": "boundary",
+  "vim": {
+    "use_system_clipboard": "on_yank",
+    "use_smartcase_find": true
+  },
+  "session": {
+    "trust_all_worktrees": true
+  },
+  "icon_theme": "Zed (Default)",
+  "ui_font_family": "Iosevka Nerd Font Propo",
+  "ui_font_size": 16,
+  "buffer_font_family": "Iosevka Nerd Font Mono",
+  "buffer_font_size": 15,
+  "terminal": {
+    "font_family": "Iosevka Nerd Font Mono"
+  },
+  "theme": {
+    "mode": "dark",
+    "light": "Ayu Light",
+    "dark": "Ayu Dark",
+  },
+}

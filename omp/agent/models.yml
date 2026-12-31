@@ -1,0 +1,8 @@
+providers:
+  deeprelay:
+    baseUrl: https://api.deeprelay.ai/v1
+    apiKey: DEEPRELAY_API_KEY
+    auth: apiKey
+    api: openai-responses
+    models:
+      - id: deeprelay/deepseek-v4.1-flash-1214

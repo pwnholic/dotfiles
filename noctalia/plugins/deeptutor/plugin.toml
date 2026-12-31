@@ -1,0 +1,28 @@
+id = "personal/deeptutor"
+name = "DeepTutor"
+version = "1.0.0"
+plugin_api = 52
+author = "personal"
+icon = "book"
+description = "Control the local DeepTutor web app and check both endpoints."
+dependencies = ["deeptutor", "node", "systemd", "curl", "ss", "xdg-open"]
+
+[[widget]]
+id = "bar"
+entry = "bar.luau"
+
+[widget.actions]
+middle = "none"
+
+[[panel]]
+id = "panel"
+entry = "panel.luau"
+placement = "floating"
+position = "auto"
+open_near_click = true
+width = 352
+height = 274
+
+[[service]]
+id = "service"
+entry = "service.luau"

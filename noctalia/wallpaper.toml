@@ -1,0 +1,16 @@
+# Wallpaper — static image, crop fill, cheap fade only when it changes.
+[wallpaper]
+enabled = true
+fill_mode = "crop"                                       # fills 16:10 without letterbox bands
+transition = ["fade"]                                    # single cheap effect, no random shader pool
+transition_duration = 600.0
+transition_on_startup = false                            # first frame immediate; no startup fade redraw
+directory = "/home/pwnholic/.config/noctalia/wallpapers"
+edge_smoothness = 0.2
+
+[wallpaper.automation]
+enabled = true
+interval_seconds = 600
+
+[wallpaper.default]
+path = "/home/pwnholic/.config/noctalia/wallpapers/wallhaven-4ld8pn.jpg"
