@@ -4,7 +4,7 @@ update:
   auto: true
 
 # Model and session budget
-modelRoles: { default: openai-codex/gpt-6.3-astra }
+modelRoles: { default: deeprelay/deeprelay/deepseek-v4.1-flash-1214 }
 defaultThinkingLevel: auto
 extendedContext: true
 session:

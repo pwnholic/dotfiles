@@ -165,7 +165,7 @@ effects = false
 
 # Local and official plugins; no background git updates.
 [plugins]
-enabled = ["noctalia/umbriel-companion", "noctalia/wallhaven", "personal/deeptutor"]
+enabled = ["noctalia/umbriel-companion", "noctalia/wallhaven", "personal/deeptutor", "personal/voice-events"]
 auto_update = "none"
 
 # Declaring a source replaces the default list. Keep both built-in catalogs.

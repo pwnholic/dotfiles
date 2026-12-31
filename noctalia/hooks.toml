@@ -1,12 +1,8 @@
-# Session and power events. Keep a single listener across shell reloads.
+# Session and power events. The Voice Events plugin owns the desktop listener.
 [hooks]
 started = [
   "logger -t noctalia-hooks 'shell started'",
   "~/.config/noctalia/hooks/battery.py init",
-  """systemctl --user is-active --quiet noctalia-voice.service || \
-    systemd-run --user --quiet --collect --unit=noctalia-voice \
-    --property=PartOf=graphical-session.target --property=Restart=on-failure \
-    --property=RestartSec=5s --property=Nice=10 ~/.config/noctalia/hooks/voice-events.py""",
 ]
 colors_changed = "logger -t noctalia-hooks 'palette resolved; templates applied'"
 theme_mode_changed = "logger -t noctalia-hooks \"theme mode: $NOCTALIA_THEME_MODE\""

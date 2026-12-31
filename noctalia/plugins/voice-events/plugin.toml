@@ -1,0 +1,12 @@
+id = "personal/voice-events"
+name = "Voice Events"
+version = "1.0.0"
+plugin_api = 52
+author = "personal"
+icon = "volume"
+description = "Spoken network, privacy and download alerts."
+dependencies = ["python3", "nice", "pactl", "pw-play"]
+
+[[service]]
+id = "listener"
+entry = "listener.luau"
