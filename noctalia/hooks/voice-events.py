@@ -13,6 +13,8 @@ from typing import Protocol, cast
 # PyGObject generates these modules at runtime from the installed typelibs.
 gi = import_module("gi")
 gi.require_version("Wp", "0.5")
+gi.require_version("NM", "1.0")
+NM = import_module("gi.repository.NM")
 Wp = import_module("gi.repository.Wp")
 Gio = import_module("gi.repository.Gio")
 GLib = import_module("gi.repository.GLib")
@@ -23,12 +25,16 @@ PLAYER = str(Path(__file__).with_name("play_warning.py"))
 LARGE_FILE = 100 * 1024 * 1024
 
 
-class Variant(Protocol):
-    def unpack(self) -> int: ...
+class NetworkDevice(Protocol):
+    def get_device_type(self) -> int: ...
+    def get_state(self) -> int: ...
+    def connect(self, signal: str, callback: object) -> int: ...
 
 
 class NetworkProxy(Protocol):
-    def get_cached_property(self, name: str) -> Variant | None: ...
+    def get_devices(self) -> list[NetworkDevice]: ...
+    def get_connectivity(self) -> int: ...
+    def connect(self, signal: str, callback: object) -> int: ...
 
 
 class Node(Protocol):
@@ -76,28 +82,42 @@ class Transition:
 
 
 def watch_network() -> NetworkProxy:
-    # Use NetworkManager's existing connectivity result. No extra HTTP or pings.
-    name = "org.freedesktop.NetworkManager"
-    proxy = Gio.DBusProxy.new_for_bus_sync(
-        Gio.BusType.SYSTEM,
-        Gio.DBusProxyFlags.DO_NOT_AUTO_START,
-        None,
-        name,
-        "/org/freedesktop/NetworkManager",
-        name,
-        None,
-    )
+    # Association and internet reachability are separate NetworkManager events.
+    client = cast(NetworkProxy, NM.Client.new(None))
     offline = Transition("internet-lost", "internet-restored", delay=30, reset=10)
+    wifi = Transition("wifi-connected", "wifi-disconnected", delay=1, reset=3)
 
-    def changed(proxy: NetworkProxy, *_: object) -> None:
-        value = proxy.get_cached_property("Connectivity")
-        # UNKNOWN cannot confirm a pending transition in either direction.
-        state = value.unpack() if value is not None else 0
-        offline.update(offline.active if state == 0 else state != 4)
+    def connected() -> bool:
+        return any(
+            device.get_device_type() == NM.DeviceType.WIFI
+            and device.get_state() == NM.DeviceState.ACTIVATED
+            for device in client.get_devices()
+        )
 
-    proxy.connect("g-properties-changed", changed)
-    changed(proxy)
-    return proxy
+    def update_wifi(*_: object) -> None:
+        wifi.update(connected())
+
+    def added(manager: NetworkProxy, device: NetworkDevice) -> None:
+        if device.get_device_type() == NM.DeviceType.WIFI:
+            device.connect("notify::state", update_wifi)
+            update_wifi()
+
+    def connectivity(*_: object) -> None:
+        state = client.get_connectivity()
+        if state == NM.ConnectivityState.UNKNOWN:
+            offline.update(offline.active)
+        else:
+            offline.update(state != NM.ConnectivityState.FULL)
+
+    # Establish a baseline silently, including when the listener is restarted.
+    wifi.active = connected()
+    for device in client.get_devices():
+        added(client, device)
+    client.connect("device-added", added)
+    client.connect("device-removed", update_wifi)
+    client.connect("notify::connectivity", connectivity)
+    connectivity()
+    return client
 
 
 def capture_kind(media_class: str, role: str, api: str, name: str) -> str | None:

@@ -22,6 +22,8 @@ VOLUME = {
     "charger-connected": 50,
     "charger-at-limit": 50,
     "charger-disconnected": 50,
+    "wifi-connected": 50,
+    "wifi-disconnected": 50,
     "internet-lost": 50,
     "internet-restored": 50,
     "download-complete": 50,
