@@ -28,12 +28,13 @@ end
 
 function M.openWeb()
 	local state = noctalia.state.get("status")
-	if state and state.phase == "Running" then
-		if not noctalia.runAsync({ "xdg-open", M.url(state.frontend) }) then
-			noctalia.notifyError("DeepTutor", "Could not open the browser.")
-		end
-	else
+	if not state or state.phase ~= "Running" then
 		noctalia.notify("DeepTutor", "Web UI is not ready.")
+		return
+	end
+	-- Keep the browser detached: a timed callback would kill its process group.
+	if not noctalia.runAsync({ "xdg-open", M.url(state.frontend) }) then
+		noctalia.notifyError("DeepTutor", "Could not open the browser.")
 	end
 end
 

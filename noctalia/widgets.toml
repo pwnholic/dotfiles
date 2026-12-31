@@ -9,7 +9,6 @@
 item_spacing = 6
 only_active_workspace = true
 
-
 # Separator between widgets inside bar capsule groups: dot matching workspaces.
 [widget.sep]
 type = "text"

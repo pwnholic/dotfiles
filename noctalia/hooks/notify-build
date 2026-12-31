@@ -1,0 +1,37 @@
+#!/usr/bin/python3 -B
+"""Run a build with its original terminal and announce long successes only."""
+
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+MIN_SECONDS = 60
+PLAYER = Path(__file__).with_name("play_warning.py")
+
+
+def main(command: list[str]) -> int:
+    if not command:
+        print("Usage: notify-build COMMAND [ARGS...]", file=sys.stderr)
+        return 2
+    start = time.clock_gettime(time.CLOCK_BOOTTIME)
+    try:
+        # The user's foreground build controls its own duration.
+        status = subprocess.call(command)
+    except KeyboardInterrupt:
+        return 130
+    except OSError as error:
+        print(error, file=sys.stderr)
+        return 127 if isinstance(error, FileNotFoundError) else 126
+    if status:
+        return status if status > 0 else 128 - status
+    if time.clock_gettime(time.CLOCK_BOOTTIME) - start >= MIN_SECONDS:
+        try:
+            _ = subprocess.run([PLAYER, "build-complete"], timeout=32, check=True)
+        except (OSError, subprocess.SubprocessError) as error:
+            print(f"Build succeeded, notification failed: {error}", file=sys.stderr)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

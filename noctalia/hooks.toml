@@ -1,6 +1,12 @@
-# Hooks — journal breadcrumbs + session/battery automation.
+# Session and power events. Keep a single listener across shell reloads.
 [hooks]
-started = "logger -t noctalia-hooks 'shell started'"
+started = [
+  "logger -t noctalia-hooks 'shell started'",
+  """systemctl --user is-active --quiet noctalia-voice.service || \
+    systemd-run --user --quiet --collect --unit=noctalia-voice \
+    --property=PartOf=graphical-session.target --property=Restart=on-failure \
+    --property=RestartSec=5s --property=Nice=10 ~/.config/noctalia/hooks/voice-events.py""",
+]
 colors_changed = "logger -t noctalia-hooks 'palette resolved; templates applied'"
 theme_mode_changed = "logger -t noctalia-hooks \"theme mode: $NOCTALIA_THEME_MODE\""
 wallpaper_changed = "logger -t noctalia-hooks \"wallpaper $NOCTALIA_WALLPAPER_CONNECTOR: $NOCTALIA_WALLPAPER_PATH\""
@@ -16,9 +22,10 @@ session_unlocked = [
 ]
 # Spoken alerts complement the built-in battery notifications at 20% and 5%.
 # Only the critical alert locks and suspends, and only while still on battery.
-battery_percentage_changed = ["~/.config/noctalia/hooks/battery-critical.sh"]
+battery_percentage_changed = ["~/.config/noctalia/hooks/battery.py"]
+battery_discharging = ["~/.config/noctalia/hooks/play_warning.py charger-disconnected"]
 # UPower reports pending charge at this laptop's 80% charge limit.
-battery_plugged = ["if [ \"$(cat /sys/class/power_supply/BAT0/capacity)\" -ge 80 ]; then ~/.config/noctalia/hooks/play-warning.sh battery-full; fi"]
+battery_plugged = ["~/.config/noctalia/hooks/battery.py full"]
 # Power policy: no profile forcing on AC/battery transitions. scx_lavd runs
 # with --autopower and follows the ppd profile's EPP on its own.
 power_profile_changed = "logger -t noctalia-hooks \"power profile: $NOCTALIA_POWER_PROFILE_PREVIOUS -> $NOCTALIA_POWER_PROFILE ($NOCTALIA_POWER_PROFILE_ORIGIN)\""

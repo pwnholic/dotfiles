@@ -6,6 +6,8 @@ local state = { phase = "Checking" }
 local busy = false
 local pending
 local frontend, backend
+local pollMs = { Stopped = 30000, Starting = 1000, Stopping = 1000, Restarting = 1000 }
+local startupGrace = 120
 
 local function publish(phase, message, since, webReady, apiReady)
 	state = {
@@ -18,23 +20,27 @@ local function publish(phase, message, since, webReady, apiReady)
 		apiReady = apiReady,
 	}
 	noctalia.state.set("status", state)
-	noctalia.setUpdateInterval(phase == "Stopped" and 30000 or phase == "Starting" and 1000 or 5000)
+	noctalia.setUpdateInterval(pollMs[phase] or 5000)
+end
+
+local function validPort(port)
+	return type(port) == "number" and port % 1 == 0 and port >= 1 and port <= 65535
 end
 
 local function readPorts()
 	local data = noctalia.readFile(home .. "/data/user/settings/system.json")
 	local config = data and noctalia.json.decode(data)
 	if type(config) ~= "table" then
-		return false
+		frontend, backend = nil, nil
+		return data and "Invalid system.json" or "Cannot read system.json"
 	end
-	local function valid(port)
-		return type(port) == "number" and port % 1 == 0 and port > 0 and port <= 65535
+	local web, api = config.frontend_port, config.backend_port
+	if not validPort(web) or not validPort(api) or web == api then
+		frontend, backend = nil, nil
+		return "Check system.json ports"
 	end
-	if not valid(config.frontend_port) or not valid(config.backend_port) then
-		return false
-	end
-	frontend, backend = config.frontend_port, config.backend_port
-	return frontend ~= backend
+	frontend, backend = web, api
+	return nil
 end
 
 -- One operation at a time, including both probes. Keep one click arriving during a poll.
@@ -53,7 +59,16 @@ local function fail(message)
 end
 
 local function run(args, timeout, callback)
-	if not noctalia.runAsync(args, callback, timeout) then
+	local function complete(result)
+		if result.timedOut then
+			return fail(args[1] .. " timed out")
+		end
+		if result.stdoutTruncated then
+			return fail(args[1] .. " output incomplete")
+		end
+		callback(result)
+	end
+	if not noctalia.runAsync(args, complete, timeout) then
 		fail("Cannot launch " .. args[1])
 	end
 end
@@ -85,7 +100,7 @@ local function probe(since)
 			local apiReady = api == "200"
 			if webReady and apiReady then
 				publish("Running", nil, since, true, true)
-			elseif state.phase == "Running" or state.phase == "Error" or os.clock() - since > 120 then
+			elseif state.phase == "Running" or state.phase == "Error" or os.clock() - since > startupGrace then
 				publish("Error", "Endpoint unavailable", since, webReady, apiReady)
 			else
 				publish("Starting", nil, since, webReady, apiReady)
@@ -124,8 +139,10 @@ local function inspect()
 				publish("Starting")
 			elseif state.phase == "Starting" or state.phase == "Restarting" then
 				return fail("Launch failed - see logs")
-			elseif state.phase ~= "Error" or state.since then
+			elseif props.ActiveState == "inactive" then
 				publish("Stopped")
+			else
+				return fail("Unexpected service state")
 			end
 			finish()
 		end
@@ -137,14 +154,15 @@ function update()
 		return
 	end
 	busy = true
-	if not readPorts() then
-		return fail("Check system.json ports")
+	local problem = readPorts()
+	if problem then
+		return fail(problem)
 	end
 	inspect()
 end
 
 local function completed(result)
-	if result.exitCode ~= 0 or result.timedOut then
+	if result.exitCode ~= 0 then
 		return fail("Action failed - see logs")
 	end
 	inspect()
@@ -195,16 +213,15 @@ function onIpc(action)
 	if action == "toggle" then
 		action = state.since and "stop" or "start"
 	end
-	if action == "start" and state.since then
-		return
-	end
-	if action ~= "start" and not state.since then
+	local running = state.since ~= nil
+	if (action == "start" and running) or (action ~= "start" and not running) then
 		return
 	end
 	busy = true
 	if action == "start" then
-		if not readPorts() then
-			return fail("Check system.json ports")
+		local problem = readPorts()
+		if problem then
+			return fail(problem)
 		end
 		publish("Starting")
 		start()
@@ -215,6 +232,8 @@ function onIpc(action)
 end
 
 noctalia.state.watch("request", function(request)
-	onIpc(request.action)
+	if type(request) == "table" then
+		onIpc(request.action)
+	end
 end)
 update()

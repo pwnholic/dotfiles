@@ -22,52 +22,38 @@ local function endpoint(icon, label, port, ready)
 end
 
 local function buttons()
-	local items = {}
-	if state.phase == "Running" then
-		table.insert(
-			items,
-			ui.button({
-				text = "Open Web UI",
-				glyph = "external-link",
-				variant = "primary",
-				height = 36,
-				flexGrow = 1,
-				enabled = true,
-				onClick = "openWeb",
-			})
-		)
-		table.insert(
-			items,
-			ui.button({
-				glyph = "refresh",
-				tooltip = "Restart",
-				variant = "outline",
-				height = 36,
-				width = 44,
-				onClick = "restart",
-			})
-		)
-	else
-		local failed = state.phase == "Error"
-		local enabled = failed or state.phase == "Stopped"
-		table.insert(
-			items,
-			ui.button({
-				text = failed and "Retry" or enabled and "Start" or state.phase,
-				glyph = failed and "refresh" or enabled and "player-play" or "loader-2",
-				enabled = enabled,
-				variant = "primary",
-				height = 36,
-				flexGrow = 1,
-				onClick = "start",
-			})
-		)
+	local running = state.phase == "Running"
+	local failed = state.phase == "Error"
+	local stopped = state.phase == "Stopped"
+	local items = {
+		ui.button({
+			text = running and "Open Web UI" or failed and "Retry" or stopped and "Start" or state.phase,
+			glyph = running and "external-link" or failed and "refresh" or stopped and "player-play" or "loader-2",
+			enabled = running or failed or stopped,
+			variant = "primary",
+			height = 36,
+			flexGrow = 1,
+			onClick = running and "openWeb" or "start",
+		}),
+	}
+	if running then
+		table.insert(items, ui.button({
+			glyph = "refresh",
+			tooltip = "Restart",
+			variant = "outline",
+			height = 36,
+			width = 44,
+			onClick = "restart",
+		}))
 	end
-	if state.since and (state.phase == "Running" or state.phase == "Error") then
-		table.insert(
-			items,
-			ui.button({ text = "Stop", glyph = "player-stop", variant = "destructive", height = 36, onClick = "stop" })
-		)
+	if state.since and (running or failed) then
+		table.insert(items, ui.button({
+			text = "Stop",
+			glyph = "player-stop",
+			variant = "destructive",
+			height = 36,
+			onClick = "stop",
+		}))
 	end
 	return ui.row({ gap = 8, align = "center" }, items)
 end
@@ -124,6 +110,8 @@ end
 
 function onClose()
 	visible = false
+	panel.setNeedsFrameTick(false)
+	panel.setWantsSecondTicks(false)
 end
 
 function update()

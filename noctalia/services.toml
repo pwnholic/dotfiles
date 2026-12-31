@@ -1,5 +1,4 @@
-# Services — audio, notifications, OSD, lock screen, idle, system monitor,
-# weather, plugins. Tuned for minimal wakeups and zero idle GPU work.
+# Desktop services and power policy.
 
 [audio]
 enable_sounds = true
@@ -31,12 +30,6 @@ backend = "ddcutil"              # MSI MD2412P, best-effort DDC/CI
 [calendar]
 enabled = true
 dedupe_events = true
-
-# Google Calendar needs a Secret Service provider (gnome-keyring, KWallet, ...)
-# to store the OAuth token; none is installed here, so this account cannot
-# authorize. Install one, then uncomment and add the account in Settings.
-# [calendar.account.personal_google]
-# type = "google"
 
 [location]
 auto_locate = true
@@ -128,8 +121,8 @@ pre_action_fade_seconds = 2.0
 action = "command"
 enabled = true
 timeout = 600.0
-command = "~/.config/noctalia/hooks/idle-brightness.sh dim"
-resume_command = "~/.config/noctalia/hooks/idle-brightness.sh restore"
+command = "~/.config/noctalia/hooks/idle_brightness.py dim"
+resume_command = "~/.config/noctalia/hooks/idle_brightness.py restore"
 
 [idle.behavior.lock]
 action = "lock"
@@ -145,7 +138,7 @@ timeout = 960.0
 action = "command"
 enabled = true
 timeout = 3300.0
-command = "~/.config/noctalia/hooks/idle-warning.sh"
+command = "~/.config/noctalia/hooks/play_warning.py idle-warning"
 
 [idle.behavior.shutdown]
 action = "command"

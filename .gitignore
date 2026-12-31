@@ -119,6 +119,9 @@
 !/noctalia/
 /noctalia/*
 !/noctalia/*.toml
+!/noctalia/audio/
+/noctalia/audio/*
+!/noctalia/audio/*.wav
 !/noctalia/hooks/
 !/noctalia/palettes/
 !/noctalia/templates/
