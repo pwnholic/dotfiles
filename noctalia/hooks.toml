@@ -14,9 +14,11 @@ session_locked = [
 session_unlocked = [
   "logger -t noctalia-hooks 'session unlocked'",
 ]
-# Battery: critical suspend at 5% while discharging, once per discharge cycle.
-# The 20% low warning is the built-in [battery].warning_threshold escalation.
+# Spoken alerts complement the built-in battery notifications at 20% and 5%.
+# Only the critical alert locks and suspends, and only while still on battery.
 battery_percentage_changed = ["~/.config/noctalia/hooks/battery-critical.sh"]
+# UPower reports pending charge at this laptop's 80% charge limit.
+battery_plugged = ["if [ \"$(cat /sys/class/power_supply/BAT0/capacity)\" -ge 80 ]; then ~/.config/noctalia/hooks/play-warning.sh battery-full; fi"]
 # Power policy: no profile forcing on AC/battery transitions. scx_lavd runs
 # with --autopower and follows the ppd profile's EPP on its own.
 power_profile_changed = "logger -t noctalia-hooks \"power profile: $NOCTALIA_POWER_PROFILE_PREVIOUS -> $NOCTALIA_POWER_PROFILE ($NOCTALIA_POWER_PROFILE_ORIGIN)\""

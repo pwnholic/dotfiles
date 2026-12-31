@@ -56,7 +56,7 @@ width = 360
 max_visible = 3
 history_retention_hours = 24
 keep_dismissed_in_history = false
-filter_order = ["battery-critical", "noctalia-errors", "critical-important"]
+filter_order = ["battery-critical", "idle-warning", "noctalia-errors", "critical-important"]
 
 [notification.filter.battery-critical]
 enabled = true
@@ -67,6 +67,15 @@ save_history = true
 play_sound = false
 bypass_dnd = true
 allow_permanent = true
+
+[notification.filter.idle-warning]
+enabled = true
+match = "IdleWarning"
+allowed_urgencies = ["critical"]
+show_toast = true
+save_history = false
+play_sound = false              # spoken warning instead of the notification bell
+bypass_dnd = true
 
 [notification.filter.noctalia-errors]
 enabled = true
@@ -110,25 +119,39 @@ transition = ["fade"]
 transition_duration = 600.0
 edge_smoothness = 0.0
 
-# Laptop idle pipeline: lock at 5 min, screen off at 6, suspend at 15.
+# Idle minutes: dim 10, lock 15, screen off 16, warn 55, power off 60.
 [idle]
-behavior_order = ["lock", "screen-off", "lock-and-suspend"]
+behavior_order = ["dim", "lock", "screen-off", "shutdown-warning", "shutdown"]
 pre_action_fade_seconds = 2.0
+
+[idle.behavior.dim]
+action = "command"
+enabled = true
+timeout = 600.0
+command = "~/.config/noctalia/hooks/idle-brightness.sh dim"
+resume_command = "~/.config/noctalia/hooks/idle-brightness.sh restore"
 
 [idle.behavior.lock]
 action = "lock"
 enabled = true
-timeout = 300.0
+timeout = 900.0
 
 [idle.behavior.screen-off]
 action = "screen_off"
 enabled = true
-timeout = 360.0
+timeout = 960.0
 
-[idle.behavior.lock-and-suspend]
-action = "lock_and_suspend"
+[idle.behavior.shutdown-warning]
+action = "command"
 enabled = true
-timeout = 900.0
+timeout = 3300.0
+command = "~/.config/noctalia/hooks/idle-warning.sh"
+
+[idle.behavior.shutdown]
+action = "command"
+command = "/usr/bin/systemctl poweroff"
+enabled = true
+timeout = 3600.0
 
 # Sampling: cpu/temp, ram and gpu are displayed on the bar, so keep them
 # reasonably fresh; disk stays slow (not displayed). GPU probing runs only
