@@ -6,7 +6,7 @@ import signal
 import sys
 from pathlib import Path
 
-from hook_utils import locked, optional, run
+from hook_utils import RUNTIME, locked, optional, run
 from play_warning import interrupt, play
 
 BATTERY = Path("/sys/class/power_supply/BAT0")
@@ -19,6 +19,37 @@ CHARGE_LIMIT = 80
 LOW_PERCENT = 20
 CRITICAL_PERCENT = 5
 REARM_PERCENT = 10
+CHARGER = RUNTIME / "noctalia-charger-state"
+
+
+def charger_event(event: str) -> None:
+    """Distinguish a new connection at the limit from a completed charge."""
+    with locked(RUNTIME / "noctalia-charger.lock", 2):
+        if event == "init":
+            status = (BATTERY / "status").read_text().strip()
+            initial = {"Charging": "charging", "Discharging": "discharging"}
+            _ = CHARGER.write_text(initial.get(status, "full"))
+            return
+
+        try:
+            previous = CHARGER.read_text()
+        except FileNotFoundError:
+            previous = "discharging"
+        if event == "discharging":
+            clip = "charger-disconnected"
+        else:
+            capacity = int((BATTERY / "capacity").read_text())
+            if capacity >= CHARGE_LIMIT:
+                event = "full"
+                clip = "battery-full" if previous == "charging" else "charger-at-limit"
+            elif event == "charging":
+                clip = "charger-connected"
+            else:
+                return  # Intermediate pending-charge state below the limit.
+        if previous == event:
+            return
+        _ = CHARGER.write_text(event)
+    play(clip)
 
 
 def warning(percent: int, discharging: bool) -> str | None:
@@ -108,9 +139,13 @@ if __name__ == "__main__":
     signal.signal(signal.SIGTERM, interrupt)
     signal.signal(signal.SIGHUP, interrupt)
     try:
-        if sys.argv[1:] == ["full"]:
-            if int((BATTERY / "capacity").read_text()) >= CHARGE_LIMIT:
-                play("battery-full")
+        if len(sys.argv) == 2 and sys.argv[1] in {
+            "init",
+            "charging",
+            "discharging",
+            "full",
+        }:
+            charger_event(sys.argv[1])
         elif len(sys.argv) == 1:
             handle_change()
         else:

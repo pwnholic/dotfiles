@@ -19,6 +19,8 @@ VOLUME = {
     "mic-active": 75,
     "camera-active": 75,
     "screen-capture": 75,
+    "charger-connected": 50,
+    "charger-at-limit": 50,
     "charger-disconnected": 50,
     "internet-lost": 50,
     "internet-restored": 50,
