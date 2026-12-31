@@ -1,29 +1,31 @@
-# Session and power events. The Voice Events plugin owns the desktop listener.
 [hooks]
+# Lifecycle: pause media before speaking. Session panel actions wait for their hook.
 started = [
-  "logger -t noctalia-hooks 'shell started'",
-  'flock -w 12 "$XDG_RUNTIME_DIR/noctalia-battery.lock" lune run ~/.config/noctalia/plugins/voice-events/action.luau battery init',
+  "~/.config/noctalia/hooks/battery.sh init",
+  "~/.config/noctalia/hooks/play-warning.sh session-ready",
 ]
-colors_changed = "logger -t noctalia-hooks 'palette resolved; templates applied'"
-theme_mode_changed = "logger -t noctalia-hooks \"theme mode: $NOCTALIA_THEME_MODE\""
-wallpaper_changed = "logger -t noctalia-hooks \"wallpaper $NOCTALIA_WALLPAPER_CONNECTOR: $NOCTALIA_WALLPAPER_PATH\""
-# Lock: pause media only. dock-hide/dock-show persist a GUI override in
-# settings.toml, so leave the dock under the lock screen layer. DND while
-# locked is the built-in [lockscreen].dnd in services.toml.
-session_locked = [
+session_locked = "~/.config/noctalia/hooks/session-media.sh lock"
+session_unlocked = "~/.config/noctalia/hooks/session-media.sh unlock"
+logging_out = "~/.config/noctalia/hooks/play-warning.sh logging-out"
+rebooting = "~/.config/noctalia/hooks/play-warning.sh rebooting"
+shutting_down = "~/.config/noctalia/hooks/play-warning.sh shutting-down"
+
+# Network: these events signal radio power, not network or device connectivity.
+wifi_enabled = "~/.config/noctalia/hooks/play-warning.sh wifi-enabled"
+wifi_disabled = "~/.config/noctalia/hooks/play-warning.sh wifi-disabled"
+bluetooth_enabled = "~/.config/noctalia/hooks/play-warning.sh bluetooth-enabled"
+# The previous audio route may already be gone when the radio-off hook fires.
+bluetooth_disabled = [
   "noctalia msg media pause",
-  "logger -t noctalia-hooks 'session locked'",
+  "~/.config/noctalia/hooks/play-warning.sh bluetooth-disabled",
 ]
-session_unlocked = [
-  "logger -t noctalia-hooks 'session unlocked'",
+
+# Power: 20% low, 5% critical, 80% charge limit. Idle actions live in services.toml.
+battery_percentage_changed = "~/.config/noctalia/hooks/battery.sh percentage"
+battery_charging = "~/.config/noctalia/hooks/battery.sh charging"
+battery_discharging = "~/.config/noctalia/hooks/battery.sh discharging"
+battery_plugged = "~/.config/noctalia/hooks/battery.sh full"
+power_profile_changed = [
+  "logger -t noctalia-hooks \"power profile: $NOCTALIA_POWER_PROFILE_PREVIOUS -> $NOCTALIA_POWER_PROFILE ($NOCTALIA_POWER_PROFILE_ORIGIN)\"",
+  "~/.config/noctalia/hooks/play-warning.sh power-profile",
 ]
-# Spoken alerts complement the built-in battery notifications at 20% and 5%.
-# Only the critical alert locks and suspends, and only while still on battery.
-battery_percentage_changed = ['flock -w 12 "$XDG_RUNTIME_DIR/noctalia-battery.lock" lune run ~/.config/noctalia/plugins/voice-events/action.luau battery']
-battery_charging = ['flock -w 12 "$XDG_RUNTIME_DIR/noctalia-battery.lock" lune run ~/.config/noctalia/plugins/voice-events/action.luau battery charging']
-battery_discharging = ['flock -w 12 "$XDG_RUNTIME_DIR/noctalia-battery.lock" lune run ~/.config/noctalia/plugins/voice-events/action.luau battery discharging']
-# UPower reports pending charge at this laptop's 80% charge limit.
-battery_plugged = ['flock -w 12 "$XDG_RUNTIME_DIR/noctalia-battery.lock" lune run ~/.config/noctalia/plugins/voice-events/action.luau battery full']
-# Power policy: no profile forcing on AC/battery transitions. scx_lavd runs
-# with --autopower and follows the ppd profile's EPP on its own.
-power_profile_changed = "logger -t noctalia-hooks \"power profile: $NOCTALIA_POWER_PROFILE_PREVIOUS -> $NOCTALIA_POWER_PROFILE ($NOCTALIA_POWER_PROFILE_ORIGIN)\""
