@@ -47,6 +47,7 @@
 
 # ---- editors
 !/nvim/
+!/nvim/*
 !/zed/
 /zed/*
 !/zed/settings.json

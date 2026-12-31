@@ -10,5 +10,6 @@ fish_add_path --path --prepend \
     $HOME/.local/bin \
     $data_home/solana/install/active_release/bin \
     $data_home/cargo/bin \
+    $data_home/nvim/mason/bin \
     $elan_home/bin \
     (__nvm_latest_bin)
