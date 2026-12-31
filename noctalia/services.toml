@@ -121,8 +121,8 @@ pre_action_fade_seconds = 2.0
 action = "command"
 enabled = true
 timeout = 600.0
-command = "~/.config/noctalia/hooks/idle_brightness.py dim"
-resume_command = "~/.config/noctalia/hooks/idle_brightness.py restore"
+command = 'flock -w 12 "$XDG_RUNTIME_DIR/noctalia-idle-brightness.lock" lune run ~/.config/noctalia/plugins/voice-events/action.luau brightness dim'
+resume_command = 'flock -w 12 "$XDG_RUNTIME_DIR/noctalia-idle-brightness.lock" lune run ~/.config/noctalia/plugins/voice-events/action.luau brightness restore'
 
 [idle.behavior.lock]
 action = "lock"
@@ -138,7 +138,7 @@ timeout = 960.0
 action = "command"
 enabled = true
 timeout = 3300.0
-command = "~/.config/noctalia/hooks/play_warning.py idle-warning"
+command = 'flock -w 12 "$XDG_RUNTIME_DIR/noctalia-warning.lock" lune run ~/.config/noctalia/plugins/voice-events/action.luau warning idle-warning'
 
 [idle.behavior.shutdown]
 action = "command"
