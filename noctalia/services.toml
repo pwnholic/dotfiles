@@ -49,12 +49,13 @@ width = 360
 max_visible = 3
 history_retention_hours = 24
 keep_dismissed_in_history = false
-filter_order = ["battery-critical", "idle-warning", "noctalia-errors", "critical-important"]
+filter_order = ["battery-warnings", "idle-warning", "noctalia-errors", "critical-important"]
 
-[notification.filter.battery-critical]
+# Noctalia owns the 20%, 5% and 2% toasts. Only hooks provide speech.
+[notification.filter.battery-warnings]
 enabled = true
 match = "Battery"
-allowed_urgencies = ["critical"]
+allowed_urgencies = ["normal", "critical"]
 show_toast = true
 save_history = true
 play_sound = false

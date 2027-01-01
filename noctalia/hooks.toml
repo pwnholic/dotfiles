@@ -1,6 +1,8 @@
 [hooks]
 # Lifecycle: pause media before speaking. Session panel actions wait for their hook.
 started = [
+  "~/.config/noctalia/hooks/play-warning.sh recover",
+  "~/.config/noctalia/hooks/session-media.sh init",
   "~/.config/noctalia/hooks/battery.sh init",
   "~/.config/noctalia/hooks/play-warning.sh session-ready",
 ]

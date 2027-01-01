@@ -53,23 +53,23 @@ local function finish()
 	end
 end
 
-local function fail(message)
-	publish("Error", message)
+local function fail(message, since)
+	publish("Error", message, since)
 	finish()
 end
 
-local function run(args, timeout, callback)
+local function run(args, timeout, callback, since)
 	local function complete(result)
 		if result.timedOut then
-			return fail(args[1] .. " timed out")
+			return fail(args[1] .. " timed out", since)
 		end
 		if result.stdoutTruncated then
-			return fail(args[1] .. " output incomplete")
+			return fail(args[1] .. " output incomplete", since)
 		end
 		callback(result)
 	end
 	if not noctalia.runAsync(args, complete, timeout) then
-		fail("Cannot launch " .. args[1])
+		fail("Cannot launch " .. args[1], since)
 	end
 end
 
@@ -85,7 +85,7 @@ local function probe(since)
 			"--max-time",
 			"1",
 			"-w",
-			"%{http_code} ",
+			"%{http_code}:%{exitcode} ",
 			"-o",
 			"/dev/null",
 			shared.url(frontend),
@@ -95,9 +95,10 @@ local function probe(since)
 		},
 		3000,
 		function(result)
-			local web, api = result.stdout:match("^(%d%d%d) (%d%d%d)")
-			local webReady = web ~= nil and web >= "200" and web < "400"
-			local apiReady = api == "200"
+			-- Headers alone can report HTTP 200 even if the transfer timed out.
+			local web, webExit, api, apiExit = result.stdout:match("^(%d%d%d):(%d+) (%d%d%d):(%d+)%s*$")
+			local webReady = webExit == "0" and web >= "200" and web < "400"
+			local apiReady = result.exitCode == 0 and apiExit == "0" and api == "200"
 			if webReady and apiReady then
 				publish("Running", nil, since, true, true)
 			elseif state.phase == "Running" or state.phase == "Error" or os.clock() - since > startupGrace then
@@ -106,7 +107,8 @@ local function probe(since)
 				publish("Starting", nil, since, webReady, apiReady)
 			end
 			finish()
-		end
+		end,
+		since
 	)
 end
 
@@ -126,11 +128,17 @@ local function inspect()
 				return fail("Unit name in use")
 			end
 			if props.ActiveState == "active" then
-				local since = tonumber(props.ActiveEnterTimestampMonotonic)
-				if not since or since <= 0 then
+				local timestamp = tonumber(props.ActiveEnterTimestampMonotonic)
+				if not timestamp or timestamp <= 0 then
 					return fail("No startup time")
 				end
-				return probe(since / 1000000)
+				local since = timestamp / 1000000
+				-- Keep Stop available even if the config is damaged while running.
+				local problem = readPorts()
+				if problem then
+					return fail(problem, since)
+				end
+				return probe(since)
 			elseif props.ActiveState == "failed" then
 				return fail("Launch failed - see logs")
 			elseif props.ActiveState == "deactivating" then
@@ -140,6 +148,10 @@ local function inspect()
 			elseif state.phase == "Starting" or state.phase == "Restarting" then
 				return fail("Launch failed - see logs")
 			elseif props.ActiveState == "inactive" then
+				local problem = readPorts()
+				if problem then
+					return fail(problem)
+				end
 				publish("Stopped")
 			else
 				return fail("Unexpected service state")
@@ -154,10 +166,6 @@ function update()
 		return
 	end
 	busy = true
-	local problem = readPorts()
-	if problem then
-		return fail(problem)
-	end
 	inspect()
 end
 
@@ -206,12 +214,13 @@ function onIpc(action)
 	if state.phase ~= "Stopped" and state.phase ~= "Running" and state.phase ~= "Error" then
 		return
 	end
+	-- Resolve a queued toggle against what was visible when the user clicked.
+	if action == "toggle" then
+		action = state.since and "stop" or "start"
+	end
 	if busy then
 		pending = action
 		return
-	end
-	if action == "toggle" then
-		action = state.since and "stop" or "start"
 	end
 	local running = state.since ~= nil
 	if (action == "start" and running) or (action ~= "start" and not running) then
@@ -226,6 +235,12 @@ function onIpc(action)
 		publish("Starting")
 		start()
 	else
+		if action == "restart" then
+			local problem = readPorts()
+			if problem then
+				return fail(problem, state.since)
+			end
+		end
 		publish(action == "restart" and "Restarting" or "Stopping")
 		run({ "systemctl", "--user", action, unit }, 35000, completed)
 	end
