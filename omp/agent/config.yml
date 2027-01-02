@@ -123,3 +123,5 @@ toolInterceptor:
     - tools: [ github ]
       pattern: '"op"\s*:\s*"pr_(?:create|update|push)"'
       message: "Refused: outward GitHub action. Only if the user authorized it in this conversation, run the equivalent gh command through bash (for example gh pr create) so the user approves it; otherwise ask the user first."
+dev:
+  autoqaConsent: granted

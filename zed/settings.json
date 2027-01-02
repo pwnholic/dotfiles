@@ -1,4 +1,5 @@
 {
+    "icon_theme": "Colored Zed Icons Theme Dark",
     "cli_default_open_behavior": "existing_window",
     "restore_on_startup": "empty_tab",
     "autosave": {
