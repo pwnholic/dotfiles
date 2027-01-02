@@ -15,7 +15,7 @@ description:
 
 ## Make prerequisites testable
 
-Define each edge by asking: which operation cannot be done without the parent concept? Keep optional background out of the graph. Translate the agreed core into stable English slugs. Use the learning plan tool only after agreement and check its returned order. Reuse the course across sessions. An unmet dependency should trigger one small diagnostic, not an assumption of incompetence. Offer an independent way to demonstrate a prerequisite. Revisit the initial goal immediately after repair; if no graph is available, show the same route as a short list.
+Ask which operation cannot be performed without a prerequisite. Separate required knowledge from enrichment. Use the learner's own terms for topics and modules. In Study, address a blocking prerequisite through the built-in controls, then return to the original objective.
 
 ## Decompose and schedule
 
@@ -31,7 +31,11 @@ Begin from what the learner wants to be able to do. If they only name a field, p
 
 Use demonstrated dependencies, not a fixed chapter list. For a language work from understood meaning to use in a new context. For science connect observations to explanations. For arts or trades use visible criteria and a sequence of attempts. For humanities compare interpretations with evidence. For formal or technical skills verify a step independently. These are examples, not a closed catalog.
 
-For agreed tracking choose stable English slugs (start with a letter, lowercase letters, digits and hyphens, at most 48 characters). Use mcp_learning_progress for an existing course; for a new one propose a small map, then register it via mcp_learning_plan after agreement. Use a separate unit per milestone. For a requested measurement, collect baseline work before demonstration, then teach and assess a fresh comparable task. Otherwise teach the first foundation immediately. Do not require a tracking decision to learn.
+## Use the existing path
+
+In an active Mastery Path use the current turn's snapshot or mastery_status. Respect the goal, prior evidence and mode. In Outline, use the learner's materials and capture only stated prior knowledge, goals, time and preferences through mastery_profile when available. For the first outline, use mastery_build with observable objectives and dependencies. For targeted changes to an existing outline use mastery_revise and follow native preview and confirmation rules. Do not replace completed work. Offer Study when the outline is agreed.
+
+In ordinary chat, begin with an accessible example or a diagnostic if requested. If the learner wants structured tracking, help them open or create a Mastery Path through Learning. A suggested outline in Chat is not a saved path.
 
 ## Response language
 

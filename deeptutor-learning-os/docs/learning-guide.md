@@ -2,13 +2,13 @@
 
 Gunakan DeepTutor untuk belajar melakukan sesuatu yang sebelumnya belum bisa Anda lakukan. Ukuran kemajuan paling berguna adalah apakah Anda bisa menjelaskan alasannya, menerapkannya pada kasus baru, dan mengulanginya setelah jeda tanpa dibantu.
 
-Panduan ini untuk konfigurasi pribadi DeepTutor 1.8.0 dengan persona `mastery-mentor`, koordinator `learning-orchestrator`, dan alat progres lokal `learning`. Berlaku untuk bidang apa pun.
+Panduan ini menggunakan fitur bawaan DeepTutor 1.8.0. Untuk belajar terstruktur, gunakan Mastery Path sebagai acuan progres. Persona `mastery-mentor` dan Skill hanya membantu cara mengajar; keduanya tidak diperlukan untuk menyimpan progres.
 
 ## Mulai dalam lima menit
 
 1. Buka DeepTutor seperti biasa. Jika layanan belum berjalan, jalankan `deeptutor start` di terminal, lalu buka [DeepTutor lokal](http://127.0.0.1:3782).
-2. Pilih workspace **General**, buat percakapan baru, lalu pilih persona **`mastery-mentor`** dan mode **Chat** atau **Auto**.
-3. Biarkan pilihan **Skills** dan **MCP** mengikuti workspace. Jangan memilih semua Skill satu per satu. Jika Anda membatasi pilihan melalui `+` atau `@`, pastikan koordinator, spesialis yang diperlukan, dan layanan `learning` tidak tersisih.
+2. Pilih workspace untuk bidang Anda. Jika topik sudah ada di **Learning -> Mastery Path**, buka kembali sesi belajarnya. Jika belum, pilih **New mastery goal**. Tidak perlu membuat jalur baru untuk setiap sesi.
+3. Untuk pertanyaan lepas, gunakan **Chat**. Pilih persona **`mastery-mentor`** bila tersedia. Biarkan pilihan Skill mengikuti workspace. Anda tidak perlu memasang layanan tambahan.
 4. Salin prompt berikut. Ganti bagian dalam kurung siku. Jika belum tahu target akhirnya, cukup sebutkan bidangnya dan minta tutor mengusulkan satu kemampuan nyata.
 
 ```text
@@ -16,10 +16,10 @@ Jawab dalam bahasa Indonesia. Pertahankan istilah teknis Inggris saat berguna.
 Saya ingin belajar [bidang] dari nol sampai bisa [kemampuan yang dapat diuji].
 Saya punya [waktu] per sesi. Jangan menganggap saya sudah tahu prasyaratnya.
 
-Saya setuju mencatat progres nonrahasia kursus ini dengan alat learning.
-Usulkan nama kursus dan unit yang singkat, peta prasyarat, serta satu tugas akhir.
-Bedakan fondasi wajib dari materi pengayaan. Setelah saya menyetujui peta,
-simpan rencana dan mulai dari satu fondasi. Jangan berikan seluruh kursus sekaligus.
+Gunakan Mastery Path yang sedang saya buka. Jika sudah ada peta, lanjutkan
+dari tujuan saat ini. Jika belum, usulkan urutan prasyarat dan satu tugas akhir.
+Bedakan fondasi wajib dari pengayaan. Setelah saya menyetujui peta, mulai
+dari satu fondasi. Jangan berikan seluruh kursus sekaligus.
 ```
 
 Untuk sesi berbahasa Inggris, tulis `Please answer in English.` Pengaturan bawaan aplikasi bisa mengalahkan bahasa pesan, jadi sebutkan bahasa jawaban secara eksplisit ketika berganti bahasa.
@@ -27,7 +27,7 @@ Untuk sesi berbahasa Inggris, tulis `Please answer in English.` Pengaturan bawaa
 **Pilih cara mulai sebelum tutor menjelaskan materi:**
 
 - **Benar-benar baru:** minta satu contoh lengkap dahulu. Anda tidak perlu menjalani ujian untuk mulai belajar.
-- **Ingin mengukur peningkatan:** tambahkan `Sebelum mengajar, mulai baseline checkpoint tanpa contoh, petunjuk, atau kunci jawaban.` Jika sudah melihat solusi, gunakan soal lain sebagai titik awal. Jangan menyebut latihan setelah penjelasan sebagai baseline.
+- **Ingin mengukur peningkatan:** tambahkan `Sebelum mengajar, beri saya satu soal diagnostik tanpa contoh, petunjuk, atau kunci jawaban.` Jika sudah melihat solusi, gunakan soal lain sebagai titik awal.
 
 ## Tentukan tujuan yang bisa dibuktikan
 
@@ -45,16 +45,16 @@ Jika tutor belum bisa melihat, mendengar, atau menjalankan hasil kerja Anda, min
 
 Untuk belajar jangka panjang, buka **Learning -> Mastery Path -> New mastery goal**. Tulis kemampuan akhir, pilih sumber yang relevan, lalu pilih **Design the outline with the tutor**. Periksa urutan di **Outline**, belajar di **Study**, dan kembali ke **Review** saat waktunya mengulang.
 
-Gunakan satu nama kursus yang konsisten per bidang dan satu nama unit per target kecil. Misalnya, `physics` untuk kursus dan `motion-graphs` untuk unit. Tutor dapat mengusulkan nama ini. Simpan keduanya di catatan penutup agar mudah melanjutkan di percakapan baru.
+Gunakan nama topik yang mudah diingat, misalnya "Membaca grafik gerak". Dari Chat, minta tutor menemukan sesi yang sudah ada dan buka kartu yang ditawarkan. Kartu itu sendiri tidak mengubah progres.
 
 | Fitur                         | Gunakan untuk                                                                                  |
 | ----------------------------- | ---------------------------------------------------------------------------------------------- |
 | Mastery Path                  | Peta topik, prasyarat, asesmen dan review bawaan DeepTutor                                     |
-| Learning MCP                  | Bukti mandiri, bantuan yang diterima, kesalahan, audit prasyarat dan perbandingan tes per unit |
+| Learning Journal              | Tujuan, catatan sesi, dan fokus berikutnya untuk belajar bebas di Chat                        |
 | Practice dan Question Bank    | Pengulangan soal yang sudah diperiksa dan latihan soal yang pernah salah                       |
-| Notebook dan Learning Journal | Penjelasan dengan kata-kata sendiri dan catatan untuk sesi berikutnya                          |
+| Notebook                      | Penjelasan dengan kata-kata sendiri, contoh tandingan, dan pertanyaan terbuka                 |
 
-**Mastery Path dan Learning MCP tidak otomatis menyinkronkan seluruh nilai.** Jangan meminta tutor mencatat jawaban tes yang sama sebagai latihan tambahan. Jika dua catatan berbeda, periksa soal, jawaban, bantuan, dan bukti penyimpanannya.
+**Gunakan status di Mastery Path untuk menilai kemajuan.** Jawab kartu soal yang sedang terbuka. Untuk konsep dan desain, jelaskan alasan dengan kata-kata sendiri. Catatan jurnal, penilaian diri, dan rating ingatan di Practice bukan hasil asesmen penguasaan. Hindari mencatat jawaban yang sama dua kali.
 
 Untuk mencari materi yang terlewat, berikan silabus atau daftar isi dari sumber tepercaya. Audit terhadap peta yang sudah tersimpan saja tidak dapat menemukan topik yang sama sekali tidak masuk peta.
 
@@ -109,7 +109,7 @@ Setelah saya menjawab, periksa hasil, alasan, asumsi dan batas berlakunya.
 Jika saya berhasil, ubah satu kondisi supaya saya tidak bisa sekadar meniru.
 ```
 
-Untuk melanjutkan ke konsep yang bergantung padanya, alat lokal memerlukan bukti mandiri atas **makna dan syarat konsep**, **alasan**, serta **penerapan atau transfer**. Bagian yang salah atau masih dibantu perlu diperiksa ulang. Lolos prasyarat belum membuktikan retensi jangka panjang.
+Mastery Path menentukan tujuan berikutnya berdasarkan hasil asesmen. Setelah menyelesaikan modul, coba **Module application check** untuk menerapkan beberapa konsep bersama. Ini latihan tambahan, bukan syarat kelulusan baru.
 
 ## Gunakan sumber dan simulasi dengan benar
 
@@ -125,19 +125,20 @@ Aplikasi dan catatan progres lokal tidak berarti seluruh proses offline. Model c
 Untuk unit yang ingin Anda ukur, gunakan urutan berikut. Tutor menyusun tugas sesuai bidang; tidak ada satu bank soal wajib untuk semua mata pelajaran.
 
 1. **Baseline:** kerjakan tugas sebelum belajar. Minta kriteria penilaian tanpa kunci. Jika belum bisa, katakan demikian. Jawaban yang tidak diberikan tidak otomatis bernilai nol.
-2. **Belajar dan latihan:** setelah baseline, lakukan latihan terpisah untuk setiap konsep yang dinilai. Minta tutor mencatat tingkat bantuan yang benar. Jika statusnya `practice-required`, latihan yang diperlukan belum tercatat.
+2. **Belajar dan latihan:** pelajari contoh, lalu coba variasi baru. Bedakan hasil mandiri dari hasil dengan petunjuk.
 3. **Posttest:** gunakan tugas lain yang setara, dengan rubrik dan tingkat kesulitan yang sama. Kerjakan tanpa membuka catatan atau meminta petunjuk.
 4. **Transfer:** coba konteks baru yang menuntut pemilihan metode. Jelaskan satu kondisi yang akan mengubah keputusan Anda.
-5. **Delayed test:** kembali minimal 24 jam setelah posttest. Kerjakan sebelum membaca ulang. Beri tahu tutor jika Anda sempat berlatih. Ulangi lagi sekitar satu minggu dan satu bulan bila relevan; dua jeda terakhir adalah saran, bukan tes otomatis.
+5. **Uji tertunda:** ikuti jadwal Review di Mastery Path dan Practice. Untuk menguji retensi sendiri, coba lagi pada hari lain sebelum membaca ulang. Ceritakan bila Anda baru saja berlatih. Jangan menganggap jeda waktu saja sebagai bukti penguasaan.
 
 ```text
-Lanjutkan checkpoint kursus [course], unit [unit]. Periksa tahap yang tersimpan.
-Berikan satu tugas sesuai tahap itu, tunggu pekerjaan saya, lalu nilai dengan rubrik.
+Lanjutkan topik [nama topik] berdasarkan status Mastery Path.
+Jika ada soal yang belum selesai, lanjutkan soal itu. Jika tidak, berikan
+satu tugas sesuai tujuan aktif. Tunggu pekerjaan saya sebelum memberi umpan balik.
 Pisahkan hasil mandiri dan dibantu. Laporkan jumlah tugas yang benar-benar
 sebanding, bukan hanya persentase. Jangan klaim retensi sebelum tes tertunda.
 ```
 
-Rubrik awal: `0` salah atau tidak didukung bukti, `1` sebagian benar, `2` memenuhi kriteria. Skor tugas terbuka merupakan penilaian tutor, bukan verifikasi objektif otomatis. Jika tidak ada tugas mandiri yang sebanding, hasilnya **belum cukup bukti**.
+Perbandingan sebelum dan sesudah adalah metode belajar, bukan skema nilai tambahan. Jika tidak ada tugas mandiri yang sebanding, hasilnya **belum cukup bukti**.
 
 ## Tutup dan lanjutkan sesi
 
@@ -145,7 +146,7 @@ Rubrik awal: `0` salah atau tidak didukung bukti, `1` sebagian benar, `2` memenu
 
 ```text
 Ringkas sesi ini menjadi catatan yang bisa saya pakai besok:
-- Nama kursus dan unit.
+- Topik, modul, dan tujuan saat ini.
 - Satu kemampuan yang saya tunjukkan secara mandiri beserta buktinya.
 - Bantuan yang masih diperlukan dan kesalahan yang harus diperiksa lagi.
 - Satu pertanyaan review tanpa jawaban.
@@ -156,12 +157,12 @@ Bedakan hasil yang benar-benar tersimpan dari saran yang belum dicatat.
 **Saat kembali:**
 
 ```text
-Jawab dalam bahasa Indonesia. Lanjutkan kursus [course], unit [unit].
+Jawab dalam bahasa Indonesia. Lanjutkan sesi [nama topik].
 Periksa progres yang tersedia. Mulai dengan satu pertanyaan dari ingatan
 atau prasyarat yang belum kuat. Jangan tampilkan ringkasan jawaban dahulu.
 ```
 
-Jika tutor tidak menemukan progres, periksa workspace, nama kursus dan unit, serta apakah layanan `learning` terhubung. Lihat aktivitas alat: `mcp_learning_record` untuk latihan, `mcp_learning_checkpoint` untuk tes, dan `mcp_learning_progress` untuk progres konsep. Status `saved: false` bukan konfirmasi penyimpanan baru. Jika ragu, minta tutor membaca ulang status sebelum mencoba mencatat lagi.
+Jika progres tidak muncul, periksa workspace, topik, dan sesi yang dibuka. Lihat peta serta soal tertunda di **Learning -> Mastery Path**. Untuk percakapan bebas, periksa **Learning Journal**. Untuk kesalahan pada soal latihan, periksa **Question Bank**. Jangan membuat jalur baru hanya karena riwayat tidak terlihat di Chat.
 
 ## Referensi resmi
 
@@ -171,4 +172,4 @@ Jika tutor tidak menemukan progres, periksa workspace, nama kursus dan unit, ser
 - [Knowledge Center](https://deeptutor.info/docs/learning-workspace/knowledge/)
 - [Skills dan EduHub](https://deeptutor.info/docs/customize/skills/)
 
-Dokumentasi resmi menjelaskan fitur bawaan. Persona, koordinator, dan alat `mcp_learning_*` dalam panduan ini adalah tambahan pada instalasi pribadi Anda.
+Persona dan Skill khusus mengatur pendekatan pengajaran. Penyimpanan progres dan jadwal review tetap ditangani DeepTutor.

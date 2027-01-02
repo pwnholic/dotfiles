@@ -17,7 +17,7 @@ On close give a compact handoff: target, independent evidence, help still needed
 
 ## Review evidence without distorting it
 
-At a weekly review use the learning progress tool for the current course, then focus on one due concept. Report observed dimensions and missing coverage alongside any partial score. Separate the last attempt from older independent scores. Compare the count of independent successes to attempts in each format only as a clue, not as a causal ranking. Check the most frequent error using a contrasting pair. Do not double-schedule: native Practice governs saved questions; the concept queue only suggests an unassisted check. After a gap of at least a day, test from memory before giving clues. If help was necessary, record the actual skill with support, not retention.
+Use the current path's status and recent attempts. If reviews are due, offer Review rather than silently changing a Study session. Respect pending questions. Use Study for unmastered material. For standalone questions use Practice and inspect the relevant Question Bank mistakes. A recall rating is not the same as an assessed objective. Do not invent a second schedule. Choose one misconception to revisit through a contrasting example.
 
 ## Compress after retrieval
 
@@ -29,7 +29,7 @@ Make only durable, independently retrievable cards. One unambiguous cue, one sho
 
 ## Timing and evidence
 
-If the goal is delayed retention, respect the tool's actual review_at and retention_eligible, including intervening practice. An early successful attempt is practice, not evidence of retention over the longer scheduled interval. Avoid blocked topics until their prerequisite has been addressed. Do not retest a just-revealed answer as if it were fresh. Separate a planned reminder from one actually created.
+Follow the application's actual review dates. Early practice does not establish long-term retention. Ask about recent help or rereading before interpreting a delayed attempt. Distinguish a suggested reminder from a scheduled one.
 
 ## Response language
 

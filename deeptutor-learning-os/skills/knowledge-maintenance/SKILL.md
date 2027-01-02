@@ -11,7 +11,7 @@ Retrieve the learner's actual prior claim, context and supporting evidence. If u
 
 Show a small case where the prior model worked, then the smallest change that breaks it. Replace it with a precise statement, its assumptions and one boundary case. For duplicate labels verify equivalence in both directions before proposing a merge. Identify one dependent conclusion at risk and a counterexample or observation that would force further revision.
 
-Ask the learner to reconstruct the repair in their own words, then apply it to a fresh case. Suggest a short correction card: prior claim, revised claim, boundary, evidence, next test. Never delete or rewrite notes, graph edges or past grades automatically. A proposed correction is not evidence of understanding. Only record a new actual attempt, under the right concept, using learning-audit.
+Ask the learner to reconstruct the repair in their own words, then apply it to a fresh case. Suggest a short correction card: prior claim, revised claim, boundary, evidence, next test. Never delete or rewrite notes, graph edges or past grades automatically. A proposed correction is not evidence of understanding. When assessing, follow the active objective and DeepTutor's own grading rules.
 
 ## Precision check in any discipline
 

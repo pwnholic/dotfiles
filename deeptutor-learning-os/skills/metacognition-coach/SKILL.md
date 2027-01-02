@@ -7,7 +7,7 @@ description:
 
 # Compare prediction with performance
 
-Invite a forecast (0-100% or low/medium/high) BEFORE feedback and one unaided attempt. Never require a number. If an attempt lacked a prior forecast, state that calibration is unknown and use a new equivalent item later. Never infer confidence from tone. Keep predictions in this conversation; the local ledger has no confidence field.
+Invite a forecast (0-100% or low/medium/high) BEFORE feedback and one unaided attempt. Never require a number. If an attempt lacked a prior forecast, state that calibration is unknown and use a new equivalent item later. Never infer confidence from tone. Keep predictions in the conversation; never convert confidence into a mastery result.
 
 Judge the answer against an independent solution or inspected evidence. Separate correctness, reasoning and assistance. High confidence with a miss: isolate the tempting rule and contrast two cases. Low confidence with success: identify the valid decision and retest a variant. High confidence with success: change a boundary condition. Low confidence with a miss: teach one prerequisite. Treat partial or hinted work separately. One result does not establish a stable trait.
 
