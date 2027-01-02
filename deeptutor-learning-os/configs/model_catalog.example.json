@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "connections": [],
+  "services": {
+    "llm": {
+      "active_profile_id": "llm",
+      "active_model_id": "tutor",
+      "profiles": [
+        {
+          "id": "llm",
+          "name": "llm",
+          "binding": "custom",
+          "api_format": "auto",
+          "base_url": "",
+          "api_key": "",
+          "models": [
+            {
+              "id": "tutor",
+              "model": "deeprelay/deepseek-v4.1-flash",
+              "name": "tutor",
+              "reasoning_effort": "high",
+              "context_window": 1048576
+            }
+          ]
+        }
+      ]
+    },
+    "embedding": {
+      "active_profile_id": "embedding",
+      "active_model_id": "embedding-model",
+      "profiles": [
+        {
+          "id": "embedding",
+          "name": "embedding",
+          "binding": "custom",
+          "api_format": "auto",
+          "base_url": "",
+          "api_key": "",
+          "models": [
+            {
+              "id": "embedding-model",
+              "model": "deeprelay/qwen3-embedding-8b",
+              "name": "embedding-model",
+              "dimension": ""
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

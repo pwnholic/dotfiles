@@ -1,0 +1,7 @@
+{
+  "pythonVersion": "3.14",
+  "include": [
+    "*.py"
+  ],
+  "typeCheckingMode": "standard"
+}

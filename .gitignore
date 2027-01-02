@@ -87,6 +87,11 @@
 !/paru/paru.conf
 !/pacman.conf
 
+# ---- DeepTutor: only the curated export, never the live runtime
+!/deeptutor-learning-os/
+/deeptutor-learning-os/*
+!/deeptutor-learning-os/.gitignore
+
 # ---- reviewed environment files only
 !/environment.d/
 /environment.d/*

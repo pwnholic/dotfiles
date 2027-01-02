@@ -1,0 +1,13 @@
+{
+  "version": 2,
+  "engine": "pymupdf4llm",
+  "image_caption": false,
+  "image_description_model": null,
+  "engines": {
+    "pymupdf4llm": {
+      "write_images": true,
+      "image_format": "png",
+      "image_dpi": 200
+    }
+  }
+}

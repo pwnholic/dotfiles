@@ -1,0 +1,78 @@
+capabilities:
+  solve:
+    temperature: 0.2
+    max_tokens: 24000
+  research:
+    temperature: 0.3
+    max_tokens: 24000
+    note:
+      max_tokens: 3000
+    block:
+      max_tokens: 8192
+    outline:
+      max_tokens: 4096
+    report_outline:
+      max_tokens: 4096
+    report_intro:
+      max_tokens: 4096
+    report_section:
+      max_tokens: 16000
+    report_conclusion:
+      max_tokens: 4096
+  question:
+    temperature: 0.4
+    max_tokens: 12000
+    answering:
+      max_tokens: 8192
+    planning:
+      max_tokens: 8192
+    quiz_finish:
+      max_tokens: 6000
+    repair:
+      max_tokens: 4096
+    tool_summarizer:
+      max_tokens: 2048
+  co_writer:
+    temperature: 0.3
+    max_tokens: 16000
+  visualize:
+    temperature: 0.15
+    max_tokens: 32768
+  book:
+    temperature: 0.4
+    max_tokens: 20000
+  chat:
+    context_window: 1000000
+    temperature: 0.2
+    responding:
+      max_tokens: 32000
+    max_rounds: 16
+    exploring:
+      max_tokens: 16000
+  explore_context:
+    loop:
+      max_tokens: 4096
+    briefing:
+      max_tokens: 3072
+tools:
+  brainstorm:
+    temperature: 0.7
+    max_tokens: 4096
+services:
+  personalization:
+    temperature: 0.5
+    max_tokens: 8192
+plugins:
+  vision_solver:
+    temperature: 0.3
+    max_tokens: 20000
+  math_animator:
+    temperature: 0.4
+    max_tokens: 20000
+  video_lesson:
+    temperature: 0.5
+    max_tokens: 48000
+diagnostics:
+  llm_probe:
+    temperature: 0.1
+    max_tokens: 4096

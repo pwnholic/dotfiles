@@ -1,0 +1,25 @@
+{
+  "servers": {
+    "learning": {
+      "type": "stdio",
+      "command": "python",
+      "args": [
+        "-I",
+        "-B",
+        "/absolute/path/to/learning-lab/foundations.py"
+      ],
+      "enabled_tools": [
+        "plan",
+        "record",
+        "progress",
+        "challenge",
+        "submit",
+        "coverage",
+        "zkp_checkpoint",
+        "checkpoint"
+      ],
+      "enabled": false,
+      "tool_timeout": 12
+    }
+  }
+}

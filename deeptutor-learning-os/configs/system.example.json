@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "llm_chat_max_retries": 2,
+  "llm_stream_idle_timeout_seconds": 300,
+  "llm_task_max_retries": 3,
+  "web_search_max_results": 10,
+  "ssrf_protection_enabled": true,
+  "disable_ssl_verify": false
+}

@@ -1,0 +1,30 @@
+system:
+  language: en
+logging:
+  level: WARNING
+  save_to_file: true
+  console_output: true
+tools:
+  exec:
+    allowed_roots:
+    - ./data/user
+  web_search:
+    enabled: true
+capabilities:
+  solve:
+    max_rounds: 12
+    max_replans: 2
+  research:
+    researching:
+      note_agent_mode: auto
+      tool_timeout: 120
+      tool_max_retries: 1
+      paper_search_years_limit: 3
+  # DeepTutor 1.8.0: Settings edits question, but the quiz pipeline reads deep_question.
+  question: &question_runtime
+    exploring:
+      max_iterations: 12
+      tool_summarizer:
+        enabled: true
+        max_tokens: 2048
+  deep_question: *question_runtime
